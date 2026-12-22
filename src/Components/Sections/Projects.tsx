@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { type CaseStudy, caseStudies, coursework, projects } from "@/Data/Constant";
+import { withBasePath } from "@/Utils/Site";
 import { ArrowRight, LogoTile, MetricValue, Section, TagList } from "../UI/Primitives";
 
 const CaseStudyCard = ({ study, featured }: { study: CaseStudy; featured: boolean }) => (
@@ -15,9 +15,12 @@ const CaseStudyCard = ({ study, featured }: { study: CaseStudy; featured: boolea
       </div>
       <h3 className={`leading-snug font-extrabold ${featured ? "text-2xl md:text-3xl" : "text-xl"}`}>
         {/* The link covers the whole card. */}
-        <Link href={`/work/${study.slug}/`} className="after:absolute after:inset-0 after:rounded-panel">
+        <a
+          href={withBasePath(`/work/${study.slug}/`)}
+          className="after:absolute after:inset-0 after:rounded-panel"
+        >
           {study.title}
-        </Link>
+        </a>
       </h3>
       <p className="leading-relaxed text-muted">{study.summary}</p>
       <TagList label={`Built with, ${study.company}`} tags={study.tags} />

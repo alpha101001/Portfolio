@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { withBasePath } from "@/Utils/Site";
 
@@ -41,13 +40,16 @@ interface NavBarProps {
 
 const NavBar = ({ name, resumePath }: NavBarProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const active = useActiveSection();
 
   useEffect(() => {
     if (!isOpen) return;
 
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      menuButton.current?.focus();
     };
 
     window.addEventListener("keydown", closeOnEscape);
@@ -61,14 +63,14 @@ const NavBar = ({ name, resumePath }: NavBarProps) => {
 
   const links = navItems.map((item) => (
     <li key={item.id}>
-      <Link
-        href={`/#${item.id}`}
+      <a
+        href={withBasePath(`/#${item.id}`)}
         className={linkClass(item.id)}
         aria-current={active === item.id ? "location" : undefined}
         onClick={() => setIsOpen(false)}
       >
         {item.label}
-      </Link>
+      </a>
     </li>
   ));
 
@@ -79,13 +81,12 @@ const NavBar = ({ name, resumePath }: NavBarProps) => {
         className="glass-nav mx-auto max-w-[1120px] rounded-[1.75rem] py-1.5 pr-1.5 pl-5"
       >
         <div className="flex items-center justify-between gap-3">
-          <Link
-            href="/"
+          <a
+            href={withBasePath("/")}
             className="flex min-h-11 items-center text-lg font-extrabold"
-            onClick={() => setIsOpen(false)}
           >
             {name}
-          </Link>
+          </a>
 
           <ul className="hidden items-center gap-1 lg:flex">{links}</ul>
 
@@ -97,6 +98,7 @@ const NavBar = ({ name, resumePath }: NavBarProps) => {
               Resume
             </a>
             <button
+              ref={menuButton}
               type="button"
               className="flex size-11 items-center justify-center rounded-full border border-line text-xl lg:hidden"
               aria-label={isOpen ? "Close menu" : "Open menu"}

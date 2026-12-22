@@ -42,7 +42,8 @@ Use pnpm for dependency installs, scripts, and lockfile work. Do not switch to n
 - Use server components by default. Add `"use client"` only for real interaction.
 - Do not use features that need a server: API routes, server actions, redirects, middleware, or on-demand image optimization.
 - Never create a `src/Pages` or `src/pages` folder. On macOS, Next.js reads either one as its Pages Router.
-- Next.js adds the base path to `<Link>` and imported images only. Use `withBasePath()` for other `<a>` and `<img>` paths, and `absoluteUrl()` for metadata.
+- Use plain `<a href={withBasePath("/...")}>` for internal links, not `next/link`. `next/link` leaves keyboard focus behind on `/#Section` links, and mixing the two breaks the Back button.
+- Use `withBasePath()` for `<img>` paths too, and `absoluteUrl()` for metadata. Next.js adds the base path to imported images by itself.
 - Keep TypeScript below 6.1 until `eslint-config-next` supports newer versions.
 - Do not modify user changes in unrelated files. Check `git status --short` before and after edits.
 

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { experiences } from "@/Data/Constant";
+import { withBasePath } from "@/Utils/Site";
 import { ArrowRight, LogoTile, Section, TagList } from "../UI/Primitives";
 
 const Experience = () => (
@@ -30,12 +30,12 @@ const Experience = () => (
             </ul>
             <TagList label={`Built with, ${job.company}`} tags={job.skills} />
             {job.caseStudySlug && (
-              <Link
-                href={`/work/${job.caseStudySlug}/`}
+              <a
+                href={withBasePath(`/work/${job.caseStudySlug}/`)}
                 className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
               >
                 {job.company} case study <ArrowRight />
-              </Link>
+              </a>
             )}
           </article>
         </li>

@@ -60,7 +60,7 @@ export interface CaseStudy {
   slug: string;
   title: string;
   company: string;
-  role: string;
+  role?: string;
   date?: string;
   image: StaticImageData;
   /** One sentence for cards, search results and share previews. */
@@ -97,10 +97,10 @@ export const bio = {
   stackLine: "React · Next.js · TypeScript",
   headline: "I make React and Next.js products fast and findable.",
   valueProposition:
-    "Building production interfaces since 2022: music streaming, real-time ERP and API tooling. I use Claude Code and Codex to move faster, and I review every change before it ships.",
+    "Building production interfaces since 2022: music streaming, real-time ERP and API tooling. I use Claude Code and Codex to move faster, with code review at the center.",
   /** Written in the third person so it still makes sense when quoted on its own. */
   about:
-    "Avishek Roy is a frontend engineer in Dhaka, Bangladesh, specializing in React, Next.js and TypeScript. At Shadhin Music, Avishek raised the web app's Lighthouse score from 42 to 85 and grew its discoverable pages from 2 to more than 500. Avishek has worked remotely for clients and teams in the USA and is open to remote roles worldwide.",
+    "Avishek Roy is a frontend engineer in Dhaka, Bangladesh, specializing in React, Next.js and TypeScript. At Shadhin Music, Avishek raised the web app's Lighthouse score from 42 to 85 and grew its discoverable pages from 2 to more than 500. Avishek has worked remotely for clients and teams in the USA and is open to international remote roles.",
   email: "csekuet.avi.053@gmail.com",
   location: "Dhaka, Bangladesh",
   timeZone: "UTC+6",
@@ -161,12 +161,12 @@ export const caseStudies: CaseStudy[] = [
       { from: "2", value: "500+", label: "Discoverable pages", detail: "Through dynamic rendering" },
     ],
     problem:
-      "The web app scored 42 in Lighthouse, so visitors waited too long for the page to become useful. Search engines could discover only two pages, which left almost no room for organic growth.",
+      "The web app was slow, with a Lighthouse score of 42, and search engines could discover only two pages. Both limited organic growth.",
     work: [
-      "Reworked code structure and rendering in the Next.js app to cut the time before a page is useful.",
+      "Optimized rendering and state management, and reworked code structure, in the Next.js app.",
       "Built dynamic rendering and page generation, so content gets its own page that search engines can find.",
       "Built responsive interfaces with Zustand for state, connected to backend APIs with access control and data validation.",
-      "Used AI-assisted workflows to move faster, with code review on every change.",
+      "Used AI-assisted workflows to move faster while keeping code review discipline.",
     ],
     result:
       "The Lighthouse score doubled from 42 to 85, and discoverable pages went from 2 to more than 500.",
@@ -184,7 +184,7 @@ export const caseStudies: CaseStudy[] = [
       "Built data-heavy ERP dashboards in React that update live over WebSockets and stay responsive with large datasets.",
     metrics: [],
     problem:
-      "People running ERP workflows needed dashboards that show the same live data to everyone, and that stay responsive when the tables get large.",
+      "ERP users needed responsive dashboards and synchronized data views, with large datasets behind them.",
     work: [
       "Built dashboards and data-heavy screens with React and Ant Design.",
       "Added WebSocket updates, so operational screens stay in sync without a refresh.",
@@ -200,16 +200,15 @@ export const caseStudies: CaseStudy[] = [
     slug: "all-things-api",
     title: "Modernizing a legacy React codebase",
     company: "All Things API",
-    role: "Software Engineer",
     image: AllThingsApiLogo,
     summary:
       "Gave a legacy React codebase shared standards, a reusable component library, translations and role-based access.",
     metrics: [],
     problem:
-      "The codebase had grown without shared standards. Similar screens were built in different ways, and access rules for different user roles were hard to extend safely.",
+      "Legacy modules needed consistency, reusable interface parts and safer role-based access.",
     work: [
       "Introduced code standards with TypeScript and ESLint to catch bugs before release.",
-      "Built a reusable component library to replace one-off screens.",
+      "Built a reusable component library for a consistent interface.",
       "Added internationalization, so the interface can be offered in more languages.",
       "Implemented role-based authentication for the management workflows.",
     ],
@@ -254,7 +253,7 @@ export const projects: Project[] = [
   {
     title: "This portfolio",
     description:
-      "Next.js static export on GitHub Pages. Every page is ready-made HTML, so it works before JavaScript loads.",
+      "Next.js static export on GitHub Pages. Every page is ready-made HTML, so you can read it before JavaScript loads.",
     tags: ["Next.js 16", "TypeScript", "Tailwind CSS 4"],
     links: [{ label: "Code", url: "https://github.com/alpha101001/Portfolio" }],
   },
@@ -280,7 +279,7 @@ export const experiences: Experience[] = [
       "Raised the Google Lighthouse score from 42 to 85 through rendering and code-structure work.",
       "Grew discoverable pages from 2 to more than 500 with dynamic rendering.",
       "Built secure, responsive features with Zustand and backend API integration.",
-      "Used AI-assisted workflows to ship faster, with code review on every change.",
+      "Used AI-assisted workflows to ship faster while keeping code review discipline.",
     ],
     skills: ["Next.js", "JavaScript", "Tailwind CSS", "Zustand", "SEO"],
     caseStudySlug: "shadhin-music",

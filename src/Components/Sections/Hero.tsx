@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import portrait from "../../../public/portrait.webp";
 import { bio, facts, proofPoints } from "@/Data/Constant";
@@ -39,9 +38,9 @@ const Hero = () => (
         </p>
 
         <div className="col-span-2 flex items-center gap-2 sm:gap-3 lg:col-span-1 lg:col-start-1">
-          <Link href="/#Projects" className={`${buttonClass()} grow sm:grow-0`}>
+          <a href={withBasePath("/#Projects")} className={`${buttonClass()} grow sm:grow-0`}>
             See my work
-          </Link>
+          </a>
           <a
             href={withBasePath(bio.resumePath)}
             className={`${buttonClass("secondary")} grow sm:grow-0`}

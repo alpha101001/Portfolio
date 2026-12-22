@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/Components/JsonLd";
 import { ArrowRight, buttonClass, Container, LogoTile, MetricValue, TagList } from "@/Components/UI/Primitives";
 import { bio, caseStudies } from "@/Data/Constant";
 import { caseStudyJsonLd, pageMetadata } from "@/Data/Seo";
+import { withBasePath } from "@/Utils/Site";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
@@ -40,22 +40,24 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
       <JsonLd data={caseStudyJsonLd(study)} />
 
       <article>
-        <Link
-          href="/#Projects"
+        <a
+          href={withBasePath("/#Projects")}
           className="inline-flex min-h-11 items-center gap-2 font-semibold text-muted transition-colors hover:text-primary"
         >
           <ArrowRight className="size-4 rotate-180" /> All work
-        </Link>
+        </a>
 
         <header className="mt-4">
           <div className="flex items-center gap-4">
             <LogoTile src={study.image} />
             <div>
               <p className="font-semibold">{study.company}</p>
-              <p className="text-sm text-subtle">
-                {study.role}
-                {study.date && ` · ${study.date}`}
-              </p>
+              {study.role && (
+                <p className="text-sm text-subtle">
+                  {study.role}
+                  {study.date && ` · ${study.date}`}
+                </p>
+              )}
             </div>
           </div>
           <h1 className="mt-6 text-[clamp(2rem,5vw,3.1rem)] leading-[1.1] font-extrabold tracking-tight text-balance">
@@ -100,9 +102,9 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
         </div>
 
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/#Contact" className={buttonClass()}>
+          <a href={withBasePath("/#Contact")} className={buttonClass()}>
             Talk to me about this work
-          </Link>
+          </a>
           <a href={study.website.url} className={buttonClass("secondary")}>
             {study.website.label}
           </a>
@@ -110,7 +112,10 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
       </article>
 
       <nav aria-label="Next case study" className="mt-14 border-t border-line pt-6">
-        <Link href={`/work/${next.slug}/`} className="group flex items-center justify-between gap-6 py-2">
+        <a
+          href={withBasePath(`/work/${next.slug}/`)}
+          className="group flex items-center justify-between gap-6 py-2"
+        >
           <span>
             <span className="block text-sm text-subtle">Next: {next.company}</span>
             <span className="text-xl font-extrabold transition-colors group-hover:text-primary">
@@ -118,7 +123,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
             </span>
           </span>
           <ArrowRight className="size-6 shrink-0 text-primary" />
-        </Link>
+        </a>
       </nav>
     </Container>
   );

@@ -4,7 +4,7 @@ export const BASE_PATH = "/Portfolio";
 
 export const SITE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
 
-/** Next.js adds the base path to <Link> only. Use this for plain <a> and <img>. */
+/** Adds /Portfolio to a path. Every internal <a> and <img> needs this. */
 export const withBasePath = (path: string) => `${BASE_PATH}${path}`;
 
 /** Full address for metadata, structured data and the sitemap. */

@@ -32,8 +32,12 @@ createServer((request, response) => {
     return;
   }
 
-  let file = join(ROOT, normalize(decodeURIComponent(pathname.slice(BASE.length))));
-  if (!pathname.startsWith(`${BASE}/`)) file = "";
+  let file = "";
+  try {
+    if (pathname.startsWith(`${BASE}/`)) file = join(ROOT, normalize(decodeURIComponent(pathname.slice(BASE.length))));
+  } catch {
+    // A malformed address such as /Portfolio/%E0 shows the 404 page.
+  }
   if (file && existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
 
   const found = file.startsWith(ROOT) && existsSync(file);

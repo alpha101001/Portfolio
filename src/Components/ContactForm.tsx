@@ -66,7 +66,16 @@ const ContactForm = ({ email }: { email: string }) => {
   });
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4">
+    // Without JavaScript the form opens the visitor's email app. With no action, the browser
+    // would put the whole message in the page address.
+    <form
+      action={`mailto:${email}`}
+      method="post"
+      encType="text/plain"
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      className="grid gap-4"
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="from_name" label="Name" error={errors.from_name?.message}>
           <input

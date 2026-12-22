@@ -86,7 +86,7 @@ export const homeJsonLd = {
       headline: paper.title,
       url: paper.url,
       datePublished: paper.datePublished,
-      isPartOf: { "@type": "PublicationEvent", name: paper.venue },
+      publication: { "@type": "PublicationEvent", name: paper.venue },
       author: paper.authors.map((name) =>
         name === bio.name ? { "@id": personId } : { "@type": "Person", name },
       ),

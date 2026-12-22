@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#070814", colorScheme: "dark" };
 
 const RootLayout = ({ children }: { children: ReactNode }) => (
-  <html lang="en" data-scroll-behavior="smooth" className={poppins.variable}>
+  <html lang="en" className={poppins.variable}>
     <body className="font-sans">
       <a
         href="#main-content"
