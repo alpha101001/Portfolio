@@ -1,111 +1,31 @@
-import styled from "styled-components";
-import { skills } from "../../Data/Constant";
-import { glassChip } from "../UI/GlassStyles";
-import {
-  Card,
-  Eyebrow,
-  Section,
-  SectionDescription,
-  SectionHeader,
-  SectionInner,
-  SectionTitle,
-  Tag,
-} from "../UI/Primitives";
+import Image from "next/image";
+import { skillGroups } from "@/Data/Constant";
+import { Section } from "../UI/Primitives";
 
-const SkillsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 18px;
-`;
-
-const SkillCard = styled(Card)`
-  min-height: 100%;
-  padding: 22px;
-`;
-
-const SkillHeader = styled.div`
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 0 0 18px;
-`;
-
-const SkillTitle = styled.h3`
-  margin: 0;
-  color: ${({ theme }) => theme.color.text};
-  font-size: 1.15rem;
-  line-height: 1.35;
-`;
-
-const SkillCount = styled.span`
-  ${glassChip}
-  flex: 0 0 auto;
-  border-radius: ${({ theme }) => theme.radius.pill};
-  padding: 4px 9px;
-  color: ${({ theme }) => theme.color.primary};
-  font-size: 0.78rem;
-  font-weight: 800;
-`;
-
-const SkillList = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-`;
-
-const SkillTag = styled(Tag)`
-  min-height: 38px;
-`;
-
-const SkillImage = styled.img`
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-`;
-
-const Skills = () => {
-  return (
-    <Section id="Skills">
-      <SectionInner>
-        <SectionHeader>
-          <Eyebrow>Knowledge</Eyebrow>
-          <SectionTitle>Practical engineering toolkit</SectionTitle>
-          <SectionDescription>
-            A scan-friendly view of the technologies, systems, and engineering habits I use
-            to build maintainable product software.
-          </SectionDescription>
-        </SectionHeader>
-
-        <SkillsGrid>
-          {skills.map((skillGroup) => (
-            <SkillCard key={skillGroup.title}>
-              <SkillHeader>
-                <SkillTitle>{skillGroup.title}</SkillTitle>
-                <SkillCount>{skillGroup.skills.length}</SkillCount>
-              </SkillHeader>
-              <SkillList>
-                {skillGroup.skills.map((item) => (
-                  <SkillTag key={item.name}>
-                    {item.image && (
-                      <SkillImage
-                        src={item.image}
-                        alt=""
-                        width="22"
-                        height="22"
-                        loading="lazy"
-                      />
-                    )}
-                    {item.name}
-                  </SkillTag>
-                ))}
-              </SkillList>
-            </SkillCard>
-          ))}
-        </SkillsGrid>
-      </SectionInner>
-    </Section>
-  );
-};
+const Skills = () => (
+  <Section id="Skills" title="Skills">
+    <div className="grid gap-5 lg:grid-cols-3">
+      {skillGroups.map((group) => (
+        <section key={group.title} className="panel rounded-card p-5 md:p-6">
+          <h3 className="text-lg font-extrabold">{group.title}</h3>
+          <p className="mt-1 text-sm text-subtle">{group.summary}</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {group.skills.map((skill) => (
+              <li
+                key={skill.name}
+                className="flex min-h-10 items-center gap-2 rounded-full border border-line bg-white/5 px-3 text-[0.95rem] text-soft"
+              >
+                {skill.image && (
+                  <Image src={skill.image} alt="" width={20} height={20} className="size-5 object-contain" />
+                )}
+                {skill.name}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </Section>
+);
 
 export default Skills;

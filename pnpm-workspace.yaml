@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: true
+  # Images are prepared ahead of time, so Next.js never needs sharp here.
+  sharp: false
+  unrs-resolver: true

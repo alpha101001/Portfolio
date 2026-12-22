@@ -1,148 +1,95 @@
-import { useEffect, useMemo, useState } from "react";
-import styled from "styled-components";
-import { projects } from "../../Data/Constant";
-import ProjectCard from "../Cards/ProjectCard";
-import { glassControl, glassPanel } from "../UI/GlassStyles";
-import {
-  Eyebrow,
-  Section,
-  SectionDescription,
-  SectionHeader,
-  SectionInner,
-  SectionTitle,
-} from "../UI/Primitives";
+import Link from "next/link";
+import { type CaseStudy, caseStudies, coursework, projects } from "@/Data/Constant";
+import { ArrowRight, LogoTile, MetricValue, Section, TagList } from "../UI/Primitives";
 
-const filters = [
-  { label: "All", value: "all" },
-  { label: "Personal", value: "Self" },
-  { label: "Company", value: "Company" },
-] as const;
+const CaseStudyCard = ({ study, featured }: { study: CaseStudy; featured: boolean }) => (
+  <article
+    className={`panel relative flex flex-col gap-5 rounded-panel p-5 transition-colors hover:border-line-strong md:p-7 ${
+      featured ? "md:col-span-2 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-10" : ""
+    }`}
+  >
+    <div className="flex flex-1 flex-col gap-4">
+      <div className="flex items-center gap-3">
+        <LogoTile src={study.image} />
+        <p className="font-semibold text-muted">{study.company}</p>
+      </div>
+      <h3 className={`leading-snug font-extrabold ${featured ? "text-2xl md:text-3xl" : "text-xl"}`}>
+        {/* The link covers the whole card. */}
+        <Link href={`/work/${study.slug}/`} className="after:absolute after:inset-0 after:rounded-panel">
+          {study.title}
+        </Link>
+      </h3>
+      <p className="leading-relaxed text-muted">{study.summary}</p>
+      <TagList label={`Built with, ${study.company}`} tags={study.tags} />
+      <p className="mt-auto flex items-center gap-2 pt-1 font-semibold text-primary" aria-hidden="true">
+        Read the case study <ArrowRight />
+      </p>
+    </div>
 
-type ProjectFilter = (typeof filters)[number]["value"];
+    {featured && (
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1" aria-label="Results">
+        {study.metrics.map((metric) => (
+          <li key={metric.label} className="rounded-card border border-line bg-background/50 p-5">
+            <MetricValue metric={metric} className="text-4xl md:text-5xl" />
+            <p className="mt-2 font-semibold">{metric.label}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </article>
+);
 
-const isProjectFilter = (value: string | null): value is ProjectFilter =>
-  filters.some((filter) => filter.value === value);
+const Projects = () => (
+  <Section
+    id="Projects"
+    title="Selected work"
+    description="Three production projects: the problem, what I did, and what changed."
+  >
+    <div className="grid gap-5 md:grid-cols-2">
+      {caseStudies.map((study, index) => (
+        <CaseStudyCard key={study.slug} study={study} featured={index === 0} />
+      ))}
+    </div>
 
-const getInitialFilter = (): ProjectFilter => {
-  const params = new URLSearchParams(window.location.search);
-  const filter = params.get("project");
-
-  return isProjectFilter(filter) ? filter : "all";
-};
-
-const FilterGroup = styled.div`
-  ${glassPanel}
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 32px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  border-radius: ${({ theme }) => theme.radius.pill};
-  padding: 6px;
-`;
-
-const FilterButton = styled.button<{ $active: boolean }>`
-  ${glassControl}
-  min-height: 40px;
-  border-radius: ${({ theme }) => theme.radius.pill};
-  padding: 0 16px;
-  color: ${({ $active, theme }) =>
-    $active ? theme.color.background : theme.color.textMuted};
-  background: ${({ $active, theme }) =>
-    $active
-      ? `linear-gradient(135deg, ${theme.color.primary}, ${theme.color.primaryStrong})`
-      : theme.glass.control};
-  font-weight: 800;
-  transition:
-    background-color ${({ theme }) => theme.transition.fast},
-    color ${({ theme }) => theme.transition.fast};
-
-  &:hover {
-    color: ${({ $active, theme }) =>
-      $active ? theme.color.background : theme.color.text};
-    background: ${({ $active, theme }) =>
-      $active ? theme.color.primary : theme.color.surfaceSoft};
-  }
-
-  &:focus-visible {
-    outline: 3px solid ${({ theme }) => theme.color.focus};
-    outline-offset: 3px;
-  }
-`;
-
-const ProjectGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-
-  @media (max-width: 820px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const Projects = () => {
-  const [filter, setFilter] = useState<ProjectFilter>(getInitialFilter);
-
-  const visibleProjects = useMemo(() => {
-    if (filter === "all") {
-      return projects;
-    }
-
-    return projects.filter((project) => project.category === filter);
-  }, [filter]);
-
-  useEffect(() => {
-    const url = new URL(window.location.href);
-
-    if (filter === "all") {
-      url.searchParams.delete("project");
-    } else {
-      url.searchParams.set("project", filter);
-    }
-
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-  }, [filter]);
-
-  return (
-    <Section id="Projects">
-      <SectionInner>
-        <SectionHeader>
-          <Eyebrow>Projects</Eyebrow>
-          <SectionTitle>Selected work with practical outcomes</SectionTitle>
-          <SectionDescription>
-            Production work and personal systems presented by problem, solution, and
-            outcome so hiring teams can scan the engineering relevance quickly.
-          </SectionDescription>
-        </SectionHeader>
-
-        <FilterGroup aria-label="Project filters">
-          {filters.map((item) => (
-            <FilterButton
-              key={item.value}
-              type="button"
-              $active={filter === item.value}
-              aria-pressed={filter === item.value}
-              onClick={() => setFilter(item.value)}
-            >
-              {item.label}
-            </FilterButton>
-          ))}
-        </FilterGroup>
-
-        <ProjectGrid>
-          {visibleProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              featured={project.id === visibleProjects[0]?.id}
-            />
-          ))}
-        </ProjectGrid>
-      </SectionInner>
-    </Section>
-  );
-};
+    <h3 className="mt-12 mb-2 text-xl font-extrabold">Personal projects</h3>
+    <ul className="divide-y divide-line">
+      {projects.map((project) => (
+        <li
+          key={project.title}
+          className="grid gap-x-8 gap-y-2 py-5 md:grid-cols-[1.4fr_1fr_14rem] md:items-center"
+        >
+          <div>
+            <h4 className="text-lg font-semibold">{project.title}</h4>
+            <p className="text-muted">{project.description}</p>
+          </div>
+          <TagList label={`Built with, ${project.title}`} tags={project.tags} />
+          <p className="flex gap-1 md:justify-end">
+            {project.links.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                aria-label={`${project.title}: ${link.label}`}
+                className="flex min-h-11 items-center pr-3 font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                {link.label}
+              </a>
+            ))}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p className="mt-2 text-sm text-subtle">
+      Earlier coursework:{" "}
+      {coursework.map((item, index) => (
+        <span key={item.url}>
+          {index > 0 && ", "}
+          <a href={item.url} className="text-muted underline underline-offset-4 hover:text-primary">
+            {item.title}
+          </a>
+        </span>
+      ))}
+    </p>
+  </Section>
+);
 
 export default Projects;
