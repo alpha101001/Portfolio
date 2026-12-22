@@ -6,6 +6,23 @@ My portfolio, built with Next.js 16, React 19, TypeScript and Tailwind CSS 4, an
 
 ![Avishek Roy, Frontend Engineer. I make React and Next.js products fast and findable.](public/share.jpg)
 
+## Results
+
+Lighthouse on the live home page, mobile, before and after the move from a client-rendered Vite app (December 2026):
+
+| | Before | After |
+|---|---|---|
+| Performance | 73 | 100 |
+| Accessibility | 100 | 100 |
+| Best practices | 100 | 100 |
+| SEO | 91 | 100 |
+| Largest Contentful Paint | 3.6 s | 1.4 s |
+| Cumulative Layout Shift | 0.143 | 0 |
+| Page weight | 724 KiB | 245 KiB |
+| JavaScript | 98 KiB | 152 KiB |
+
+JavaScript grew because of the Next.js runtime. The page is faster anyway, because the content no longer waits for it.
+
 ## Decisions
 
 - **Static export.** GitHub Pages only serves files, so every page is generated at build time. Visitors and crawlers get the full content before any JavaScript runs.
