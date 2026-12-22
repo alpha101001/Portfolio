@@ -223,12 +223,10 @@ export const projects: Project[] = [
   {
     title: "Buddy Script",
     description:
-      "Social app with a feed, comments and likes, plus multi-factor sign-in and row-level security in the database.",
+      "Social app with a feed, comments and likes, plus optional multi-factor sign-in and row-level security in the database.",
     tags: ["Next.js 16", "TypeScript", "Supabase"],
-    links: [
-      { label: "Live", url: "https://buddy-script-beryl.vercel.app/" },
-      { label: "Code", url: "https://github.com/alpha101001/Buddy-Script" },
-    ],
+    // The live demo is left out until it works: its security policy blocks Next.js scripts.
+    links: [{ label: "Code", url: "https://github.com/alpha101001/Buddy-Script" }],
   },
   {
     title: "Remote Recruit",
