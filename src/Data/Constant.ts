@@ -1,594 +1,425 @@
+import type { StaticImageData } from "next/image";
+import AllThingsApiLogo from "../assets/AllThingsAPI.webp";
+import LynorgLogo from "../assets/Lynorg.webp";
+import SenseRespondLogo from "../assets/SenseRespond.webp";
+import AgentSkillsIcon from "../assets/AgentSkills.svg";
+import AntDesignIcon from "../assets/AntDesign.svg";
+import AnthropicIcon from "../assets/Anthropic.svg";
+import CursorIcon from "../assets/Cursor.svg";
+import DockerIcon from "../assets/Docker.svg";
+import FreelanceLogo from "../assets/Freelance.svg";
+import GithubActionsIcon from "../assets/GithubActions.svg";
+import GoIcon from "../assets/Go.svg";
+import JavaScriptIcon from "../assets/JavaScript.svg";
+import MCPToolsIcon from "../assets/MCPTools.svg";
+import MaterialUiIcon from "../assets/MaterialUI.svg";
+import NextJsIcon from "../assets/NextJs.svg";
+import NodeJsIcon from "../assets/NodeJs.svg";
+import PostgreSQLIcon from "../assets/PostgreSQL.svg";
 import ReactIcon from "../assets/ReactIcon.svg";
 import ReduxIcon from "../assets/ReduxIcon.svg";
-import MaterialUi from "../assets/MaterialUI.svg";
-import BloggingSite from "../assets/BloggingSite.png";
-import DBMSProject from "../assets/DBMSProject.png";
-import KUETLogoVector from "../assets/KUETLogoVector.svg";
-import NotreDameCollegeDhaka from "../assets/NotreDameCollegeDhaka.svg";
-import AllThingAPI from "../assets/companyProject.png";
-import SmartNotes from "../assets/SmartNotes.png";
-import Portfolio from "../assets/Portfolio.png";
-import School from "../assets/School.png";
-import SNR from "../assets/SNR.png";
-import LYNORG from "../assets/LYNORG.png";
-import Typescript from "../assets/Typescript.svg";
-import NextJs from "../assets/NextJs.svg";
-import Anthropic from "../assets/Anthropic.svg";
-import GoogleGemini from "../assets/GoogleGemini.svg";
-import Cursor from "../assets/Cursor.svg";
-import TailwindCSS from "../assets/TailwindCSS.svg";
-import NodeJs from "../assets/NodeJs.svg";
-import Go from "../assets/Go.svg";
-import Docker from "../assets/Docker.svg";
-import PostgreSQL from "../assets/PostgreSQL.svg";
-import MongoDB from "../assets/MongoDB.svg";
-import JavaScript from "../assets/JavaScript.svg";
-import Cpp from "../assets/Cpp.svg";
-import Antigravity from "../assets/Antigravity.svg";
-import Linux from "../assets/Linux.svg";
-import Git from "../assets/Git.svg";
-import AntDesign from "../assets/AntDesign.svg";
-import GithubActions from "../assets/GithubActions.svg";
-import AWS from "../assets/AWS.svg";
-import ShadhinMusic from "../assets/ShadhinMusic.svg";
-import LeetCode from "../assets/LeetCode.svg";
-import TryHackMe from "../assets/TryHackMe.svg";
-import Ethereum from "../assets/Ethereum.svg";
-import SocketIO from "../assets/SocketIO.svg";
-import RestAPI from "../assets/RestAPI.svg";
-import AuthLock from "../assets/AuthLock.svg";
-import Performance from "../assets/Performance.svg";
-import SystemDesign from "../assets/SystemDesign.svg";
-import Scalability from "../assets/Scalability.svg";
-import ResumePdf from "../assets/AVISHEK_ROY.pdf";
-import AgentSkills from "../assets/AgentSkills.svg";
-import MCPTools from "../assets/MCPTools.svg";
-import A2AIcon from "../assets/A2A.svg";
-import AISDLC from "../assets/AISDLC.svg";
-import SecurityAudit from "../assets/SecurityAudit.svg";
+import RestApiIcon from "../assets/RestAPI.svg";
+import ShadhinMusicLogo from "../assets/ShadhinMusic.svg";
+import SocketIoIcon from "../assets/SocketIO.svg";
+import TailwindIcon from "../assets/TailwindCSS.svg";
+import TypescriptIcon from "../assets/Typescript.svg";
 import ZustandIcon from "../assets/Zustand.svg";
-import StyledComponentsIcon from "../assets/StyledComponents.svg";
-import SQLBadge from "../assets/SQLBadge.svg";
-import OperatingSystem from "../assets/OperatingSystem.svg";
-import FreelanceLogo from "../assets/Freelance.svg";
 
-export interface Bio {
-  name: string;
-  roleLine: string;
-  headline: string;
-  headlineAccent: string;
-  valueProposition: string;
-  roles: string[];
-  description: string;
-  email?: string;
-  emailLabel: string;
-  phone?: string;
-  location: string;
-  availability: string;
-  snapshotTitle: string;
-  snapshotSummary: string;
-  proofPoints: {
-    value: string;
-    label: string;
-    detail: string;
-  }[];
-  achievementHighlights: string[];
-  leetcodeLabel: string;
-  tryHackMeLabel: string;
-  github: string;
-  resume: string;
-  linkedin?: string;
-  twitter?: string;
-  instagram?: string;
-  facebook?: string;
+export interface Metric {
+  /** Starting value. Leave out when there is no before/after comparison. */
+  from?: string;
+  value: string;
+  label: string;
+  detail: string;
 }
 
 export interface SkillItem {
   name: string;
-  image?: string;
+  image?: StaticImageData;
 }
 
-export interface Skill {
+export interface SkillGroup {
   title: string;
+  summary: string;
   skills: SkillItem[];
 }
 
 export interface Experience {
-  id: number;
-  image?: string;
+  id: string;
+  image: StaticImageData;
   role: string;
   company: string;
   date: string;
-  location?: string;
-  description: string;
+  location: string;
   impactBullets: string[];
   skills: string[];
-  document?: string;
+  caseStudySlug?: string;
 }
 
-export interface Education {
-  id: number;
-  image: string;
-  school: string;
-  date: string;
-  description: string;
-  degree: string;
-}
-
-export interface ProjectMember {
-  name: string;
-  image: string;
-  linkedin: string;
-  github: string;
+export interface CaseStudy {
+  slug: string;
+  title: string;
+  company: string;
+  role?: string;
+  date?: string;
+  image: StaticImageData;
+  /** One sentence for cards, search results and share previews. */
+  summary: string;
+  metrics: Metric[];
+  problem: string;
+  work: string[];
+  result: string;
+  tags: string[];
+  website: { label: string; url: string };
 }
 
 export interface Project {
-  id: number;
   title: string;
-  date: string;
   description: string;
-  problem?: string;
-  solution?: string;
-  outcome?: string;
-  image?: string;
-  visualType?: "brand" | "screenshot";
-  visualAccent?: "cyan" | "magenta" | "yellow" | "green";
   tags: string[];
-  category: "Self" | "Company" | "Conference paper";
-  github?: string;
-  webapp?: string;
-  members?: ProjectMember[];
-  paperLink?: string;
-  isLive?: boolean;
-  liveURL?: string;
+  links: { label: string; url: string }[];
 }
 
-export interface Timeline {
-  year: number;
-  text: string;
+export interface Publication {
+  title: string;
+  authors: string[];
+  authorPosition: string;
+  description: string;
+  venue: string;
+  datePublished: string;
+  url: string;
+  doi: string;
 }
 
-export const bio: Bio = {
+export const bio = {
   name: "Avishek Roy",
-  roleLine: "AI-driven Software Engineer | React, Next.js, TypeScript",
-  headline: "Secure, scalable React systems for product teams",
-  headlineAccent: "product teams",
+  role: "Frontend Engineer",
+  stackLine: "React · Next.js · TypeScript",
+  headline: "I make React and Next.js products fast and findable.",
   valueProposition:
-    "System-driven software engineer building production-ready React and Next.js systems with secure API integration, performance discipline, and AI-assisted SDLC practices.",
-  roles: [
-    "React/Next.js Interfaces",
-    "Secure API Integration",
-    "Performance & SEO",
-    "AI-assisted SDLC",
-  ],
-  description:
-    "Software engineer focused on scalable frontend systems, secure integrations, and product-minded delivery. I use AI-assisted workflows as a development accelerator while keeping code review, accessibility, security review, and production reliability at the center.",
+    "Building production interfaces since 2022: music streaming, real-time ERP and API tooling. I use Claude Code and Codex to move faster, with code review at the center.",
+  /** Written in the third person so it still makes sense when quoted on its own. */
+  about:
+    "Avishek Roy is a frontend engineer in Dhaka, Bangladesh, specializing in React, Next.js and TypeScript. At Shadhin Music, Avishek raised the web app's Lighthouse score from 42 to 85 and grew its discoverable pages from 2 to more than 500. Avishek has worked remotely for clients and teams in the USA and is open to international remote roles.",
   email: "csekuet.avi.053@gmail.com",
-  emailLabel: "csekuet.avi.053@gmail.com",
-  phone: "+8801318755423",
   location: "Dhaka, Bangladesh",
-  availability: "Open to software engineering opportunities",
-  snapshotTitle: "Capability snapshot",
-  snapshotSummary: "Production performance, SEO scale, algorithms, and practical security growth.",
-  proofPoints: [
-    {
-      value: "42 -> 85",
-      label: "Lighthouse uplift",
-      detail: "Performance optimization at Shadhin Music",
-    },
-    {
-      value: "500+",
-      label: "Discoverable pages",
-      detail: "Dynamic rendering for SEO visibility",
-    },
-    {
-      value: "130+",
-      label: "LeetCode problems",
-      detail: "DSA and algorithmic practice",
-    },
-    {
-      value: "28+",
-      label: "TryHackMe rooms",
-      detail: "Practical cybersecurity learning",
-    },
-  ],
-  achievementHighlights: ["CTF rank 48", "Math Olympiad rank 9"],
-  leetcodeLabel: "x64bit",
-  tryHackMeLabel: "64bitX",
+  timeZone: "UTC+6",
+  availability: "Open to remote frontend roles",
   github: "https://github.com/alpha101001",
-  resume: ResumePdf,
   linkedin: "https://www.linkedin.com/in/avishek-roy-/",
-  facebook: "https://www.facebook.com/king101001/",
+  leetcode: "https://leetcode.com/u/x64bit/",
+  tryHackMe: "https://tryhackme.com/p/64bitX",
+  resumePath: "/Avishek_Roy_Frontend_Engineer.pdf",
 };
 
-export const skills: Skill[] = [
+export const facts: { label: string; value: string }[] = [
+  { label: "Role", value: "Frontend engineer at Shadhin Music" },
+  { label: "Core stack", value: "React, Next.js, TypeScript" },
+  { label: "Experience", value: "Building for the web since June 2022" },
+  { label: "AI workflow", value: "Claude Code and Codex, with human review" },
+  { label: "Location", value: `${bio.location} (${bio.timeZone})` },
+  { label: "Availability", value: bio.availability },
+];
+
+export const proofPoints: Metric[] = [
   {
-    title: "AI & Agentic Engineering",
-    skills: [
-      { name: "Antigravity", image: Antigravity },
-      { name: "Cursor", image: Cursor },
-      { name: "Claude Code", image: Anthropic },
-      { name: "Gemini CLI", image: GoogleGemini },
-      { name: "Agent Skills", image: AgentSkills },
-      { name: "MCP Tools", image: MCPTools },
-      { name: "A2A", image: A2AIcon },
-      { name: "Prompt Engineering", image: GoogleGemini },
-      { name: "AI SDLC Management", image: AISDLC },
-      { name: "AI-Assisted Security Audits", image: SecurityAudit },
-    ],
+    from: "42",
+    value: "85",
+    label: "Lighthouse score",
+    detail: "Shadhin Music web app",
   },
   {
-    title: "Frontend Engineering",
-    skills: [
-      { name: "React.js", image: ReactIcon },
-      { name: "Next.js", image: NextJs },
-      { name: "Redux Toolkit", image: ReduxIcon },
-      { name: "Zustand", image: ZustandIcon },
-      { name: "Material UI", image: MaterialUi },
-      { name: "Ant Design", image: AntDesign },
-      { name: "Styled Components", image: StyledComponentsIcon },
-      { name: "Tailwind CSS", image: TailwindCSS },
-    ],
+    from: "2",
+    value: "500+",
+    label: "Discoverable pages",
+    detail: "Shadhin Music web app",
   },
   {
-    title: "Programming Languages",
-    skills: [
-      { name: "TypeScript", image: Typescript },
-      { name: "JavaScript", image: JavaScript },
-      { name: "Go", image: Go },
-      { name: "C++", image: Cpp },
-      { name: "SQL", image: SQLBadge },
-    ],
+    value: "3",
+    label: "Published papers",
+    detail: "IEEE and ACM, one as first author",
   },
   {
-    title: "Systems Architecture & Integration",
-    skills: [
-      { name: "REST API Architecture", image: RestAPI },
-      { name: "WebSockets", image: SocketIO },
-      { name: "Node.js", image: NodeJs },
-      { name: "Access Control", image: AuthLock },
-      { name: "System Design", image: SystemDesign },
-      { name: "Operating System Concepts", image: OperatingSystem },
-      { name: "Scalability Validation", image: Scalability },
-    ],
-  },
-  {
-    title: "Databases, DevOps & Infrastructure",
-    skills: [
-      { name: "PostgreSQL", image: PostgreSQL },
-      { name: "MongoDB", image: MongoDB },
-      { name: "Docker", image: Docker },
-      { name: "CI/CD Pipelines", image: GithubActions },
-      { name: "Git & GitHub", image: Git },
-      { name: "Linux", image: Linux },
-      { name: "AWS (Basic)", image: AWS },
-    ],
-  },
-  {
-    title: "Core Engineering & Security",
-    skills: [
-      { name: "Data Structures & Algorithms", image: LeetCode },
-      { name: "Cybersecurity Principles", image: TryHackMe },
-      { name: "Performance Optimization", image: Performance },
-      { name: "Blockchain Principles", image: Ethereum },
-    ],
-  },
-  {
-    title: "Product Engineering & Testing",
-    skills: [
-      { name: "Product Thinking" },
-      { name: "Code Review" },
-      { name: "Debugging" },
-      { name: "Accessibility" },
-      { name: "Quality Assurance" },
-      { name: "Performance Budgets", image: Performance },
-    ],
+    value: "150+",
+    label: "LeetCode problems",
+    detail: "Data structures and algorithms",
   },
 ];
 
-export const experiences: Experience[] = [
+export const caseStudies: CaseStudy[] = [
   {
-    id: 0,
-    image: ShadhinMusic,
-    role: "Software Engineer",
+    slug: "shadhin-music",
+    title: "Making a music platform fast and searchable",
     company: "Shadhin Music",
-    date: "August 2025 - Present",
-    location: "On-site, Bangladesh",
-    description:
-      "Performance-focused product engineering for a Next.js music platform with SEO, rendering, and frontend reliability work.",
-    impactBullets: [
-      "Improved Google Lighthouse score from 42 to 85 through performance and rendering optimization.",
-      "Increased discoverable pages from 2 to 500+ with dynamic rendering systems.",
-      "Built secure, responsive features with Zustand state management and backend API integration.",
-      "Used AI-assisted workflows to accelerate delivery while preserving code review discipline.",
-    ],
-    skills: ["Next.js", "JavaScript", "Tailwind CSS", "Zustand", "SEO", "AI-assisted Development"],
-  },
-  {
-    id: 1,
-    image: LYNORG,
     role: "Software Engineer",
-    company: "LynOrg Technologies Limited",
-    date: "January 2025 - July 2025",
-    location: "On-site, Bangladesh",
-    description:
-      "Enterprise interface work for ERP workflows, dashboards, large datasets, and real-time operational screens.",
-    impactBullets: [
-      "Built ERP dashboards and data-heavy interfaces with React, TypeScript, and Ant Design.",
-      "Implemented WebSocket-powered real-time features for synchronized operational workflows.",
-      "Integrated and tested REST APIs with backend engineers across enterprise modules.",
-      "Optimized rendering paths for large datasets and complex component trees.",
+    date: "August 2025 to present",
+    image: ShadhinMusicLogo,
+    summary:
+      "Raised the Next.js web app's Lighthouse score from 42 to 85 and grew its discoverable pages from 2 to more than 500.",
+    metrics: [
+      { from: "42", value: "85", label: "Lighthouse score", detail: "Google Lighthouse" },
+      { from: "2", value: "500+", label: "Discoverable pages", detail: "Through dynamic rendering" },
     ],
-    skills: ["React.js", "TypeScript", "Ant Design", "WebSockets", "Redux Toolkit", "REST API"],
+    problem:
+      "The web app was slow, with a Lighthouse score of 42, and search engines could discover only two pages. Both limited organic growth.",
+    work: [
+      "Optimized rendering and state management, and reworked code structure, in the Next.js app.",
+      "Built dynamic rendering and page generation, so content gets its own page that search engines can find.",
+      "Built responsive interfaces with Zustand for state, connected to backend APIs with access control and data validation.",
+      "Used AI-assisted workflows to move faster while keeping code review discipline.",
+    ],
+    result:
+      "The Lighthouse score doubled from 42 to 85, and discoverable pages went from 2 to more than 500.",
+    tags: ["Next.js", "JavaScript", "Tailwind CSS", "Zustand", "SEO"],
+    website: { label: "Visit shadhinmusic.com", url: "https://shadhinmusic.com/" },
   },
   {
-    id: 2,
-    image: SNR,
+    slug: "lynorg-erp",
+    title: "A real-time interface for ERP operations",
+    company: "Lynorg Technologies Limited",
     role: "Software Engineer",
-    company: "Sense & Response Software LLC",
-    date: "June 2024 - December 2024",
-    location: "Remote, USA",
-    description:
-      "React and TypeScript application delivery with stronger standards, security-minded review, and responsiveness improvements.",
-    impactBullets: [
-      "Built and maintained scalable React applications with TypeScript and Material UI.",
-      "Strengthened ESLint and security practices to reduce production bug risk.",
-      "Improved loading behavior and responsiveness with code splitting and architecture cleanup.",
-      "Used AI-assisted debugging workflows to speed up issue isolation and fixes.",
+    date: "January 2025 to July 2025",
+    image: LynorgLogo,
+    summary:
+      "Built data-heavy ERP dashboards in React that update live over WebSockets and stay responsive with large datasets.",
+    metrics: [],
+    problem:
+      "ERP users needed responsive dashboards and synchronized data views, with large datasets behind them.",
+    work: [
+      "Built dashboards and data-heavy screens with React and Ant Design.",
+      "Added WebSocket updates, so operational screens stay in sync without a refresh.",
+      "Kept large datasets responsive with debouncing, code splitting and leaner component trees.",
+      "Designed, integrated and tested REST APIs together with the backend engineers.",
     ],
-    skills: ["React.js", "TypeScript", "Material UI", "Redux Toolkit", "ESLint", "REST API"],
+    result:
+      "Operations teams got live visibility of their workflows, on screens that keep up with large datasets.",
+    tags: ["React", "JavaScript", "Ant Design", "Material UI", "Redux Toolkit", "WebSockets"],
+    website: { label: "Visit lynorg.com", url: "https://www.lynorg.com/" },
   },
   {
-    id: 3,
-    image: FreelanceLogo,
-    role: "Frontend Developer (Web)",
-    company: "Freelance",
-    date: "June 2022 - May 2024",
-    location: "Remote, USA",
-    description:
-      "Remote client delivery across full SDLC ownership, secure frontend implementation, component architecture, and maintainability.",
-    impactBullets: [
-      "Managed the complete SDLC for individual remote clients.",
-      "Translated business requirements into scalable, secure web applications.",
-      "Designed custom component architectures and secure client-side features.",
-      "Performed extensive debugging to improve maintainability across client-facing delivery cycles.",
+    slug: "all-things-api",
+    title: "Modernizing a legacy React codebase",
+    company: "All Things API",
+    image: AllThingsApiLogo,
+    summary:
+      "Gave a legacy React codebase shared standards, a reusable component library, translations and role-based access.",
+    metrics: [],
+    problem:
+      "Legacy modules needed consistency, reusable interface parts and safer role-based access.",
+    work: [
+      "Introduced code standards with TypeScript and ESLint to catch bugs before release.",
+      "Built a reusable component library for a consistent interface.",
+      "Added internationalization, so the interface can be offered in more languages.",
+      "Implemented role-based authentication for the management workflows.",
     ],
-    skills: ["React.js", "JavaScript", "HTML/CSS", "Secure Client-side Features", "SDLC Management"],
-  },
-];
-
-export const education: Education[] = [
-  {
-    id: 0,
-    image: KUETLogoVector,
-    school: "Khulna University of Engineering & Technology, Khulna",
-    date: "2019 - 2024",
-    description:
-      "I earned a Bachelor's degree in Computer Science and Engineering.",
-    degree: "Bachelor of Science - BSc, Computer Science and Engineering",
-  },
-  {
-    id: 1,
-    image: NotreDameCollegeDhaka,
-    school: "Notre Dame College, Dhaka",
-    date: "2016 - 2018",
-    description:
-      "I completed my intermediate education at Notre Dame College, Dhaka, where I studied Science.",
-    degree: "Higher Secondary Certificate - HSC, Science",
-  },
-  {
-    id: 2,
-    image: School,
-    school: "Seroil Govt. High School, Rajshahi",
-    date: "2016",
-    description:
-      "I completed my secondary education at Seroil Govt. High School, Rajshahi, where I studied Science.",
-    degree: "Secondary School Certificate - SSC, Science",
+    result:
+      "The application became more consistent and easier to extend, with fewer places for bugs to hide.",
+    tags: ["React", "TypeScript", "Material UI", "Redux Toolkit", "ESLint", "REST API"],
+    website: { label: "Visit ata.dev", url: "https://ata.dev/" },
   },
 ];
 
 export const projects: Project[] = [
   {
-    id: 0,
-    title: "Shadhin Music – Performance & SEO Overhaul",
-    date: "August 2025 - Present",
+    title: "Buddy Script",
     description:
-      "Performance and SEO work for a production Next.js music platform.",
-    problem: "Slow performance and a small SEO surface limited organic growth.",
-    solution:
-      "Optimized rendering, state management, and dynamic page generation.",
-    outcome:
-      "Lighthouse improved from 42 to 85, and discoverable pages increased from 2 to 500+.",
-    image: ShadhinMusic,
-    visualType: "brand",
-    visualAccent: "cyan",
-    tags: ["Next.js", "JavaScript", "Tailwind CSS", "Zustand", "SEO"],
-    category: "Company",
-    isLive: false,
-    liveURL: "",
+      "Social app with a feed, comments and likes, plus optional multi-factor sign-in and row-level security in the database.",
+    tags: ["Next.js 16", "TypeScript", "Supabase"],
+    // The live demo is left out until it works: its security policy blocks Next.js scripts.
+    links: [{ label: "Code", url: "https://github.com/alpha101001/Buddy-Script" }],
   },
   {
-    id: 2,
-    title: "All Things API – Codebase Modernization",
-    date: "",
+    title: "Remote Recruit",
     description:
-      "Modernization work for a remote company management codebase.",
-    problem:
-      "Legacy modules needed consistency, reusable UI, and safer role-based flows.",
-    solution:
-      "Added standards, reusable components, i18n support, and role-based authentication.",
-    outcome:
-      "Reduced bug risk and made the application easier to extend across management workflows.",
-    image: AllThingAPI,
-    visualType: "brand",
-    visualAccent: "magenta",
-    tags: ["React.js", "TypeScript", "Material UI", "Redux Toolkit", "REST API", "Git"],
-    category: "Company",
-    isLive: true,
-    liveURL: "https://dev.web.apitestsuite.com/",
+      "Responsive features page built from a supplied Figma design, with unit and end-to-end tests.",
+    tags: ["React 19", "Tailwind CSS 4", "Vitest", "Playwright"],
+    links: [
+      { label: "Live", url: "https://soft-tanuki-3c82af.netlify.app/" },
+      { label: "Code", url: "https://github.com/alpha101001/Remote-Recruit" },
+    ],
   },
   {
-    id: 1,
-    title: "UI for Lynorg Workflow – Real-Time ERP Interface",
-    date: "January 2025 - July 2025",
-    description:
-      "Real-time ERP interface work for enterprise operational workflows.",
-    problem:
-      "ERP users needed responsive dashboards and synchronized data views.",
-    solution:
-      "Built data-heavy React screens with REST integration and WebSocket updates.",
-    outcome:
-      "Delivered faster operational screens with real-time workflow visibility and cleaner dashboard interactions.",
-    visualAccent: "yellow",
-    tags: ["React.js", "JavaScript", "Ant Design", "Material UI", "Redux Toolkit", "WebSockets"],
-    category: "Company",
-    isLive: false,
-    liveURL: "",
-  },
-  {
-    id: 5,
-    title: "Portfolio",
-    date: "September 2024",
-    description:
-      "Static personal portfolio built to present engineering work, projects, and professional context.",
-    problem:
-      "The portfolio needed to communicate engineering credibility quickly.",
-    solution:
-      "Built a static Vite and React site with accessible sections and GitHub Pages deployment.",
-    outcome:
-      "Creates a maintainable recruiting surface for experience, skills, projects, research, education, and contact.",
-    image: Portfolio,
-    visualType: "screenshot",
-    visualAccent: "green",
-    tags: ["React.js", "TypeScript", "Styled Components", "Vite"],
-    category: "Self",
-    github: "https://github.com/alpha101001/Portfolio",
-    webapp: "https://github.com/alpha101001/Portfolio",
-    isLive: true,
-    liveURL: "https://alpha101001.github.io/Portfolio/",
-  },
-  {
-    id: 3,
     title: "Smart Notes",
-    date: "December 2024",
-    description:
-      "Responsive note-taking application for creating and editing notes.",
-    problem:
-      "Users needed a simple note workflow with predictable state handling.",
-    solution:
-      "Built the frontend with React.js, Material UI, and Redux Toolkit.",
-    outcome:
-      "Provides a clean personal productivity interface with live deployment and source code available.",
-    image: SmartNotes,
-    visualType: "screenshot",
-    visualAccent: "cyan",
-    tags: ["React.js", "Material UI", "Redux Toolkit", "Responsive UI"],
-    category: "Self",
-    github: "https://github.com/alpha101001/SmartNotes-frontend",
-    webapp: "https://github.com/alpha101001/SmartNotes-frontend",
-    isLive: true,
-    liveURL: "https://smart-notes-five.vercel.app/",
+    description: "Note-taking app with a React frontend and a separate Express API.",
+    tags: ["React", "Redux Toolkit", "Material UI", "Express"],
+    links: [
+      { label: "Live", url: "https://smart-notes-five.vercel.app/" },
+      { label: "Frontend", url: "https://github.com/alpha101001/SmartNotes-frontend" },
+      { label: "Backend", url: "https://github.com/alpha101001/SmartNotes-backend" },
+    ],
   },
   {
-    id: 4,
-    title: "Smart Notes Backend",
-    date: "December 2024",
+    title: "This portfolio",
     description:
-      "Backend service for the Smart Notes application.",
-    problem:
-      "The note-taking frontend needed a service layer for data management.",
-    solution:
-      "Developed an Express.js backend to support the note workflow.",
-    outcome:
-      "Complements the Smart Notes frontend with a separated backend codebase.",
-    visualAccent: "magenta",
-    tags: ["Express.js", "Backend", "REST API"],
-    category: "Self",
-    github: "https://github.com/alpha101001/SmartNotes-backend",
-    webapp: "https://github.com/alpha101001/SmartNotes-backend",
-    isLive: false,
-    liveURL: "https://smart-notes-five.vercel.app/",
-  },
-  {
-    id: 6,
-    title: "DBMS Project",
-    date: "March 2022 - April 2022",
-    description:
-      "SQL project covering query patterns, data manipulation, and analytics examples.",
-    problem:
-      "The project needed to demonstrate database fundamentals through SQL examples.",
-    solution:
-      "Implemented queries from basic retrieval to manipulation and analytics.",
-    outcome:
-      "Shows database fundamentals that support backend and data-driven application work.",
-    image: DBMSProject,
-    visualType: "screenshot",
-    visualAccent: "yellow",
-    tags: ["SQL"],
-    category: "Self",
-    github: "https://github.com/alpha101001/DBMS_Project",
-    webapp: "https://github.com/alpha101001/DBMS_Project",
-    isLive: false,
-    liveURL: "",
-  },
-  {
-    id: 7,
-    title: "Blogging-Site",
-    date: "April 2022 - May 2022",
-    description:
-      "Blogging platform built with ASP.NET and MySQL.",
-    problem:
-      "Everyday bloggers needed a simple platform for sharing posts.",
-    solution:
-      "Built a dynamic blogging site with ASP.NET and a MySQL database.",
-    outcome:
-      "Documents earlier full-stack fundamentals across server-rendered UI and relational data.",
-    image: BloggingSite,
-    visualType: "screenshot",
-    visualAccent: "green",
-    tags: ["C#", "MySQL", "ASP.NET"],
-    category: "Self",
-    github: "https://github.com/alpha101001/Blogging-Site-Web-Project---ASP.NET-",
-    webapp: "https://github.com/alpha101001/Blogging-Site-Web-Project---ASP.NET-",
-    isLive: false,
-    liveURL: "",
+      "Next.js static export on GitHub Pages. Every page is ready-made HTML, so you can read it before JavaScript loads.",
+    tags: ["Next.js 16", "TypeScript", "Tailwind CSS 4"],
+    links: [{ label: "Code", url: "https://github.com/alpha101001/Portfolio" }],
   },
 ];
 
-export const conferencePapers: Project[] = [
+export const coursework: { title: string; url: string }[] = [
+  { title: "SQL and PL/SQL database project", url: "https://github.com/alpha101001/DBMS_Project" },
   {
-    id: 0,
+    title: "ASP.NET blogging site",
+    url: "https://github.com/alpha101001/Blogging-Site-Web-Project---ASP.NET-",
+  },
+];
+
+export const experiences: Experience[] = [
+  {
+    id: "shadhin-music",
+    image: ShadhinMusicLogo,
+    role: "Software Engineer",
+    company: "Shadhin Music",
+    date: "August 2025 to present",
+    location: "Dhaka, on-site",
+    impactBullets: [
+      "Raised the Google Lighthouse score from 42 to 85 through rendering and code-structure work.",
+      "Grew discoverable pages from 2 to more than 500 with dynamic rendering.",
+      "Built secure, responsive features with Zustand and backend API integration.",
+      "Used AI-assisted workflows to ship faster while keeping code review discipline.",
+    ],
+    skills: ["Next.js", "JavaScript", "Tailwind CSS", "Zustand", "SEO"],
+    caseStudySlug: "shadhin-music",
+  },
+  {
+    id: "lynorg",
+    image: LynorgLogo,
+    role: "Software Engineer",
+    company: "Lynorg Technologies Limited",
+    date: "January 2025 to July 2025",
+    location: "Dhaka, on-site",
+    impactBullets: [
+      "Built ERP dashboards and data-heavy interfaces with React and Ant Design.",
+      "Added WebSocket updates that keep operational screens in sync.",
+      "Optimized rendering for large datasets and complex component trees.",
+      "Integrated and tested REST APIs with the backend engineers.",
+    ],
+    skills: ["React", "JavaScript", "Ant Design", "Redux Toolkit", "WebSockets"],
+    caseStudySlug: "lynorg-erp",
+  },
+  {
+    id: "sense-respond",
+    image: SenseRespondLogo,
+    role: "Software Engineer",
+    company: "Sense & Respond Software LLC",
+    date: "June 2024 to December 2024",
+    location: "Remote, USA",
+    impactBullets: [
+      "Built and maintained scalable React applications with TypeScript and Material UI.",
+      "Set code standards and security practices with ESLint, which reduced production bugs.",
+      "Improved load time and responsiveness with code splitting and a cleaner architecture.",
+    ],
+    skills: ["React", "TypeScript", "Material UI", "Redux Toolkit", "ESLint"],
+  },
+  {
+    id: "freelance",
+    image: FreelanceLogo,
+    role: "Frontend Developer",
+    company: "Freelance",
+    date: "June 2022 to May 2024",
+    location: "Remote, USA",
+    impactBullets: [
+      "Ran complete projects for individual clients, from requirements to deployment.",
+      "Turned business requirements into secure, maintainable web applications.",
+      "Designed custom component architectures and secure client-side features.",
+    ],
+    skills: ["React", "JavaScript", "HTML", "CSS"],
+  },
+];
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: "Core frontend",
+    summary: "My main tools for production interfaces.",
+    skills: [
+      { name: "React", image: ReactIcon },
+      { name: "Next.js", image: NextJsIcon },
+      { name: "TypeScript", image: TypescriptIcon },
+      { name: "JavaScript", image: JavaScriptIcon },
+      { name: "Tailwind CSS", image: TailwindIcon },
+      { name: "Redux Toolkit", image: ReduxIcon },
+      { name: "Zustand", image: ZustandIcon },
+      { name: "Material UI", image: MaterialUiIcon },
+      { name: "Ant Design", image: AntDesignIcon },
+    ],
+  },
+  {
+    title: "AI-assisted engineering",
+    summary: "Agents draft and explore. I decide, review and test.",
+    skills: [
+      { name: "Claude Code", image: AnthropicIcon },
+      { name: "Codex" },
+      { name: "Cursor", image: CursorIcon },
+      { name: "MCP tools", image: MCPToolsIcon },
+      { name: "Agent Skills", image: AgentSkillsIcon },
+    ],
+  },
+  {
+    title: "Working knowledge",
+    summary: "Enough to work well with backend and platform teams.",
+    skills: [
+      { name: "REST APIs", image: RestApiIcon },
+      { name: "WebSockets", image: SocketIoIcon },
+      { name: "Node.js", image: NodeJsIcon },
+      { name: "PostgreSQL", image: PostgreSQLIcon },
+      { name: "Docker", image: DockerIcon },
+      { name: "CI/CD", image: GithubActionsIcon },
+      { name: "Go", image: GoIcon },
+    ],
+  },
+];
+
+export const publications: Publication[] = [
+  {
     title:
       "A Scalable Cross-Border Payment System based on Consortium Blockchain Ensuring Auditability",
-    date: "2023",
+    authors: ["Avishek Roy", "Md. Ahsan Habib", "Shahid Hasan", "Abu Taher Md Shifat"],
+    authorPosition: "First author",
     description:
-      "First Author. This paper presents a scalable cross-border payment system based on a consortium blockchain that ensures auditability and transparency.",
-    tags: ["Blockchain", "Solidity", "Polygon", "Thirdweb"],
-    category: "Conference paper",
-    paperLink: "https://ieeexplore.ieee.org/document/10427617",
+      "A cross-border payment system on a consortium blockchain, designed for scale, transparency and auditability.",
+    venue: "IEEE EICT 2023",
+    datePublished: "2023-12-07",
+    url: "https://ieeexplore.ieee.org/document/10427617",
+    doi: "10.1109/eict61409.2023.10427617",
   },
   {
-    id: 1,
     title:
-      "Sociala: An Incentivized Decentralized Social Media for Writers based on Blockchain using modified Delegated Proof of Stake | 10th International Conference on Networking, Systems and Security",
-    date: "2023",
+      "Sociala: An Incentivized Decentralized Social Media for Writers based on Blockchain using modified Delegated Proof of Stake",
+    authors: ["Shahid Hasan", "Md. Ahsan Habib", "Avishek Roy", "Abu Taher Md Shifat"],
+    authorPosition: "Third author",
     description:
-      "Third Author. This paper presents Sociala, a blockchain framework for writers that addresses decentralization challenges in social media. By using a modified DPoS algorithm, it enhances stability and mitigates vulnerabilities in existing systems.",
-    tags: ["Blockchain", "Solidity"],
-    category: "Conference paper",
-    paperLink: "https://dl.acm.org/doi/10.1145/3629188.3629198",
+      "A blockchain framework that rewards writers, using a modified consensus method for better stability.",
+    venue: "ACM NSysS 2023",
+    datePublished: "2023-12-21",
+    url: "https://dl.acm.org/doi/10.1145/3629188.3629198",
+    doi: "10.1145/3629188.3629198",
   },
   {
-    id: 2,
-    title:
-      "QEdu: A Quantum-Safe Blockchain Framework to Secure and Verify Educational Credentials",
-    date: "2023",
+    title: "QEdu: A Quantum-Safe Blockchain Framework to Secure and Verify Educational Credentials",
+    authors: ["Abu Taher Md Shifat", "Md. Ahsan Habib", "Shahid Hasan", "Avishek Roy"],
+    authorPosition: "Fourth author",
     description:
-      "Fourth Author. This paper presents QEdu, a consortium blockchain framework designed to secure educational credentials using quantum-safe Elgamal-like cryptography.",
-    tags: ["Blockchain", "Solidity"],
-    category: "Conference paper",
-    paperLink: "https://ieeexplore.ieee.org/document/10441286",
+      "A consortium blockchain that protects educational credentials with quantum-safe cryptography.",
+    venue: "IEEE ICCIT 2023",
+    datePublished: "2023-12-13",
+    url: "https://ieeexplore.ieee.org/document/10441286",
+    doi: "10.1109/iccit60459.2023.10441286",
   },
 ];
 
-export const timelineData: Timeline[] = [];
+export const education = {
+  school: "Khulna University of Engineering & Technology (KUET)",
+  degree: "BSc in Computer Science and Engineering",
+  date: "2019 to 2024",
+  highlights: [
+    "Three published papers on blockchain systems",
+    "9th in the KUET Math Olympiad, 2019",
+    "48th in the intra-university Capture the Flag security contest",
+    "28+ security rooms completed on TryHackMe",
+  ],
+  earlier: [
+    "Higher Secondary Certificate, Science: Notre Dame College, Dhaka (2016 to 2018)",
+    "Secondary School Certificate, Science: Seroil Govt. High School, Rajshahi (2016)",
+  ],
+};

@@ -7,9 +7,9 @@ export interface ContactFormData {
 
 const emailConfig = {
   endpoint: "https://api.emailjs.com/api/v1.0/email/send-form",
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID ?? "service_alpha",
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? "template_drv7ed4",
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY ?? "cDTK7OE1cfnZJOvrS",
+  serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "service_alpha",
+  templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "template_drv7ed4",
+  publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "cDTK7OE1cfnZJOvrS",
 };
 
 export const sendContactMessage = async (data: ContactFormData) => {

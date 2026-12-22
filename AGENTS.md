@@ -1,39 +1,35 @@
 # Portfolio Project Guide
 
-This repository is a Vite + React + TypeScript personal portfolio deployed as a static GitHub Pages site.
+This repository is a Next.js + TypeScript personal portfolio, exported as static files and deployed to GitHub Pages.
 
 ## Stack
 
-- React 18 with Vite.
-- TypeScript for app code.
-- Styled Components for most component styling.
-- Material UI icons/components where already used.
-- Framer Motion for animations.
-- Three.js via `@react-three/fiber` and `@react-three/drei` for canvas sections.
-- EmailJS and `react-hook-form` for the contact flow.
+- Next.js 16 (App Router) with `output: "export"`. There is no server at runtime.
+- React 19 and TypeScript in strict mode.
+- Tailwind CSS 4. Theme tokens live in `src/app/globals.css`.
+- `react-hook-form` and the EmailJS REST API for the contact form.
+- `react-icons` for icons.
 
 ## Project Layout
 
-- `src/main.tsx` mounts the app.
-- `src/App.tsx` applies the `styled-components` theme and renders `src/Pages`.
-- `src/Pages/index.tsx` composes the portfolio sections in page order.
-- `src/Components/Sections/` contains top-level page sections.
-- `src/Components/Cards/` contains repeated display cards.
-- `src/Components/Canvas/` contains Three.js scenes.
-- `src/Data/Constant.ts` is the main content source for bio, skills, experience, education, projects, papers, and timeline data.
-- `src/Utils/Themes.ts` owns theme tokens.
-- `src/Utils/Motion.ts` owns shared animation variants.
-- `src/assets/` contains imported images and SVGs.
+- `src/app/` contains the routes: `page.tsx` (home), `work/[slug]/page.tsx` (case studies), `not-found.tsx` and `sitemap.ts`.
+- `src/Components/Sections/` contains the home page sections, in the order used by `src/app/page.tsx`.
+- `src/Components/UI/Primitives.tsx` contains shared pieces: section, buttons, tags, logo tile, metric.
+- `src/Components/NavBar.tsx` and `src/Components/ContactForm.tsx` are the only client components.
+- `src/Data/Constant.ts` is the single source for all profile content.
+- `src/Data/Seo.ts` builds titles, descriptions, share previews and structured data from that content.
+- `src/Utils/Site.ts` owns the site address and base path.
+- `public/` contains the CV, portrait and share image.
 
 ## Commands
 
-Use the project scripts from `package.json`:
-
 ```bash
-pnpm dev
-pnpm build
+pnpm dev          # http://localhost:3000/Portfolio
 pnpm lint
-pnpm preview
+pnpm typecheck
+pnpm build        # writes the static site to out/
+pnpm check:links  # checks every internal link and file in out/
+pnpm preview      # serves out/ at http://localhost:4173/Portfolio/
 ```
 
 Use pnpm for dependency installs, scripts, and lockfile work. Do not switch to npm or yarn unless the user explicitly asks.
@@ -42,36 +38,30 @@ Use pnpm for dependency installs, scripts, and lockfile work. Do not switch to n
 
 - Keep changes small and focused.
 - Do not add dependencies unless explicitly requested.
-- Prefer editing the data in `src/Data/Constant.ts` for content changes instead of hardcoding copy in components.
-- Reuse existing section/card/theme/motion patterns before adding new abstractions.
-- Keep imported assets in `src/assets/`; avoid remote image dependencies for core portfolio content.
-- Keep Vite `base: "/Portfolio/"` unless the deployment target changes.
-- Preserve static-site compatibility; do not introduce server-only APIs or runtime filesystem access.
-- Avoid touching generated-looking `.d.ts` files unless the corresponding TypeScript surface actually needs declaration updates.
+- Change content in `src/Data/Constant.ts`, not in components. Every claim there must be true and match the CV, LinkedIn and GitHub.
+- Use server components by default. Add `"use client"` only for real interaction.
+- Do not use features that need a server: API routes, server actions, redirects, middleware, or on-demand image optimization.
+- Never create a `src/Pages` or `src/pages` folder. On macOS, Next.js reads either one as its Pages Router.
+- Use plain `<a href={withBasePath("/...")}>` for internal links, not `next/link`. `next/link` leaves keyboard focus behind on `/#Section` links, and mixing the two breaks the Back button.
+- Use `withBasePath()` for `<img>` paths too, and `absoluteUrl()` for metadata. Next.js adds the base path to imported images by itself.
+- Keep TypeScript below 6.1 until `eslint-config-next` supports newer versions.
 - Do not modify user changes in unrelated files. Check `git status --short` before and after edits.
 
 ## UI and Styling
 
-- Match the existing dark portfolio aesthetic and token usage from `src/Utils/Themes.ts`.
-- Keep layout responsive for mobile and desktop.
-- Use stable dimensions for cards, icons, canvases, and buttons to avoid layout shift.
-- When changing visual sections, verify text does not overlap and remains readable against gradient/canvas backgrounds.
-- Keep animations purposeful and lightweight; avoid adding heavy motion to dense content.
+- Match the existing dark look and use the tokens in `src/app/globals.css`.
+- Use `panel` for cards. Background blur is reserved for the navigation (`glass-nav`), because blurring many panels is slow on phones.
+- Do not set `scroll-behavior: smooth` on `html` directly. It makes links such as `/#Contact` open at the top of the page.
+- Keep text at 13px or larger and touch targets at 44px or larger.
+- Prepare images as WebP at twice their display size before adding them to `src/assets/`.
 
 ## Verification
 
-For normal code changes, run:
+For every change, run `pnpm lint`, `pnpm build` and `pnpm check:links`.
 
-```bash
-pnpm lint
-pnpm build
-```
-
-For visual or layout changes, also run the app locally and inspect the affected viewport sizes before claiming completion.
+For visual changes, also run `pnpm preview` and check 390, 768 and 1440px widths.
 
 ## Deployment Notes
 
-- Deployment is configured in `.github/workflows/deploy.yml`.
-- Production output is `dist/`.
-- GitHub Pages expects the `/Portfolio/` base path.
-- Keep deployment package-manager behavior aligned with pnpm when editing the workflow.
+- `.github/workflows/deploy.yml` builds and deploys `out/` on every push to `main`.
+- GitHub Pages serves the site under `/Portfolio/`. To move it, change `src/Utils/Site.ts` and the two constants in `scripts/check-links.mjs` and `scripts/preview.mjs`.
