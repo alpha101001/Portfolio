@@ -66,16 +66,18 @@ const ContactForm = ({ email }: { email: string }) => {
   });
 
   return (
-    // Without JavaScript the form opens the visitor's email app. With no action, the browser
-    // would put the whole message in the page address.
-    <form
-      action={`mailto:${email}`}
-      method="post"
-      encType="text/plain"
-      onSubmit={handleSubmit(onSubmit)}
-      noValidate
-      className="grid gap-4"
-    >
+    // "dialog" makes the browser do nothing if someone submits before JavaScript loads. The default
+    // would put the message in the page address, and Chrome warns about mailto forms on HTTPS.
+    <form method="dialog" onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4">
+      <noscript>
+        <p>
+          This form needs JavaScript. Please{" "}
+          <a href={`mailto:${email}`} className="text-primary underline underline-offset-4">
+            send an email
+          </a>{" "}
+          instead.
+        </p>
+      </noscript>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="from_name" label="Name" error={errors.from_name?.message}>
           <input
