@@ -21,7 +21,7 @@ const Hero = () => (
       <p className="type-wide mt-4 text-[clamp(2rem,4.9vw,4.35rem)] leading-[1.03]">
         {bio.headline}
       </p>
-      <p className="mt-6 max-w-[33rem] text-soft md:text-lg">{bio.valueProposition}</p>
+      <p className="mt-6 max-w-[36rem] text-soft md:text-lg">{bio.valueProposition}</p>
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <a href={withBasePath("/#Projects")} className={buttonClass()}>
           See my work
@@ -40,17 +40,18 @@ const Hero = () => (
       </div>
     </HeroField>
 
-    <Container className="grid gap-x-16 gap-y-10 py-16 md:py-24 lg:grid-cols-[16rem_minmax(0,1fr)]">
+    {/* On phones the portrait sits beside the heading. On wide screens it has its own column. */}
+    <Container className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-5 gap-y-5 py-10 md:py-24 lg:grid-cols-[16rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16">
       {/* The wrapper does the clipping, because images ignore corner-shape. */}
-      <div className="size-40 overflow-hidden rounded-full lg:size-64">
+      <div className="size-24 overflow-hidden rounded-full lg:row-span-2 lg:size-64 lg:self-start">
         <Image src={portrait} alt="Portrait of Avishek Roy" className="size-full object-cover" />
       </div>
-      <div>
-        <h2 className="type-wide text-[clamp(1.6rem,2.8vw,2.25rem)] leading-tight">
-          Who is {bio.name}?
-        </h2>
-        <p className="mt-5 max-w-3xl text-soft md:text-xl md:leading-relaxed">{bio.about}</p>
-        <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 md:gap-x-10 md:gap-y-6 xl:grid-cols-4">
+      <h2 className="type-wide text-[clamp(1.4rem,2.8vw,2.25rem)] leading-tight">
+        Who is {bio.name}?
+      </h2>
+      <div className="max-lg:col-span-2 lg:col-start-2 lg:self-start">
+        <p className="max-w-3xl text-soft md:text-xl md:leading-relaxed">{bio.about}</p>
+        <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 md:mt-9 md:gap-x-10 md:gap-y-6 xl:grid-cols-4">
           {facts.map((fact) => (
             <div key={fact.label} className="border-t border-line pt-3">
               <dt className="text-sm text-subtle">{fact.label}</dt>
