@@ -1,15 +1,15 @@
 # Futuristic redesign
 
 Approved by Avishek on 25 December 2026, from a working sketch of the hero and a written outline.
-It lives on `feat/futuristic-redesign`. `main` keeps the current design until he decides to switch.
+It lives on `feat/futuristic-redesign`. `main` keeps the current design until Avishek decides to switch.
 
 ## Why
 
-The current site is clean but looks like many others, and it only describes his skill in text. Recruiters and engineers hiring for remote frontend roles should see within seconds that he can build hard interfaces, and still find his CV and contact details right away.
+The current site is clean but looks like many others, and it only describes skill in text. Recruiters and engineers hiring for remote frontend roles should see within seconds that Avishek can build hard interfaces, and still find the CV and contact details right away.
 
 ## Goals
 
-- A look nobody mistakes for a template, built from his real results.
+- A look nobody mistakes for a template, built from real results.
 - Every main claim becomes something a visitor can try.
 - Easier to use than today: a shorter phone page, less scanning, contact in one tap.
 
@@ -24,7 +24,7 @@ The current site is clean but looks like many others, and it only describes his 
 - It looks impressive but is slower. The headline promises "fast".
 - A recruiter has to learn how to use it, or scrolling is hijacked.
 - Something only works with a mouse, with JavaScript, or with motion turned on.
-- He cannot switch between the two designs without Git complaining.
+- Avishek cannot switch between the two designs without Git complaining.
 
 ## Approaches considered
 
@@ -40,20 +40,21 @@ The current site is clean but looks like many others, and it only describes his 
 
 **Hero.** Nested screen outlines in 3D with 512 lights. Each light stands for a page search engines can find. A slider moves between Shadhin Music before (2 lights, Lighthouse 42) and after (500+ lights, Lighthouse 85). It plays once, then moves only when the visitor does.
 
-**Work.** Each case study gets a small working demo, labelled as made-up data:
-- Shadhin Music: give a song its own page and see its search result.
-- Lynorg: change an order on one screen and a second screen follows. Turn live updates off and it goes stale.
-- All Things API: switch role and language, and the same controls adapt.
+**Work.** Each case study shows the real thing beside its summary:
+- Shadhin Music: four pages from the live site (artist, album, playlist, audiobook). Each has a picture, its title and address as search engines read them, and a link to the page.
+- Lynorg and All Things API: a list of the work done. Both products are behind a login, so there is no picture.
 
-**Personal projects.** Added on 25 December at his request, from his public and private GitHub repositories. Three private projects come first in their own panels, then a short list, then the rest behind one row that opens. Private projects say "Private" and are never linked. Descriptions state only what the code or its documents show. Left out: hiring exercises, forks, starter templates, empty repositories and work owned by others.
+This replaced three small demos with made-up data. Avishek pointed out that their screens and stories did not match the real products.
+
+**Personal projects.** Added on 25 December at Avishek's request, from public and private GitHub repositories. Three private projects come first in their own panels, then a short list, then the rest behind one row that opens. Private projects say "Private" and are never linked. Descriptions state only what the code or its documents show. Left out: hiring exercises, forks, starter templates, empty repositories and work owned by others.
 
 **Experience.** One row per job on a shared time axis, drawn to scale. Rows open for details. The current job starts open.
 
-**Skills.** Pick a skill to light up the jobs and projects where he used it, or pick a place to see its skills. Only links that his tags and bullets support are drawn. Skills without a place are listed as plain text.
+**Skills.** Pick a skill to light up the jobs and projects that used it, or pick a place to see its skills. Only links that the tags and bullets support are drawn. Skills without a place are listed as plain text.
 
-**Contact.** A copy-email button, and Dhaka time compared with the visitor's working day. When the days do not overlap, it says he worked with US clients and teams from 2022 to 2024, which his CV supports.
+**Contact.** A copy-email button, and Dhaka time compared with the visitor's working day. When the days do not overlap, it mentions the work with US clients and teams from 2022 to 2024, which the CV supports.
 
-**Case studies.** The case the visitor clicks grows into its page. The demo is there too.
+**Case studies.** The case the visitor clicks grows into its page. The real pages are there too.
 
 **Publications, education, footer, 404, share image, icons.** Same content in the new look.
 
@@ -63,7 +64,7 @@ The current site is clean but looks like many others, and it only describes his 
 - Everything works with a keyboard and a screen reader. Reduced motion turns off the intro, the tilt and the page transitions.
 - Without WebGL the hero shows the same scene as a still image, and the slider still works.
 - Text is at least 13px and touch targets at least 44px.
-- Demo data is never presented as the real product.
+- Real products are shown as they are or described in words. No invented screens.
 
 ## Left to the builder
 

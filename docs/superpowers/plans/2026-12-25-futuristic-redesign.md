@@ -2,7 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Rebuild the portfolio's look and interactions so each main claim is something a visitor can try, on a branch he can switch to later.
+> **Changed since:** the demos in Task 4 were replaced with real pages and lists of real work. The spec describes the current design.
+
+**Goal:** Rebuild the portfolio's look and interactions so each main claim is something a visitor can try, on a branch Avishek can switch to later.
 
 **Architecture:** Server components keep rendering all content to static HTML. Small client components add the interactive parts. Anything with real logic (scene geometry, time axis, skill links, working hours) is a pure module in `src/Utils/` with tests, and the components only draw what those modules return.
 

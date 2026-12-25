@@ -6,13 +6,13 @@ The design and its reasons are in `docs/superpowers/specs/2026-12-25-futuristic-
 
 ## What the effects are for
 
-- Every effect explains something true about his work. Do not add movement that only decorates.
-- Demo data is invented and says "Made-up data". Never present a demo as the real product.
+- Every effect explains something true about Avishek's work. Do not add movement that only decorates.
+- Show the real product or describe the work in words. Never draw an invented screen for a real project.
 - A skill links to a place only when that place's tags, `alsoUsed` or `skillAliases` in `src/Data/Constant.ts` support it.
 
 ## Where things live
 
-- Client components are the navigation, contact form, hero (`src/Components/Field/`), demos (`src/Components/Demos/`), skill map, time comparison and copy button. Everything else stays on the server.
+- Client components are the navigation, contact form, hero (`src/Components/Field/`), skill map, time comparison and copy button. Everything else stays on the server.
 - Logic lives in `src/Utils/` and is tested in `tests/` with `pnpm test`. Node runs those modules directly, so they cannot use the `@/` alias, import images or use TypeScript that needs compiling, such as enums.
 - `FieldRenderer.ts` only draws. `HeroMotion.ts` decides what moves. `Field.ts` holds the geometry, which the still image and the 3D scene share.
 
@@ -20,7 +20,7 @@ The design and its reasons are in `docs/superpowers/specs/2026-12-25-futuristic-
 
 - Use `type-wide` for main headings and numbers, `type-title` for names and small headings, `light` for anything on or current, and `slashed` for short facts in a line.
 - Every rounded corner is a squircle. Images ignore that shape, so clip them with a wrapper.
-- Demos adapt to their own width with container queries, not to the window.
+- Pictures of real pages are taken signed out and link to the page they show. Crop them to 1280 x 680 on a desktop and 390 x 430 on a phone, and save them as WebP, 1424 and 780 pixels wide.
 - Shared page transitions use `sharedPart()`. Each name may appear once per page.
 - The fonts in `src/app/fonts/` hold only the characters, widths and weights in use. To add some, cut them again from the originals.
 
