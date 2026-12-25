@@ -1,4 +1,5 @@
-import { type CaseStudy, caseStudies, coursework, projects } from "@/Data/Constant";
+import { FiChevronDown, FiLock } from "react-icons/fi";
+import { type CaseStudy, caseStudies, coursework, type Project, projects } from "@/Data/Constant";
 import { withBasePath } from "@/Utils/Site";
 import CaseStudyDemo from "../Demos/CaseStudyDemo";
 import { ArrowRight, LogoTile, MetricValue, Section, sharedPart, TagList } from "../UI/Primitives";
@@ -52,6 +53,73 @@ const Study = ({ study }: { study: CaseStudy }) => (
   </article>
 );
 
+const PrivateMark = () => (
+  <span className="flex items-center gap-1.5 text-sm text-subtle">
+    <FiLock aria-hidden="true" />
+    Private
+  </span>
+);
+
+const HighlightedProject = ({ project }: { project: Project }) => {
+  const { title, description, tags, highlight } = project;
+
+  return (
+    <li className="panel flex flex-col gap-3 rounded-panel p-5 md:p-7">
+      <div className="flex items-center justify-between gap-4">
+        <h4 className="type-title text-xl">{title}</h4>
+        {project.links.length === 0 && <PrivateMark />}
+      </div>
+      <p className="text-soft">{description}</p>
+      <div className="mt-auto grid gap-3 pt-2">
+        {highlight && "metric" in highlight && (
+          <p>
+            <MetricValue metric={highlight.metric} className="text-2xl" />{" "}
+            <span className="block text-[0.95rem] text-muted">{highlight.metric.label}</span>{" "}
+            <span className="block text-sm text-subtle">{highlight.metric.detail}</span>
+          </p>
+        )}
+        {highlight && "fact" in highlight && (
+          <p className="flex items-center gap-3 font-semibold">
+            <span aria-hidden="true" className="light" />
+            {highlight.fact}
+          </p>
+        )}
+        <TagList label={`Built with, ${title}`} tags={tags} />
+      </div>
+    </li>
+  );
+};
+
+const ProjectRow = ({ project }: { project: Project }) => (
+  <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-3.5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(12rem,auto)] md:gap-x-10 md:py-5">
+    <h4 className="type-title text-lg md:self-end">{project.title}</h4>
+    <div className="flex min-h-11 items-center gap-1 md:col-start-3 md:row-span-2 md:row-start-1 md:justify-end">
+      {project.links.length === 0 && <PrivateMark />}
+      {project.links.map((link) => (
+        <a
+          key={link.url}
+          href={link.url}
+          aria-label={`${project.title}: ${link.label}`}
+          className="flex min-h-11 min-w-11 items-center justify-center px-2 font-bold text-primary underline-offset-4 last:-mr-2 hover:underline"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+    <p className="col-span-2 text-muted md:col-span-1 md:mt-1 md:self-start">
+      {project.description}
+    </p>
+    <div className="max-sm:hidden sm:max-md:col-span-2 sm:max-md:mt-1.5 md:col-start-2 md:row-span-2 md:row-start-1">
+      <TagList label={`Built with, ${project.title}`} tags={project.tags} />
+    </div>
+  </li>
+);
+
+const highlighted = projects.filter(({ highlight }) => highlight);
+const others = projects.filter(({ highlight }) => !highlight);
+// The rest open on request, which keeps the page short on phones.
+const FIRST_ROWS = 4;
+
 const Projects = () => (
   <Section
     id="Projects"
@@ -64,46 +132,46 @@ const Projects = () => (
 
     <div className="border-t border-line pt-8 md:pt-14">
       <h3 className="type-wide text-[clamp(1.45rem,2.4vw,2rem)]">Personal projects</h3>
-      <ul className="mt-4 divide-y divide-line">
-        {projects.map((project) => (
-          <li
-            key={project.title}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-3.5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(12rem,auto)] md:gap-x-10 md:py-5"
-          >
-            <h4 className="type-title text-lg whitespace-nowrap md:self-end">{project.title}</h4>
-            <p className="-mr-2 flex gap-1 md:col-start-3 md:row-span-2 md:row-start-1 md:justify-end">
-              {project.links.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  aria-label={`${project.title}: ${link.label}`}
-                  className="flex min-h-11 min-w-11 items-center justify-center px-2 font-bold text-primary underline-offset-4 hover:underline"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </p>
-            <p className="col-span-2 text-muted md:col-span-1 md:mt-1 md:self-start">
-              {project.description}
-            </p>
-            <div className="col-span-2 mt-1.5 md:col-span-1 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
-              <TagList label={`Built with, ${project.title}`} tags={project.tags} />
-            </div>
-          </li>
+      <p className="mt-2 text-muted">
+        All built by me. The private ones have no links, because their code isn&apos;t public.
+      </p>
+      <ul className="mt-6 grid gap-4 md:mt-8 lg:grid-cols-3 lg:gap-5">
+        {highlighted.map((project) => (
+          <HighlightedProject key={project.title} project={project} />
         ))}
       </ul>
-      <p className="mt-2 flex flex-wrap items-center gap-x-6 text-[0.95rem] text-subtle">
-        Earlier coursework:
-        {coursework.map((item) => (
-          <a
-            key={item.url}
-            href={item.url}
-            className="flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-primary"
-          >
-            {item.title}
-          </a>
+
+      <ul className="mt-4 divide-y divide-line md:mt-6">
+        {others.slice(0, FIRST_ROWS).map((project) => (
+          <ProjectRow key={project.title} project={project} />
         ))}
-      </p>
+      </ul>
+      <details className="opens-smoothly group border-y border-line">
+        <summary className="flex min-h-14 list-none items-center justify-between gap-4 font-bold text-primary [&::-webkit-details-marker]:hidden">
+          {others.length - FIRST_ROWS} more projects and earlier coursework
+          <FiChevronDown
+            aria-hidden="true"
+            className="size-6 transition-transform duration-300 group-open:rotate-180"
+          />
+        </summary>
+        <ul className="divide-y divide-line border-t border-line">
+          {others.slice(FIRST_ROWS).map((project) => (
+            <ProjectRow key={project.title} project={project} />
+          ))}
+        </ul>
+        <p className="flex flex-wrap items-center gap-x-6 border-t border-line py-3 text-[0.95rem] text-subtle">
+          Coursework:
+          {coursework.map((item) => (
+            <a
+              key={item.url}
+              href={item.url}
+              className="flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-primary"
+            >
+              {item.title}
+            </a>
+          ))}
+        </p>
+      </details>
     </div>
   </Section>
 );

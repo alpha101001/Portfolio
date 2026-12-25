@@ -49,6 +49,8 @@ export interface Experience {
   image: StaticImageData;
   role: string;
   company: string;
+  /** For places with little room. */
+  shortName?: string;
   /** Months, such as "2025-08". The page writes them out and draws them on the time axis. */
   start: string;
   /** Leave out for the current job. */
@@ -84,6 +86,9 @@ export interface Project {
   tags: string[];
   /** Skills the project shows but the tags leave out. Only the skill map uses them. */
   alsoUsed?: string[];
+  /** Shown first, in its own panel, with one thing worth knowing. */
+  highlight?: { metric: Metric } | { fact: string };
+  /** Leave empty when the code is private. The page then says so instead of linking. */
   links: { label: string; url: string }[];
 }
 
@@ -228,6 +233,57 @@ export const caseStudies: CaseStudy[] = [
 
 export const projects: Project[] = [
   {
+    title: "Start-Known",
+    description:
+      "Gives AI coding agents a lasting memory of a project, so a new session doesn't start from zero. It has a Go core, a desktop app and an MCP server, and builds on three open-source tools.",
+    tags: ["Go", "React", "TypeScript", "Wails", "MCP"],
+    alsoUsed: ["CI/CD"],
+    highlight: { fact: "In private preview on macOS" },
+    links: [],
+  },
+  {
+    title: "Lyric Sync",
+    description:
+      "Turns songs and their lyrics into time-synced files in Bengali and English. The speech models run on the user's own device, inside the browser.",
+    tags: ["React", "TypeScript", "WebGPU", "Rust", "WebAssembly"],
+    alsoUsed: ["Tailwind CSS"],
+    highlight: {
+      metric: {
+        from: "406 s",
+        value: "230 s",
+        label: "To sync a 6:44 song, after I optimized the model",
+        detail: "Measured in Chrome on an Apple M3 Pro",
+      },
+    },
+    links: [],
+  },
+  {
+    title: "Alpha Dev Pro",
+    description:
+      "Desktop workspace for frontend work: a port monitor, project scanner, API client, webhook catcher and DevTools inspector in one app.",
+    tags: ["Go", "Wails", "Next.js 16", "TypeScript", "Zustand"],
+    // It talks to Chrome over a WebSocket, and GitHub Actions builds each release.
+    alsoUsed: ["Tailwind CSS", "WebSockets", "CI/CD"],
+    highlight: { fact: "Version 1.0, built for Linux, macOS and Windows" },
+    links: [],
+  },
+  {
+    title: "API Monitor",
+    description:
+      "Desktop app that checks APIs on a schedule, compares their responses and sends Telegram alerts. Requests can come from cURL or Excel, with roles and an audit log.",
+    tags: ["Electron", "Node.js", "Next.js 16", "TypeScript"],
+    alsoUsed: ["Tailwind CSS"],
+    links: [],
+  },
+  {
+    title: "Helmet Marketplace",
+    description:
+      "Online helmet shop with a cart, checkout and order history, plus an admin area for products and for approving bKash payments.",
+    tags: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Zustand"],
+    alsoUsed: ["Tailwind CSS"],
+    links: [],
+  },
+  {
     title: "Buddy Script",
     description:
       "Social app with a feed, comments and likes, plus optional multi-factor sign-in and row-level security in the database.",
@@ -256,6 +312,20 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Jamuna River Prediction",
+    description:
+      "Estimates how far the Jamuna river's banks will shift, using a model trained on past bank lines.",
+    tags: ["Python", "scikit-learn", "FastAPI", "Next.js 16"],
+    alsoUsed: ["TypeScript", "Tailwind CSS"],
+    links: [{ label: "Code", url: "https://github.com/alpha101001/jamuna-shifting-prediction" }],
+  },
+  {
+    title: "Verdant Dark",
+    description: "Dark VS Code theme with its own set of file and folder icons.",
+    tags: ["VS Code"],
+    links: [{ label: "Code", url: "https://github.com/alpha101001/verdant-dark" }],
+  },
+  {
     title: "This portfolio",
     description:
       "Next.js static export on GitHub Pages. Every page is ready-made HTML, so you can read it before JavaScript loads.",
@@ -271,6 +341,14 @@ export const coursework: { title: string; url: string }[] = [
   {
     title: "ASP.NET blogging site",
     url: "https://github.com/alpha101001/Blogging-Site-Web-Project---ASP.NET-",
+  },
+  {
+    title: "Compiler with Flex and Bison",
+    url: "https://github.com/alpha101001/Compiler-Project",
+  },
+  {
+    title: "Android blood pressure log, with a classmate",
+    url: "https://github.com/alpha101001/Cardiac-Recorder-",
   },
 ];
 
@@ -296,6 +374,7 @@ export const experiences: Experience[] = [
     image: LynorgLogo,
     role: "Software Engineer",
     company: "Lynorg Technologies Limited",
+    shortName: "Lynorg",
     start: "2025-01",
     end: "2025-07",
     location: "Dhaka, on-site",
@@ -314,6 +393,7 @@ export const experiences: Experience[] = [
     image: SenseRespondLogo,
     role: "Software Engineer",
     company: "Sense & Respond Software LLC",
+    shortName: "Sense & Respond",
     start: "2024-06",
     end: "2024-12",
     location: "Remote, USA",

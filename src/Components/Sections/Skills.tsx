@@ -6,13 +6,13 @@ import { formatPeriod } from "@/Utils/Timeline";
 import SkillMap from "../SkillMap";
 import { Section } from "../UI/Primitives";
 
-const places: Place[] = [
+const allPlaces: Place[] = [
   ...experiences.map((job) => {
     const study = caseStudies.find(({ slug }) => slug === job.caseStudySlug);
     return {
       id: job.id,
-      name: job.company,
-      note: `${job.role}, ${formatPeriod(job.start, job.end)}`,
+      name: job.shortName ?? job.company,
+      note: formatPeriod(job.start, job.end),
       href: withBasePath(study ? `/work/${study.slug}/` : "/#Experience"),
       tags: [...job.skills, ...(job.alsoUsed ?? []), ...(study?.tags ?? [])],
     };
@@ -29,11 +29,16 @@ const places: Place[] = [
   ...projects.map((project) => ({
     id: project.title,
     name: project.title,
-    note: "Personal project",
-    href: project.links[0].url,
+    note: project.links.length > 0 ? "Personal project" : "Private project",
+    href: project.links[0]?.url,
     tags: [...project.tags, ...(project.alsoUsed ?? [])],
   })),
 ];
+
+const names = skillGroups.flatMap(({ skills }) => skills.map(({ name }) => name));
+const places = allPlaces.filter(({ id }) =>
+  names.some((name) => placesFor(name, allPlaces, skillAliases).includes(id)),
+);
 
 const groups = skillGroups.map((group) => ({
   ...group,
