@@ -29,6 +29,11 @@ import ShadhinMusicLogo from "../assets/ShadhinMusic.svg";
 import ShadhinPlaylist from "../assets/ShadhinPlaylist.webp";
 import ShadhinPlaylistPhone from "../assets/ShadhinPlaylistPhone.webp";
 import SocketIoIcon from "../assets/SocketIO.svg";
+import StartKnownLogo from "../assets/StartKnown.webp";
+import StartKnownAgents from "../assets/StartKnownAgents.webp";
+import StartKnownOverview from "../assets/StartKnownOverview.webp";
+import StartKnownOverviewPhone from "../assets/StartKnownOverviewPhone.webp";
+import StartKnownSkills from "../assets/StartKnownSkills.webp";
 import TailwindIcon from "../assets/TailwindCSS.svg";
 import TypescriptIcon from "../assets/Typescript.svg";
 import ZustandIcon from "../assets/Zustand.svg";
@@ -186,6 +191,57 @@ export const proofPoints: Metric[] = [
 ];
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "start-known",
+    title: "Giving AI agents a memory that lasts",
+    company: "Start-Known",
+    role: "Creator and developer",
+    date: "September 2026 to present",
+    image: StartKnownLogo,
+    summary:
+      "I built a desktop app and an MCP server that remember a project for AI coding agents, so a new session doesn't start from zero.",
+    metrics: [],
+    problem:
+      "Every new session with an AI coding agent starts from zero. The agent reads the project again, and has forgotten what was decided last time.",
+    work: [
+      "Built one Go core that holds what is known about each project. The desktop app, the command line and the agents all use it.",
+      "Built the desktop app with React, TypeScript and Wails.",
+      "Gave agents six MCP tools: start a task, search, read more, save a decision, finish and check status.",
+      "Combined three open-source tools, for code search, a map of the code and shorter command output, and kept each one separate from the core.",
+    ],
+    result:
+      "In private preview on macOS. I use it on my own projects, and their source files stay on the device.",
+    tags: ["Go", "React", "TypeScript", "Wails", "MCP"],
+    // It sets up these agents, writes skills for them and has a release pipeline.
+    alsoUsed: ["Claude Code", "Codex", "Cursor", "Agent Skills", "CI/CD"],
+    screens: {
+      title: "Real screens from the app",
+      intro: "It runs on the desktop and shares what it knows with agents such as Claude Code and Codex.",
+      items: [
+        {
+          kind: "Overview",
+          name: "the Start-Known overview",
+          caption: "Every project it remembers in one place, and six tools that agents can use.",
+          image: StartKnownOverview,
+          phoneImage: StartKnownOverviewPhone,
+        },
+        {
+          kind: "Agents",
+          name: "the Agents tab in Start-Known",
+          caption: "One press connects an agent. If anything fails, the change is taken out again.",
+          image: StartKnownAgents,
+          phoneImage: StartKnownAgents,
+        },
+        {
+          kind: "Skills",
+          name: "the Skills tab in Start-Known",
+          caption: "Skills for agents are reviewed before they leave the app, and never install themselves.",
+          image: StartKnownSkills,
+          phoneImage: StartKnownSkills,
+        },
+      ],
+    },
+  },
   {
     slug: "shadhin-music",
     title: "Making a music platform fast and searchable",

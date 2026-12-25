@@ -64,6 +64,12 @@ const Study = ({ study }: { study: CaseStudy }) => (
           ))}
         </ul>
       )}
+      {/* Beside the screens there is room for the work, unless results already fill it. */}
+      {study.screens && study.metrics.length === 0 && (
+        <div className="my-1 max-lg:hidden">
+          <WorkList work={study.work.slice(0, 3)} />
+        </div>
+      )}
       <div className="max-sm:hidden">
         <TagList label={`Built with, ${study.company}`} tags={study.tags} />
       </div>

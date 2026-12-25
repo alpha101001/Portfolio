@@ -24,7 +24,7 @@ const allPlaces: Place[] = [
       name: study.company,
       note: "Case study",
       href: withBasePath(`/work/${study.slug}/`),
-      tags: study.tags,
+      tags: [...study.tags, ...(study.alsoUsed ?? [])],
     })),
   ...projects.map((project) => ({
     id: project.title,
