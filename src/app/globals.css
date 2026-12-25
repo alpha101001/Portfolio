@@ -499,21 +499,21 @@
   }
 }
 
-/* Real pages of a product, one at a time. The picked radio button shows the page that
-   follows it. A browser without :has() shows them all. */
+/* One of several panels at a time. The picked radio button shows the panel that follows it.
+   A browser without :has() shows them all. */
 @layer components {
-  .live-pages {
+  .choices {
     display: flex;
     flex-wrap: wrap;
 
-    > figure {
+    > .choice {
       flex-basis: 100%;
       order: 1;
       min-width: 0;
     }
 
     @supports selector(:has(*)) {
-      > label:not(:has(:checked)) + figure {
+      > label:not(:has(:checked)) + .choice {
         display: none;
       }
     }

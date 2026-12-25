@@ -1,18 +1,30 @@
-import { FiChevronDown, FiLock } from "react-icons/fi";
+import { FiChevronDown } from "react-icons/fi";
 import { type CaseStudy, caseStudies, coursework, type Project, projects } from "@/Data/Constant";
 import { withBasePath } from "@/Utils/Site";
-import LivePages from "../LivePages";
-import { ArrowRight, LogoTile, MetricValue, Section, sharedPart, TagList } from "../UI/Primitives";
+import RealScreens from "../RealScreens";
+import {
+  ArrowRight,
+  LogoTile,
+  MetricValue,
+  PrivateMark,
+  Section,
+  sharedPart,
+  TagList,
+} from "../UI/Primitives";
+
+const WorkList = ({ work }: { work: string[] }) => (
+  <ul role="list" className="list-lights gap-3.5 text-soft">
+    {work.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
 
 /** For products behind a login. */
 const WorkDone = ({ work }: { work: string[] }) => (
   <div className="panel flex flex-col gap-5 rounded-panel p-7">
     <h4 className="type-title text-lg leading-snug">What I did</h4>
-    <ul role="list" className="list-lights gap-3.5 text-soft">
-      {work.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
+    <WorkList work={work} />
     <p className="mt-auto text-sm text-subtle">
       This product is behind a login, so there&apos;s no picture of it here.
     </p>
@@ -27,6 +39,7 @@ const Study = ({ study }: { study: CaseStudy }) => (
           <LogoTile src={study.image} />
         </span>
         <p className="font-semibold text-muted">{study.company}</p>
+        {!study.website && <PrivateMark />}
       </div>
       <h3
         className="type-wide text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.14]"
@@ -64,11 +77,11 @@ const Study = ({ study }: { study: CaseStudy }) => (
     </div>
     {/* Phones leave the list of work out, because the case study has the same one. */}
     <div
-      className={`*:h-full ${study.livePages ? "" : "max-md:hidden"}`}
+      className={`*:h-full ${study.screens ? "" : "max-md:hidden"}`}
       style={sharedPart("panel", study.slug)}
     >
-      {study.livePages ? (
-        <LivePages slug={study.slug} {...study.livePages} />
+      {study.screens ? (
+        <RealScreens slug={study.slug} {...study.screens} />
       ) : (
         <WorkDone work={study.work} />
       )}
@@ -76,11 +89,20 @@ const Study = ({ study }: { study: CaseStudy }) => (
   </article>
 );
 
-const PrivateMark = () => (
-  <span className="flex items-center gap-1.5 text-sm text-subtle">
-    <FiLock aria-hidden="true" />
-    Private
-  </span>
+const ProjectLinks = ({ project }: { project: Project }) => (
+  <div className="flex min-h-11 items-center gap-1">
+    {project.links.length === 0 && <PrivateMark />}
+    {project.links.map((link) => (
+      <a
+        key={link.url}
+        href={link.url}
+        aria-label={`${project.title}: ${link.label}`}
+        className="flex min-h-11 min-w-11 items-center justify-center px-2 font-bold text-primary underline-offset-4 last:-mr-2 hover:underline"
+      >
+        {link.label}
+      </a>
+    ))}
+  </div>
 );
 
 const HighlightedProject = ({ project }: { project: Project }) => {
@@ -90,7 +112,7 @@ const HighlightedProject = ({ project }: { project: Project }) => {
     <li className="panel flex flex-col gap-3 rounded-panel p-5 md:p-7">
       <div className="flex items-center justify-between gap-4">
         <h4 className="type-title text-xl">{title}</h4>
-        {project.links.length === 0 && <PrivateMark />}
+        <ProjectLinks project={project} />
       </div>
       <p className="text-soft">{description}</p>
       <div className="mt-auto grid gap-3 pt-2">
@@ -116,18 +138,8 @@ const HighlightedProject = ({ project }: { project: Project }) => {
 const ProjectRow = ({ project }: { project: Project }) => (
   <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-3.5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(12rem,auto)] md:gap-x-10 md:py-5">
     <h4 className="type-title text-lg md:self-end">{project.title}</h4>
-    <div className="flex min-h-11 items-center gap-1 md:col-start-3 md:row-span-2 md:row-start-1 md:justify-end">
-      {project.links.length === 0 && <PrivateMark />}
-      {project.links.map((link) => (
-        <a
-          key={link.url}
-          href={link.url}
-          aria-label={`${project.title}: ${link.label}`}
-          className="flex min-h-11 min-w-11 items-center justify-center px-2 font-bold text-primary underline-offset-4 last:-mr-2 hover:underline"
-        >
-          {link.label}
-        </a>
-      ))}
+    <div className="md:col-start-3 md:row-span-2 md:row-start-1 md:justify-self-end">
+      <ProjectLinks project={project} />
     </div>
     <p className="col-span-2 text-muted md:col-span-1 md:mt-1 md:self-start">
       {project.description}

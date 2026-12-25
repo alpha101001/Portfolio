@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ComponentProps, ReactNode } from "react";
+import { FiLock } from "react-icons/fi";
 import type { Metric } from "@/Data/Constant";
 
 const buttonBase =
@@ -75,6 +76,14 @@ export const LogoTile = ({ src }: { src: StaticImageData }) => (
   <span className="flex size-13 shrink-0 items-center justify-center rounded-control bg-white p-1.5">
     {/* Decorative: the company name is always written next to it. */}
     <Image src={src} alt="" width={40} height={40} className="size-10 object-contain" />
+  </span>
+);
+
+/** For work with no link, because its code is not public. */
+export const PrivateMark = () => (
+  <span className="flex items-center gap-1.5 text-sm text-subtle">
+    <FiLock aria-hidden="true" />
+    Private
   </span>
 );
 

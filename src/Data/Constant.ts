@@ -71,15 +71,16 @@ export interface Experience {
   caseStudySlug?: string;
 }
 
-/** A real page of a product: a picture of it, linked to the page itself. */
-export interface LivePage {
-  /** What sort of page it is, such as "Artist". */
+/** A real screen: a page of a live site, or a view of an app. */
+export interface Screen {
+  /** What sort of screen it is, such as "Artist". */
   kind: string;
   name: string;
-  /** The page's own title, which search engines show. */
-  title: string;
-  url: string;
-  /** Taken signed out. The phone version shows on narrow screens. */
+  /** One line under the picture. For a live page, the title search engines read. */
+  caption: string;
+  /** The page itself. Leave out for private work. */
+  url?: string;
+  /** Taken without private details. The phone version shows on narrow screens. */
   image: StaticImageData;
   phoneImage: StaticImageData;
 }
@@ -98,9 +99,12 @@ export interface CaseStudy {
   work: string[];
   result: string;
   tags: string[];
-  website: { label: string; url: string };
-  /** Real public pages. Leave out when the product needs a login: the home page then lists the work. */
-  livePages?: { intro: string; pages: LivePage[] };
+  /** Skills the work shows but the tags leave out. Only the skill map uses them. */
+  alsoUsed?: string[];
+  /** Leave out for private work. The page then says so instead of linking. */
+  website?: { label: string; url: string };
+  /** Leave out when there is no real screen to show. The home page then lists the work. */
+  screens?: { title: string; intro: string; captionLabel?: string; items: Screen[] };
 }
 
 export interface Project {
@@ -207,14 +211,16 @@ export const caseStudies: CaseStudy[] = [
       "The Lighthouse score doubled from 42 to 85, and discoverable pages went from 2 to more than 500.",
     tags: ["Next.js", "JavaScript", "Tailwind CSS", "Zustand", "SEO"],
     website: { label: "Visit shadhinmusic.com", url: "https://shadhinmusic.com/" },
-    livePages: {
+    screens: {
+      title: "Real pages from the live site",
       intro:
         "Search engines used to find only two pages. Now artists, albums, playlists and audiobooks have their own pages.",
-      pages: [
+      captionLabel: "What search engines read",
+      items: [
         {
           kind: "Artist",
           name: "Warfaze",
-          title: "Warfaze - Enjoy all songs, albums & playlists",
+          caption: "Warfaze - Enjoy all songs, albums & playlists",
           url: "https://shadhinmusic.com/details/A/732?type=ARTIST",
           image: ShadhinArtist,
           phoneImage: ShadhinArtistPhone,
@@ -222,7 +228,7 @@ export const caseStudies: CaseStudy[] = [
         {
           kind: "Album",
           name: "Icche Ghuri",
-          title: "Album : Icche Ghuri | Artist : Shironamhin",
+          caption: "Album : Icche Ghuri | Artist : Shironamhin",
           url: "https://shadhinmusic.com/details/R/802?type=RELEASE",
           image: ShadhinAlbum,
           phoneImage: ShadhinAlbumPhone,
@@ -230,7 +236,7 @@ export const caseStudies: CaseStudy[] = [
         {
           kind: "Playlist",
           name: "Best of Tahsan",
-          title: "Best of Tahsan | Playlist by Shadhin Music",
+          caption: "Best of Tahsan | Playlist by Shadhin Music",
           url: "https://shadhinmusic.com/details/P/20051?type=PLAYLIST",
           image: ShadhinPlaylist,
           phoneImage: ShadhinPlaylistPhone,
@@ -238,7 +244,7 @@ export const caseStudies: CaseStudy[] = [
         {
           kind: "Audiobook",
           name: "Ekratri",
-          title: "Book : Ekratri | Author : Rabindranath Tagore",
+          caption: "Book : Ekratri | Author : Rabindranath Tagore",
           url: "https://shadhinmusic.com/details/BK/71?type=AUDIOBOOK&contentSubType=EPISODE",
           image: ShadhinAudiobook,
           phoneImage: ShadhinAudiobookPhone,

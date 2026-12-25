@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JsonLd from "@/Components/JsonLd";
-import LivePages from "@/Components/LivePages";
+import RealScreens from "@/Components/RealScreens";
 import {
   ArrowRight,
   buttonClass,
   Container,
   LogoTile,
   MetricValue,
+  PrivateMark,
   sharedPart,
   TagList,
 } from "@/Components/UI/Primitives";
@@ -69,6 +70,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
                 <LogoTile src={study.image} />
               </span>
               <p className="font-semibold text-muted">{study.company}</p>
+              {!study.website && <PrivateMark />}
             </div>
             <h1
               className="type-wide mt-6 text-[clamp(2rem,5vw,4.25rem)] leading-[1.04]"
@@ -113,10 +115,10 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
               <h2 className={headingClass}>The problem</h2>
               <p className="mt-4">{study.problem}</p>
             </section>
-            {/* On the home page, a case without live pages lists this work instead. */}
+            {/* On the home page, a case without real screens lists this work instead. */}
             <section
               className="max-w-3xl"
-              style={study.livePages ? undefined : sharedPart("panel", study.slug)}
+              style={study.screens ? undefined : sharedPart("panel", study.slug)}
             >
               <h2 className={headingClass}>What I did</h2>
               <ul role="list" className="list-lights mt-4 gap-3">
@@ -125,9 +127,9 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
                 ))}
               </ul>
             </section>
-            {study.livePages && (
+            {study.screens && (
               <div className="max-w-3xl text-base" style={sharedPart("panel", study.slug)}>
-                <LivePages slug={study.slug} {...study.livePages} />
+                <RealScreens slug={study.slug} {...study.screens} />
               </div>
             )}
             <section className="max-w-3xl">
@@ -137,9 +139,11 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
                 <a href={withBasePath("/#Contact")} className={buttonClass()}>
                   Talk to me about this work
                 </a>
-                <a href={study.website.url} className={buttonClass("secondary")}>
-                  {study.website.label}
-                </a>
+                {study.website && (
+                  <a href={study.website.url} className={buttonClass("secondary")}>
+                    {study.website.label}
+                  </a>
+                )}
               </div>
             </section>
           </div>
