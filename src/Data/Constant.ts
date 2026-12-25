@@ -158,18 +158,20 @@ export interface Publication {
 
 export const bio = {
   name: "Avishek Roy",
-  role: "Frontend Engineer",
-  stackLine: "React · Next.js · TypeScript",
-  headline: "I make React and Next.js products fast and findable.",
+  role: "AI-Assisted Software Engineer",
+  /** The role inside a sentence. */
+  roleInText: "AI-assisted software engineer",
+  stackLine: "Claude Code · Codex · Next.js · React · TypeScript",
+  headline: "AI builds fast. My workflow makes sure it's right.",
   valueProposition:
-    "Building production interfaces since 2022: music streaming, real-time ERP and API tooling. I use Claude Code and Codex to move faster, with code review at the center.",
+    "I'm a frontend engineer who builds with AI agents. I set the plan, the rules and the checks. The agents work inside them, and nothing ships until it passes.",
   /** Written in the third person so it still makes sense when quoted on its own. */
   about:
-    "Avishek Roy is a frontend engineer in Dhaka, Bangladesh, specializing in React, Next.js and TypeScript. At Shadhin Music, Avishek raised the web app's Lighthouse score from 42 to 85 and grew its discoverable pages from 2 to more than 500. Avishek has worked remotely for clients and teams in the USA and is open to international remote roles.",
+    "Avishek Roy is an AI-assisted software engineer in Dhaka, Bangladesh, who works mainly in React, Next.js and TypeScript. Avishek builds workflows that keep AI agents on plan, and made Start-Known, a tool that gives them a lasting memory. At Shadhin Music, Avishek raised the web app's Lighthouse score from 42 to 85 and grew its discoverable pages from 2 to more than 500. Avishek is open to international remote roles.",
   email: "csekuet.avi.053@gmail.com",
   location: "Dhaka, Bangladesh",
   timeZone: "UTC+6",
-  availability: "Open to remote frontend roles",
+  availability: "Open to remote roles",
   github: "https://github.com/alpha101001",
   linkedin: "https://www.linkedin.com/in/avishek-roy-/",
   leetcode: "https://leetcode.com/u/x64bit/",
@@ -178,10 +180,10 @@ export const bio = {
 };
 
 export const facts: { label: string; value: string }[] = [
-  { label: "Role", value: "Frontend engineer at Shadhin Music" },
+  { label: "AI tools", value: "Claude Code, Codex and Cursor, with human review" },
   { label: "Core stack", value: "React, Next.js, TypeScript" },
+  { label: "Current job", value: "Software engineer, frontend, at Shadhin Music" },
   { label: "Experience", value: "Building for the web since June 2022" },
-  { label: "AI workflow", value: "Claude Code and Codex, with human review" },
   { label: "Location", value: `${bio.location} (${bio.timeZone})` },
   { label: "Availability", value: bio.availability },
 ];

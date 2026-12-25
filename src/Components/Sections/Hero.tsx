@@ -16,20 +16,24 @@ const Hero = () => (
   <section id="About" aria-labelledby="About-title">
     <HeroField pages={pages} score={score} company="Shadhin Music" still={<FieldStill />}>
       <h1 id="About-title" className="text-lg font-semibold sm:text-xl">
-        {bio.name}, <span className="text-primary">{bio.role}</span>
+        {bio.name}, <span className="text-primary max-sm:block">{bio.role}</span>
       </h1>
       <ul aria-label="Stack and location" className="slashed mt-1 text-[0.95rem] text-muted">
-        {[...bio.stackLine.split(" · "), `Remote, ${bio.timeZone}`].map((item) => (
-          <li key={item}>{item}</li>
+        {bio.stackLine.split(" · ").map((item, index) => (
+          // Three fit on a phone, next to the location.
+          <li key={item} className={index > 2 ? "max-sm:hidden" : undefined}>
+            {item}
+          </li>
         ))}
+        <li>Remote, {bio.timeZone}</li>
       </ul>
       <p className="type-wide mt-4 text-[clamp(2rem,4.9vw,4.35rem)] leading-[1.03]">
         {bio.headline}
       </p>
       <p className="mt-6 max-w-[36rem] text-soft md:text-lg">{bio.valueProposition}</p>
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <a href={withBasePath("/#Projects")} className={buttonClass()}>
-          See my work
+        <a href={withBasePath("/#Workflow")} className={buttonClass()}>
+          See how I work
         </a>
         <a href={withBasePath("/#Contact")} className={buttonClass("secondary")}>
           Contact me

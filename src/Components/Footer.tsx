@@ -12,7 +12,7 @@ const Footer = () => (
   <footer className="border-t border-line py-8">
     <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
       <p className="text-muted">
-        {bio.name}, {bio.role.toLowerCase()} in {bio.location}
+        {bio.name}, {bio.roleInText} in {bio.location}
       </p>
       <ul className="flex flex-wrap gap-x-6">
         {profiles.map((profile) => (

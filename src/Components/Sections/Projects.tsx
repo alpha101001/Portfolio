@@ -165,7 +165,7 @@ const Projects = () => (
   <Section
     id="Projects"
     title="Selected work"
-    description="Three production projects: the problem, what I did, and what changed."
+    description="A tool I built for AI agents, then three production projects: the problem, what I did, and what changed."
   >
     {caseStudies.map((study) => (
       <Study key={study.slug} study={study} />

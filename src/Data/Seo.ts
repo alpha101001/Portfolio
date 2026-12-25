@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { absoluteUrl, SITE_URL } from "@/Utils/Site";
 import { bio, type CaseStudy, publications, skillGroups } from "./Constant";
 
-export const homeTitle = `${bio.name} | Frontend Engineer, React & Next.js (Remote)`;
+export const homeTitle = `${bio.name} | AI-Assisted Software Engineer, React & Next.js`;
 export const homeDescription =
-  "Frontend engineer in Dhaka (UTC+6) building fast React and Next.js products. Raised Shadhin Music's Lighthouse score from 42 to 85. Open to remote roles.";
+  "AI-assisted software engineer in Dhaka (UTC+6). I build React and Next.js products with AI agents and a workflow that checks every step. Open to remote work.";
 
 const shareImage = {
   url: absoluteUrl("/share.jpg"),
