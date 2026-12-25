@@ -159,7 +159,7 @@ const ProjectRow = ({ project }: { project: Project }) => (
 const highlighted = projects.filter(({ highlight }) => highlight);
 const others = projects.filter(({ highlight }) => !highlight);
 // The rest open on request, which keeps the page short on phones.
-const FIRST_ROWS = 4;
+const FIRST_ROWS = 2;
 
 const Projects = () => (
   <Section

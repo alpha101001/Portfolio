@@ -490,13 +490,19 @@ export const caseStudies: CaseStudy[] = [
 
 export const projects: Project[] = [
   {
-    title: "Start-Known",
+    title: "This website",
     description:
-      "Gives AI coding agents a lasting memory of a project, so a new session doesn't start from zero. It has a Go core, a desktop app and an MCP server, and builds on three open-source tools.",
-    tags: ["Go", "React", "TypeScript", "Wails", "MCP"],
-    alsoUsed: ["CI/CD"],
-    highlight: { fact: "In private preview on macOS" },
-    links: [],
+      "Rebuilt with AI agents: a hand-written 3D scene, no extra libraries, and tests that run before every release.",
+    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "WebGL"],
+    alsoUsed: ["Claude Code", "Agent Skills", "CI/CD"],
+    highlight: {
+      metric: {
+        value: "48 min",
+        label: "From agreed design to the first complete build",
+        detail: "25 December 2026, from the Git history",
+      },
+    },
+    links: [{ label: "Code", url: repository }],
   },
   {
     title: "Lyric Sync",
