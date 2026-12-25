@@ -79,9 +79,13 @@
     min-width: 320px;
     overflow-x: clip;
     color: var(--color-text);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+
+    @media (width >= 40rem) {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
   }
 
   /* Every rounded corner is screen-shaped. The same radius looks tighter in this
