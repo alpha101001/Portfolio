@@ -8,6 +8,7 @@ import { withBasePath } from "@/Utils/Site";
 import { buttonClass, Container } from "./UI/Primitives";
 
 const navItems = [
+  { label: "Workflow", id: "Workflow" },
   { label: "Work", id: "Projects" },
   { label: "Experience", id: "Experience" },
   { label: "Skills", id: "Skills" },
