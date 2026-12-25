@@ -56,6 +56,8 @@ export interface Experience {
   location: string;
   impactBullets: string[];
   skills: string[];
+  /** Skills the bullets name but the tags leave out. Only the skill map uses them. */
+  alsoUsed?: string[];
   caseStudySlug?: string;
 }
 
@@ -80,6 +82,8 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
+  /** Skills the project shows but the tags leave out. Only the skill map uses them. */
+  alsoUsed?: string[];
   links: { label: string; url: string }[];
 }
 
@@ -256,6 +260,8 @@ export const projects: Project[] = [
     description:
       "Next.js static export on GitHub Pages. Every page is ready-made HTML, so you can read it before JavaScript loads.",
     tags: ["Next.js 16", "TypeScript", "Tailwind CSS 4"],
+    // GitHub Actions tests, builds and deploys every push to main.
+    alsoUsed: ["CI/CD"],
     links: [{ label: "Code", url: "https://github.com/alpha101001/Portfolio" }],
   },
 ];
@@ -300,6 +306,7 @@ export const experiences: Experience[] = [
       "Integrated and tested REST APIs with the backend engineers.",
     ],
     skills: ["React", "JavaScript", "Ant Design", "Redux Toolkit", "WebSockets"],
+    alsoUsed: ["REST APIs"],
     caseStudySlug: "lynorg-erp",
   },
   {
@@ -375,6 +382,14 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ];
+
+/** Other names the tags use for a skill above. */
+export const skillAliases: Record<string, string> = {
+  "REST API": "REST APIs",
+  // Express runs on Node.js, and Supabase is hosted PostgreSQL.
+  Express: "Node.js",
+  Supabase: "PostgreSQL",
+};
 
 export const publications: Publication[] = [
   {
