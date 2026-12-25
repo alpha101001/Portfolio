@@ -14,12 +14,12 @@ const Footer = () => (
       <p className="text-muted">
         {bio.name}, {bio.role.toLowerCase()} in {bio.location}
       </p>
-      <ul className="flex flex-wrap gap-x-5">
+      <ul className="flex flex-wrap gap-x-6">
         {profiles.map((profile) => (
           <li key={profile.label}>
             <a
               href={profile.url}
-              className="flex min-h-11 items-center font-semibold text-muted transition-colors hover:text-primary"
+              className="flex min-h-11 items-center font-semibold text-soft transition-colors hover:text-primary"
             >
               {profile.label}
             </a>
