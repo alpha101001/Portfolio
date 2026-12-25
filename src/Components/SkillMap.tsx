@@ -79,7 +79,7 @@ const SkillMap = ({ groups, places }: SkillMapProps) => {
         {shownPlace && shownPlace.href && (
           <a
             href={shownPlace.href}
-            className="inline-flex items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
           >
             Open {shownPlace.name} <ArrowRight />
           </a>
