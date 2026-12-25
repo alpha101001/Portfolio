@@ -1,36 +1,70 @@
-@import "tailwindcss";
+/* Only src/ is scanned for class names, so words in docs/ never add CSS. */
+@import "tailwindcss" source("../");
 
 @theme {
-  --font-sans: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-wide: var(--font-anybody), system-ui, sans-serif;
 
-  --color-background: #070814;
-  --color-surface: #0f172a;
-  --color-text: #f8fafc;
-  --color-soft: #dbeafe;
-  --color-muted: #cbd5e1;
-  --color-subtle: #94a3b8;
-  --color-primary: #38d5ff;
-  --color-primary-strong: #0ea5e9;
-  --color-accent: #d946ef;
-  --color-warning: #facc15;
-  --color-success: #34d399;
-  --color-danger: #fb7185;
-  --color-focus: #fde047;
-  --color-line: rgb(189 230 255 / 0.16);
-  --color-line-strong: rgb(56 213 255 / 0.42);
+  /* Night, one warm light, and indigo for structure. */
+  --color-background: #07061f;
+  --color-surface: #100e3d;
+  --color-text: #eceeff;
+  --color-soft: #d2d5f7;
+  --color-muted: #b4b8e4;
+  --color-subtle: #979bcd;
+  --color-primary: #ffb072;
+  --color-primary-bright: #ffcba1;
+  --color-ink: #1c0d05;
+  --color-accent: #6f6bff;
+  --color-before: #ff6b62;
+  --color-success: #7ce8bf;
+  --color-danger: #ff8d84;
+  --color-focus: #ffffff;
+  --color-line: rgb(150 155 255 / 0.18);
+  --color-line-strong: rgb(160 165 255 / 0.42);
 
-  --radius-card: 14px;
-  --radius-panel: 22px;
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 26px;
+
+  --container-page: 80rem;
+
+  --ease-screen: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Nothing on the site is smaller than 13px. */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
 }
 
+/* Arial, stretched to match, so lines break in the same place before the real font loads. */
+@font-face {
+  font-family: "Anybody Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto-Bold");
+  font-weight: 500 750;
+  font-stretch: 125%;
+  size-adjust: 146.9%;
+  ascent-override: 54.1%;
+  descent-override: 16.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Anybody Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto-Bold");
+  font-weight: 500 750;
+  font-stretch: 112%;
+  size-adjust: 128.2%;
+  ascent-override: 62%;
+  descent-override: 18.7%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   html {
     color-scheme: dark;
     background: var(--color-background);
+    /* Lets rows and menus open to their natural height. */
+    interpolate-size: allow-keywords;
   }
 
   /* Smooth scrolling only after a click inside the page. If it is on while the page
@@ -43,15 +77,29 @@
     min-width: 320px;
     overflow-x: clip;
     color: var(--color-text);
-    background:
-      linear-gradient(115deg, rgb(56 213 255 / 0.09), transparent 26rem),
-      linear-gradient(245deg, rgb(217 70 239 / 0.09), transparent 34rem),
-      linear-gradient(135deg, #07111d 0%, #0b1020 44%, #130d23 100%);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Every rounded corner is screen-shaped. The same radius looks tighter in this
+     shape, so it is larger where the browser supports it. */
+  *,
+  ::before,
+  ::after {
+    corner-shape: squircle;
+  }
+
+  @supports (corner-shape: squircle) {
+    :root {
+      --radius-control: 18px;
+      --radius-card: 28px;
+      --radius-panel: 44px;
+    }
+  }
+
   /* Keeps headings clear of the sticky navigation when a link jumps to them. */
-  section[id] {
+  [id] {
     scroll-margin-top: 5.5rem;
   }
 
@@ -61,33 +109,147 @@
   }
 
   ::selection {
-    color: var(--color-background);
+    color: var(--color-ink);
     background: var(--color-primary);
   }
 
-  button:not(:disabled) {
+  button:not(:disabled),
+  summary {
     cursor: pointer;
   }
 }
 
-/* The glass look comes from gradients and highlights. Only the navigation uses
-   real background blur, because blurring every panel is slow on phones. */
-@utility panel {
-  border: 1px solid var(--color-line);
-  background: linear-gradient(150deg, rgb(22 33 58 / 0.86), rgb(10 16 32 / 0.82));
-  box-shadow:
-    0 18px 48px rgb(0 0 0 / 0.26),
-    inset 0 1px 0 rgb(255 255 255 / 0.1);
+/* The wide cut, for headings and numbers. */
+@utility type-wide {
+  font-family: var(--font-wide);
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-@utility glass-nav {
+/* The narrower cut, for names, small headings and controls. */
+@utility type-title {
+  font-family: var(--font-wide);
+  font-stretch: 112%;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+/* A small lit page: the mark for anything that is on, current or done. */
+@utility light {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.7em;
+  height: 0.5em;
+  border-radius: 0.18em;
+  background: var(--color-primary);
+  box-shadow: 0 0 0.9em rgb(255 176 114 / 0.55);
+}
+
+@utility light-off {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+}
+
+/* Lists marked with lights. Use with role="list": Safari drops list semantics otherwise. */
+@utility list-lights {
+  display: grid;
+  gap: 0.55rem;
+
+  > li {
+    position: relative;
+    padding-left: 1.5em;
+  }
+
+  > li::before {
+    content: "";
+    position: absolute;
+    top: 0.58em;
+    left: 0;
+    width: 0.62em;
+    height: 0.44em;
+    border-radius: 0.16em;
+    background: var(--color-primary);
+    box-shadow: 0 0 0.8em rgb(255 176 114 / 0.5);
+  }
+}
+
+@utility panel {
   border: 1px solid var(--color-line);
-  background: rgb(10 16 32 / 0.88);
-  box-shadow:
-    0 12px 36px rgb(0 0 0 / 0.32),
-    inset 0 1px 0 rgb(255 255 255 / 0.12);
-  /* The build adds the Safari prefix. Writing both here makes it drop this one. */
-  backdrop-filter: blur(18px) saturate(150%);
+  background: linear-gradient(165deg, rgb(38 34 118 / 0.42), rgb(14 12 52 / 0.7) 60%);
+  box-shadow: inset 0 1px 0 rgb(180 184 255 / 0.12);
+}
+
+/* Only the navigation uses real background blur, because blurring many panels is slow on phones.
+   It is clear at the top of the page and fills in as the page scrolls. */
+@utility glass-nav {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-bottom: 1px solid var(--color-line);
+    background: rgb(7 6 31 / 0.82);
+    /* The build adds the Safari prefix. Writing both here makes it drop this one. */
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    &:not([data-open])::before {
+      animation: appear linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 7rem;
+    }
+  }
+
+  &[data-open]::before {
+    background: rgb(7 6 31 / 0.97);
+  }
+}
+
+/* The light under the current section. It slides between links where the browser can
+   anchor it, and otherwise appears under the link itself. */
+@utility nav-links {
+  [aria-current] {
+    color: var(--color-text);
+    anchor-name: --nav-now;
+  }
+
+  [aria-current]::after,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0.2rem;
+    width: 1.1rem;
+    height: 0.32rem;
+    border-radius: 0.14rem;
+    background: var(--color-primary);
+    box-shadow: 0 0 0.9rem rgb(255 176 114 / 0.7);
+  }
+
+  &::after {
+    display: none;
+  }
+
+  @supports (anchor-name: --a) {
+    [aria-current]::after {
+      display: none;
+    }
+
+    &:has([aria-current])::after {
+      display: block;
+      position-anchor: --nav-now;
+      left: calc(anchor(center) - 0.55rem);
+      transition: left 0.45s var(--ease-screen);
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -99,6 +261,12 @@
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+
+  /* Animations tied to scrolling only move while the visitor does, so they stay. */
+  *:not(.glass-nav),
+  *:not(.glass-nav)::before,
+  *::after {
     animation-duration: 0.01ms !important;
   }
 }
