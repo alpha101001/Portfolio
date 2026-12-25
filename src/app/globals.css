@@ -103,6 +103,12 @@
     scroll-margin-top: 5.5rem;
   }
 
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
@@ -242,6 +248,230 @@
       position-anchor: --nav-now;
       left: calc(anchor(center) - 0.55rem);
       transition: left 0.45s var(--ease-screen);
+    }
+  }
+}
+
+/* The hero: nested screens in 3D behind the text, and the before and after slider below it. */
+@layer components {
+  .hero-field {
+    --progress: 1;
+    --glow: color-mix(
+      in oklab,
+      var(--color-primary) calc(var(--progress) * 100%),
+      var(--color-before)
+    );
+    /* The hero runs under the navigation, which is clear at the top of the page. */
+    --under-nav: 4.5rem;
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    margin-top: calc(var(--under-nav) * -1);
+    padding-top: var(--under-nav);
+    overflow: clip;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(58% 62% at 72% 42%, rgb(66 60 255 / 0.36), transparent 72%),
+        radial-gradient(40% 40% at 100% 82%, rgb(255 120 80 / 0.1), transparent 70%);
+      mask-image: linear-gradient(#000 72%, transparent);
+    }
+  }
+
+  .hero-copy,
+  .hero-dial {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+
+    @media (width >= 40rem) {
+      padding-inline: 2rem;
+    }
+
+    @media (width >= 64rem) {
+      padding-inline: 3rem;
+    }
+  }
+
+  .hero-copy {
+    padding-top: 1.25rem;
+  }
+
+  .hero-dial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero-scene {
+    z-index: -1;
+    align-self: center;
+    width: min(132%, 58rem);
+    aspect-ratio: 4 / 3;
+    margin-block: -1.5rem -3.5rem;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, #000 22%, #000 74%, transparent 97%);
+
+    > * {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.6s;
+    }
+
+    > canvas {
+      opacity: 0;
+    }
+  }
+
+  .hero-field[data-live] .hero-scene {
+    > svg {
+      opacity: 0;
+    }
+
+    > canvas {
+      opacity: 1;
+    }
+  }
+
+  /* Without WebGL, the slider uncovers the lights of the still image from the middle out. */
+  .field-lit {
+    clip-path: circle(calc(var(--progress, 1) * 78%) at 57% 45%);
+  }
+
+  @media (width < 64rem) {
+    .hero-scene {
+      position: relative;
+      order: 1;
+    }
+
+    .hero-dial {
+      order: 2;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .hero-field {
+      min-height: min(100svh, 66rem);
+    }
+
+    .hero-copy {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 1.5rem;
+
+      > * {
+        max-width: 42rem;
+      }
+    }
+
+    .hero-dial {
+      grid-template-columns: 13rem minmax(0, 1fr) 10rem;
+      align-items: end;
+      gap: 3.5rem;
+      padding-bottom: 2.25rem;
+    }
+
+    .hero-scene {
+      --past-edge: 9vw;
+      --text-end: calc(max(0px, (100vw - var(--container-page)) / 2) + 42rem);
+
+      position: absolute;
+      inset-block: 0;
+      right: calc(var(--past-edge) * -1);
+      width: auto;
+      height: 100%;
+      margin: 0;
+      /* Fades out before it reaches the text, whatever the screen width. */
+      mask-image:
+        linear-gradient(
+          90deg,
+          transparent calc(100% - 100vw - var(--past-edge) + var(--text-end) - 13rem),
+          #000 calc(100% - 100vw - var(--past-edge) + var(--text-end) + 7rem)
+        ),
+        linear-gradient(transparent 1rem, #000 8rem, #000 calc(100% - 13rem), rgb(0 0 0 / 0.25) 100%);
+      mask-composite: intersect;
+    }
+  }
+
+  .before-after {
+    display: block;
+    width: 100%;
+    height: 3rem;
+    background: none;
+    appearance: none;
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      border-radius: var(--radius-control);
+    }
+
+    &::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(
+        90deg,
+        var(--glow) calc(var(--progress) * 100%),
+        var(--color-line-strong) 0
+      );
+    }
+
+    &::-moz-range-track {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--color-line-strong);
+    }
+
+    &::-moz-range-progress {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--glow);
+    }
+
+    &::-webkit-slider-thumb {
+      width: 3rem;
+      height: 2.1rem;
+      margin-top: calc(3px - 1.05rem);
+      border: 0;
+      border-radius: 0.95rem;
+      background: var(--color-text);
+      box-shadow:
+        0 0 0 6px var(--color-background),
+        0 0 2.4rem var(--glow);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: 3rem;
+      height: 2.1rem;
+      border: 0;
+      border-radius: 0.7rem;
+      background: var(--color-text);
+      box-shadow:
+        0 0 0 6px var(--color-background),
+        0 0 2.4rem var(--glow);
+    }
+  }
+
+  /* Controls that do nothing without JavaScript. */
+  @media (scripting: none) {
+    .needs-script {
+      display: none;
     }
   }
 }
