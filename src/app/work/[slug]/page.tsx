@@ -94,7 +94,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
           )}
         </div>
 
-        <div className="mt-12 grid gap-x-16 gap-y-10 border-t border-line pt-10 md:mt-16 md:pt-14 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <div className="mt-12 grid gap-x-16 gap-y-10 border-t border-line pt-10 md:mt-16 md:pt-14 lg:grid-cols-[17rem_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,2.6fr)]">
           <div className="grid content-start gap-6 max-lg:sm:grid-cols-2 lg:sticky lg:top-28 lg:self-start">
             <dl className="grid content-start gap-5">
               {facts.map(({ label, value }) => (
@@ -128,7 +128,7 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
               </ul>
             </section>
             {study.screens && (
-              <div className="max-w-3xl text-base" style={sharedPart("panel", study.slug)}>
+              <div className="max-w-3xl text-base 2xl:max-w-[62rem]" style={sharedPart("panel", study.slug)}>
                 <RealScreens slug={study.slug} {...study.screens} />
               </div>
             )}
