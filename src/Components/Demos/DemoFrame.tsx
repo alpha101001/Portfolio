@@ -47,7 +47,7 @@ const DemoFrame = ({
             type="button"
             aria-expanded={isOpen}
             aria-controls={`${id}-body`}
-            aria-label={isOpen ? "Close the demo" : "Open the demo"}
+            aria-label={title}
             onClick={() => setIsOpen(!isOpen)}
             className={`flex size-11 items-center justify-center rounded-control text-2xl text-primary md:hidden ${
               isOpen ? "" : "after:absolute after:inset-0 after:rounded-panel"
