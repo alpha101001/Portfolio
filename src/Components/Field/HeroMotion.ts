@@ -76,6 +76,12 @@ export const startHero = (elements: HeroElements, results: Results) => {
     if (!isHandMoved) slider.value = String(now.progress * 100);
   };
 
+  const draw = () => {
+    if (!renderer?.ready) return;
+    renderer.render({ ...now, pointerX: pointer.x, pointerY: pointer.y });
+    root.dataset.live = "";
+  };
+
   const wake = () => {
     if (!frame && isVisible) frame = requestAnimationFrame(tick);
   };
@@ -103,12 +109,9 @@ export const startHero = (elements: HeroElements, results: Results) => {
     }
 
     write();
-    if (renderer?.ready) {
-      renderer.render({ ...now, pointerX: pointer.x, pointerY: pointer.y });
-      root.dataset.live = "";
-    } else if (renderer) {
-      isMoving = true;
-    }
+    draw();
+    // Keep asking until the shaders are ready.
+    if (renderer && !renderer.ready) isMoving = true;
 
     lastFrame = isMoving ? time : 0;
     if (isMoving) wake();
@@ -213,9 +216,10 @@ export const startHero = (elements: HeroElements, results: Results) => {
     if (isVisible) wake();
     planIntro();
   });
+  // Resizing clears the canvas, so draw again before the browser shows it.
   const size = new ResizeObserver(() => {
     renderer?.resize();
-    wake();
+    draw();
   });
 
   const cancelSetUp = whenIdle(() => {
