@@ -19,7 +19,15 @@ import PostgreSQLIcon from "../assets/PostgreSQL.svg";
 import ReactIcon from "../assets/ReactIcon.svg";
 import ReduxIcon from "../assets/ReduxIcon.svg";
 import RestApiIcon from "../assets/RestAPI.svg";
+import ShadhinAlbum from "../assets/ShadhinAlbum.webp";
+import ShadhinAlbumPhone from "../assets/ShadhinAlbumPhone.webp";
+import ShadhinArtist from "../assets/ShadhinArtist.webp";
+import ShadhinArtistPhone from "../assets/ShadhinArtistPhone.webp";
+import ShadhinAudiobook from "../assets/ShadhinAudiobook.webp";
+import ShadhinAudiobookPhone from "../assets/ShadhinAudiobookPhone.webp";
 import ShadhinMusicLogo from "../assets/ShadhinMusic.svg";
+import ShadhinPlaylist from "../assets/ShadhinPlaylist.webp";
+import ShadhinPlaylistPhone from "../assets/ShadhinPlaylistPhone.webp";
 import SocketIoIcon from "../assets/SocketIO.svg";
 import TailwindIcon from "../assets/TailwindCSS.svg";
 import TypescriptIcon from "../assets/Typescript.svg";
@@ -63,6 +71,19 @@ export interface Experience {
   caseStudySlug?: string;
 }
 
+/** A real page of a product: a picture of it, linked to the page itself. */
+export interface LivePage {
+  /** What sort of page it is, such as "Artist". */
+  kind: string;
+  name: string;
+  /** The page's own title, which search engines show. */
+  title: string;
+  url: string;
+  /** Taken signed out. The phone version shows on narrow screens. */
+  image: StaticImageData;
+  phoneImage: StaticImageData;
+}
+
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -78,6 +99,8 @@ export interface CaseStudy {
   result: string;
   tags: string[];
   website: { label: string; url: string };
+  /** Real public pages. Leave out when the product needs a login: the home page then lists the work. */
+  livePages?: { intro: string; pages: LivePage[] };
 }
 
 export interface Project {
@@ -184,6 +207,44 @@ export const caseStudies: CaseStudy[] = [
       "The Lighthouse score doubled from 42 to 85, and discoverable pages went from 2 to more than 500.",
     tags: ["Next.js", "JavaScript", "Tailwind CSS", "Zustand", "SEO"],
     website: { label: "Visit shadhinmusic.com", url: "https://shadhinmusic.com/" },
+    livePages: {
+      intro:
+        "Search engines used to find only two pages. Now artists, albums, playlists and audiobooks have their own pages.",
+      pages: [
+        {
+          kind: "Artist",
+          name: "Warfaze",
+          title: "Warfaze - Enjoy all songs, albums & playlists",
+          url: "https://shadhinmusic.com/details/A/732?type=ARTIST",
+          image: ShadhinArtist,
+          phoneImage: ShadhinArtistPhone,
+        },
+        {
+          kind: "Album",
+          name: "Icche Ghuri",
+          title: "Album : Icche Ghuri | Artist : Shironamhin",
+          url: "https://shadhinmusic.com/details/R/802?type=RELEASE",
+          image: ShadhinAlbum,
+          phoneImage: ShadhinAlbumPhone,
+        },
+        {
+          kind: "Playlist",
+          name: "Best of Tahsan",
+          title: "Best of Tahsan | Playlist by Shadhin Music",
+          url: "https://shadhinmusic.com/details/P/20051?type=PLAYLIST",
+          image: ShadhinPlaylist,
+          phoneImage: ShadhinPlaylistPhone,
+        },
+        {
+          kind: "Audiobook",
+          name: "Ekratri",
+          title: "Book : Ekratri | Author : Rabindranath Tagore",
+          url: "https://shadhinmusic.com/details/BK/71?type=AUDIOBOOK&contentSubType=EPISODE",
+          image: ShadhinAudiobook,
+          phoneImage: ShadhinAudiobookPhone,
+        },
+      ],
+    },
   },
   {
     slug: "lynorg-erp",
