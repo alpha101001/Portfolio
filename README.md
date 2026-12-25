@@ -26,7 +26,8 @@ JavaScript grew because of the Next.js runtime. The page is faster anyway, becau
 ## Decisions
 
 - **Static export.** GitHub Pages only serves files, so every page is generated at build time. Visitors and crawlers get the full content before any JavaScript runs.
-- **Results you can touch.** In the hero, each light is a page search engines can find. Drag from 2 to 500+ and watch the Lighthouse score follow. Each case study has a small working demo, and the skill map draws only links that my tags support.
+- **Results you can touch.** In the hero, each light is a page search engines can find. Drag from 2 to 500+ and watch the Lighthouse score follow. The skill map draws only links that my tags support.
+- **Real screens or none.** The Shadhin Music case shows pages from the live site and links to them. Products behind a login are described in words. The switch between pages is plain CSS, so it works without JavaScript.
 - **3D without a 3D library.** The hero is hand-written WebGL. The same geometry draws a still image on the server, which shows first and stays where there is no WebGL.
 - **Server components by default.** Only the parts a visitor can operate run in the browser.
 - **Pages that turn into each other.** A case study grows out of its card with browser-native page transitions, so plain links and the Back button keep working.
