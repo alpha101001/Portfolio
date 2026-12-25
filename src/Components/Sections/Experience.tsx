@@ -16,7 +16,7 @@ const percent = ({ left, width }: { left: number; width?: number }) => ({
 
 const JobRow = ({ job, isCurrent }: { job: Job; isCurrent: boolean }) => (
   <details className="job border-t border-line" open={isCurrent}>
-    <summary className="job-grid group min-h-11 list-none items-center py-5 [&::-webkit-details-marker]:hidden">
+    <summary className="job-grid group min-h-11 list-none items-center py-4 md:py-5 [&::-webkit-details-marker]:hidden">
       <span className="flex items-center gap-4">
         <LogoTile src={job.image} />
         <span className="min-w-0 leading-snug">
@@ -24,10 +24,13 @@ const JobRow = ({ job, isCurrent }: { job: Job; isCurrent: boolean }) => (
             <span className="type-title block text-lg transition-colors group-hover:text-primary">
               {job.company}
             </span>{" "}
-            <span className="font-semibold text-soft">{job.role}</span>
+            <span className="slashed text-[0.95rem] text-muted">
+              <span className="font-semibold text-soft">{job.role}</span>{" "}
+              <span className="font-normal">{job.location}</span>
+            </span>
           </h3>
-          <span className="slashed mt-0.5 text-[0.95rem] text-muted">
-            <span>{formatPeriod(job.start, job.end)}</span> <span>{job.location}</span>
+          <span className="block text-[0.95rem] text-muted">
+            {formatPeriod(job.start, job.end)}
           </span>
         </span>
       </span>
@@ -40,7 +43,7 @@ const JobRow = ({ job, isCurrent }: { job: Job; isCurrent: boolean }) => (
       />
     </summary>
 
-    <div className="pb-7 lg:pl-17">
+    <div className="pb-6 lg:pl-17">
       <ul role="list" className="list-lights max-w-3xl text-soft">
         {job.impactBullets.map((bullet) => (
           <li key={bullet}>{bullet}</li>
