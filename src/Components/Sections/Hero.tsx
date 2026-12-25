@@ -27,7 +27,7 @@ const Hero = () => (
         ))}
         <li>Remote, {bio.timeZone}</li>
       </ul>
-      <p className="type-wide mt-4 text-[clamp(2rem,4.9vw,4.35rem)] leading-[1.03]">
+      <p className="type-wide mt-4 2xl:mt-6 text-[clamp(2rem,min(4.9vw,9svh),6rem)] leading-[1.03]">
         {bio.headline}
       </p>
       <p className="mt-6 max-w-[36rem] text-soft md:text-lg">{bio.valueProposition}</p>

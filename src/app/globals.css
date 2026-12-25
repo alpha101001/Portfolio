@@ -289,6 +289,8 @@
     );
     /* The hero runs under the navigation, which is clear at the top of the page. */
     --under-nav: 4.5rem;
+    /* Wide enough for the longest line of the headline. */
+    --copy-width: clamp(42rem, 46vw, 60rem);
 
     position: relative;
     isolation: isolate;
@@ -398,7 +400,7 @@
       padding-block: 1.5rem;
 
       > * {
-        max-width: 42rem;
+        max-width: var(--copy-width);
       }
     }
 
@@ -411,7 +413,7 @@
 
     .hero-scene {
       --past-edge: 9vw;
-      --text-end: calc(max(0px, (100vw - var(--container-page)) / 2) + 42rem);
+      --text-end: calc(max(0px, (100vw - var(--container-page)) / 2) + var(--copy-width));
 
       position: absolute;
       inset-block: 0;
