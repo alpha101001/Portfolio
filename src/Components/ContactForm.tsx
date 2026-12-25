@@ -6,7 +6,7 @@ import { type ContactFormData, sendContactMessage } from "@/Utils/Email";
 import { buttonClass } from "./UI/Primitives";
 
 const inputClass =
-  "w-full rounded-xl border border-line bg-background/60 px-4 py-3 text-base text-text aria-invalid:border-danger";
+  "w-full rounded-control border border-line-strong bg-background/60 px-4 py-3 text-base text-text transition-colors hover:border-accent aria-invalid:border-danger";
 
 interface FieldProps {
   id: string;
@@ -16,7 +16,7 @@ interface FieldProps {
 }
 
 const Field = ({ id, label, error, children }: FieldProps) => (
-  <div className="grid gap-1.5">
+  <div className="grid content-start gap-2">
     <label htmlFor={id} className="font-semibold">
       {label}
     </label>
@@ -68,7 +68,7 @@ const ContactForm = ({ email }: { email: string }) => {
   return (
     // "dialog" makes the browser do nothing if someone submits before JavaScript loads. The default
     // would put the message in the page address, and Chrome warns about mailto forms on HTTPS.
-    <form method="dialog" onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4">
+    <form method="dialog" onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5">
       <noscript>
         <p>
           This form needs JavaScript. Please{" "}
@@ -78,7 +78,7 @@ const ContactForm = ({ email }: { email: string }) => {
           instead.
         </p>
       </noscript>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field id="from_name" label="Name" error={errors.from_name?.message}>
           <input
             {...fieldProps("from_name")}
@@ -123,14 +123,17 @@ const ContactForm = ({ email }: { email: string }) => {
       <button
         type="submit"
         disabled={isSubmitting}
-        className={`${buttonClass()} disabled:cursor-not-allowed disabled:opacity-60 sm:justify-self-start sm:px-8`}
+        className={`${buttonClass()} disabled:cursor-not-allowed disabled:opacity-60 sm:justify-self-start`}
       >
         {isSubmitting ? "Sending…" : "Send message"}
       </button>
 
       <div aria-live="polite" className="font-semibold">
         {status.type === "success" && (
-          <p className="text-success">Message sent. I&apos;ll reply by email.</p>
+          <p className="flex items-center gap-3 text-success">
+            <span aria-hidden="true" className="light" />
+            Message sent. I&apos;ll reply by email.
+          </p>
         )}
         {status.type === "error" && (
           <p className="text-danger">
