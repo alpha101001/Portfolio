@@ -4,7 +4,8 @@ export interface Place {
   id: string;
   name: string;
   note: string;
-  href: string;
+  /** Leave out when there is nothing public to open. */
+  href?: string;
   tags: string[];
 }
 

@@ -76,7 +76,7 @@ const SkillMap = ({ groups, places }: SkillMapProps) => {
         <p>
           <span className="font-bold text-primary">{sentence.name}:</span> {sentence.related}
         </p>
-        {shownPlace && (
+        {shownPlace && shownPlace.href && (
           <a
             href={shownPlace.href}
             className="inline-flex items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
@@ -154,9 +154,9 @@ const SkillMap = ({ groups, places }: SkillMapProps) => {
                   }`}
                 >
                   <span aria-hidden="true" className={`light transition-all ${lit ? "" : "light-off"}`} />
-                  <span>
-                    <span className="block font-semibold">{name}</span>{" "}
-                    <span className="mt-1 block text-sm text-subtle max-sm:sr-only">{note}</span>
+                  <span className="flex flex-wrap items-baseline gap-x-3">
+                    <span className="font-semibold">{name}</span>{" "}
+                    <span className="text-sm text-subtle max-sm:sr-only">{note}</span>
                   </span>
                 </button>
               </li>
