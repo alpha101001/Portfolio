@@ -26,7 +26,7 @@ JavaScript grew because of the Next.js runtime. The page is faster anyway, becau
 ## Decisions
 
 - **Static export.** GitHub Pages only serves files, so every page is generated at build time. Visitors and crawlers get the full content before any JavaScript runs.
-- **The workflow is the proof.** The site shows how I work with AI on the site itself: the approved design, the rules, the tests, the release checks, the real commit times and four real mistakes with the step that stopped each one.
+- **The workflow is the proof.** The site shows how I work with AI on two real projects, Start-Known and Alpha Dev Pro: what each step looked like, four real mistakes and where they were caught, and one real day on a website.
 - **Results you can touch.** In the hero, each light is a page search engines can find. Drag from 2 to 500+ and watch the Lighthouse score follow. The skill map draws only links that my tags support.
 - **Real screens or none.** The Shadhin Music case shows pages from the live site and links to them. Start-Known shows its real app. Products behind a login are described in words. The switch between screens is plain CSS, so it works without JavaScript.
 - **3D without a 3D library.** The hero is hand-written WebGL. The same geometry draws a still image on the server, which shows first and stays where there is no WebGL.

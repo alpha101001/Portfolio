@@ -42,10 +42,10 @@ The current site is clean but looks like many others, and it only describes skil
 
 **Hero.** Nested screen outlines in 3D with 512 lights. Each light stands for a page search engines can find. A slider moves between Shadhin Music before (2 lights, Lighthouse 42) and after (500+ lights, Lighthouse 85). It plays once, then moves only when the visitor does.
 
-**Workflow.** The section after the hero, and the main addition for the new position. Its example is this website, so every part can be checked:
-- Six steps: agree, rules, build, check, review, ship. Each links to its evidence in the repository.
-- Four real mistakes the AI made here. Pick one and a light runs to the step that stopped it, goes back to be fixed, then passes. The claim is that mistakes are caught, not that none happen.
-- A website in a day. The commits of 25 December on a line drawn to scale: design agreed at 15:21, first complete build at 16:09. The words "0-day" are avoided, because they mean a security hole.
+**Workflow.** The section after the hero, and the main addition for the new position. Its examples are Start-Known and Alpha Dev Pro. The first version used this website instead, and Avishek asked for the real projects:
+- Six steps: agree, rules, build, check, review, ship. Each names one of the two projects and says what the step looked like there. Both are private, so nothing links to them.
+- Four real mistakes the AI made in them. Pick one and a light runs to the step that stopped it, goes back to be fixed, then passes. The claim is that mistakes are caught, not that none happen.
+- A website in a day. The Start-Known website on 23 December 2026: four pictures of the versions saved that day, beside what Avishek asked for, approved and tried. The words "0-day" are avoided, because they mean a security hole.
 
 **Work.** Start-Known, the tool built for AI agents, comes first. Each case study shows the real thing beside its summary:
 - Shadhin Music: four pages from the live site (artist, album, playlist, audiobook). Each has a picture, its title and address as search engines read them, and a link to the page.
