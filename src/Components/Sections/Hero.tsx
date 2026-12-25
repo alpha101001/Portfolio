@@ -18,6 +18,11 @@ const Hero = () => (
       <h1 id="About-title" className="text-lg font-semibold sm:text-xl">
         {bio.name}, <span className="text-primary">{bio.role}</span>
       </h1>
+      <ul aria-label="Stack and location" className="slashed mt-1 text-[0.95rem] text-muted">
+        {[...bio.stackLine.split(" · "), `Remote, ${bio.timeZone}`].map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
       <p className="type-wide mt-4 text-[clamp(2rem,4.9vw,4.35rem)] leading-[1.03]">
         {bio.headline}
       </p>
