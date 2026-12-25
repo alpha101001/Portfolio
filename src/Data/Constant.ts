@@ -526,7 +526,8 @@ export const projects: Project[] = [
       "Desktop workspace for frontend work: a port monitor, project scanner, API client, webhook catcher and DevTools inspector in one app.",
     tags: ["Go", "Wails", "Next.js 16", "TypeScript", "Zustand"],
     // It talks to Chrome over a WebSocket, and GitHub Actions builds each release.
-    alsoUsed: ["Tailwind CSS", "WebSockets", "CI/CD"],
+    // Its rules files for Claude Code sit next to the code they cover.
+    alsoUsed: ["Tailwind CSS", "WebSockets", "CI/CD", "Claude Code"],
     highlight: { fact: "Version 1.0, built for Linux, macOS and Windows" },
     links: [],
   },
@@ -686,6 +687,17 @@ export const experiences: Experience[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
+    title: "AI-assisted engineering",
+    summary: "Agents do the building. I set the plan, the rules and the checks.",
+    skills: [
+      { name: "Claude Code", image: AnthropicIcon },
+      { name: "Codex" },
+      { name: "Cursor", image: CursorIcon },
+      { name: "MCP tools", image: MCPToolsIcon },
+      { name: "Agent Skills", image: AgentSkillsIcon },
+    ],
+  },
+  {
     title: "Core frontend",
     summary: "My main tools for production interfaces.",
     skills: [
@@ -698,17 +710,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "Zustand", image: ZustandIcon },
       { name: "Material UI", image: MaterialUiIcon },
       { name: "Ant Design", image: AntDesignIcon },
-    ],
-  },
-  {
-    title: "AI-assisted engineering",
-    summary: "Agents draft and explore. I decide, review and test.",
-    skills: [
-      { name: "Claude Code", image: AnthropicIcon },
-      { name: "Codex" },
-      { name: "Cursor", image: CursorIcon },
-      { name: "MCP tools", image: MCPToolsIcon },
-      { name: "Agent Skills", image: AgentSkillsIcon },
     ],
   },
   {
@@ -729,6 +730,7 @@ export const skillGroups: SkillGroup[] = [
 /** Other names the tags use for a skill above. */
 export const skillAliases: Record<string, string> = {
   "REST API": "REST APIs",
+  MCP: "MCP tools",
   // Express runs on Node.js, and Supabase is hosted PostgreSQL.
   Express: "Node.js",
   Supabase: "PostgreSQL",
