@@ -492,21 +492,6 @@ export const caseStudies: CaseStudy[] = [
 
 export const projects: Project[] = [
   {
-    title: "This website",
-    description:
-      "Rebuilt with AI agents: a hand-written 3D scene, no extra libraries, and tests that run before every release.",
-    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "WebGL"],
-    alsoUsed: ["Claude Code", "Agent Skills", "CI/CD"],
-    highlight: {
-      metric: {
-        value: "48 min",
-        label: "From agreed design to the first complete build",
-        detail: "25 December 2026, from the Git history",
-      },
-    },
-    links: [{ label: "Code", url: repository }],
-  },
-  {
     title: "Lyric Sync",
     description:
       "Turns songs and their lyrics into time-synced files in Bengali and English. The speech models run on the user's own device, inside the browser.",
@@ -525,20 +510,28 @@ export const projects: Project[] = [
   {
     title: "Alpha Dev Pro",
     description:
-      "Desktop workspace for frontend work: a port monitor, project scanner, API client, webhook catcher and DevTools inspector in one app.",
+      "Desktop workspace for frontend work. It starts projects, explains their errors with AI, tests APIs and catches webhooks.",
     tags: ["Go", "Wails", "Next.js 16", "TypeScript", "Zustand"],
     // It talks to Chrome over a WebSocket, and GitHub Actions builds each release.
     // Its rules files for Claude Code sit next to the code they cover.
-    alsoUsed: ["Tailwind CSS", "WebSockets", "CI/CD", "Claude Code"],
-    highlight: { fact: "Version 1.0, built for Linux, macOS and Windows" },
+    // Its assistant answers through Codex.
+    alsoUsed: ["Tailwind CSS", "WebSockets", "CI/CD", "Claude Code", "Codex"],
+    highlight: {
+      metric: {
+        value: "3 h 40 min",
+        label: "From my first review to version 1.2, tested and installed",
+        detail: "25 December 2026, with AI agents",
+      },
+    },
     links: [],
   },
   {
     title: "API Monitor",
     description:
-      "Desktop app that checks APIs on a schedule, compares their responses and sends Telegram alerts. Requests can come from cURL or Excel, with roles and an audit log.",
+      "Desktop app that checks APIs on a schedule, compares their responses and sends Telegram alerts.",
     tags: ["Electron", "Node.js", "Next.js 16", "TypeScript"],
     alsoUsed: ["Tailwind CSS"],
+    highlight: { fact: "Reads requests from cURL or Excel, with roles and an audit log" },
     links: [],
   },
   {
@@ -594,10 +587,10 @@ export const projects: Project[] = [
   {
     title: "This portfolio",
     description:
-      "Next.js static export on GitHub Pages. Every page is ready-made HTML, so you can read it before JavaScript loads.",
-    tags: ["Next.js 16", "TypeScript", "Tailwind CSS 4"],
+      "Built with the same workflow: a hand-written 3D scene, ready-made HTML pages, and tests that run before every release.",
+    tags: ["Next.js 16", "TypeScript", "Tailwind CSS 4", "WebGL"],
     // GitHub Actions tests, builds and deploys every push to main.
-    alsoUsed: ["CI/CD"],
+    alsoUsed: ["CI/CD", "Claude Code", "Agent Skills"],
     links: [{ label: "Code", url: "https://github.com/alpha101001/Portfolio" }],
   },
 ];
