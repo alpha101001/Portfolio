@@ -15,8 +15,8 @@ const channels = [
 const Contact = () => (
   <Section
     id="Contact"
-    title="Hiring a frontend engineer?"
-    description="Tell me about the role or the product. Email and LinkedIn work just as well as the form."
+    title="Hiring, or need a website fast?"
+    description="Tell me about the role or the website. Email and LinkedIn work just as well as the form."
   >
     <div className="grid gap-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
       <div>
