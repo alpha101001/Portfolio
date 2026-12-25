@@ -3,64 +3,75 @@ import type { ComponentProps, ReactNode } from "react";
 import type { Metric } from "@/Data/Constant";
 
 const buttonBase =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-base font-semibold whitespace-nowrap transition-colors sm:px-6 duration-150";
+  "inline-flex items-center justify-center gap-2 rounded-control font-bold whitespace-nowrap transition duration-150 active:scale-[0.98]";
 
 const buttonStyles = {
-  primary: `${buttonBase} bg-primary text-background hover:bg-warning`,
-  secondary: `${buttonBase} border border-line bg-white/5 text-text hover:border-line-strong hover:bg-primary/10`,
+  primary: "bg-primary text-ink hover:bg-primary-bright hover:shadow-[0_0_2.5rem_rgb(255_176_114/0.35)]",
+  secondary:
+    "border border-line-strong bg-background/40 text-text hover:border-primary hover:text-primary",
 };
 
-export const buttonClass = (variant: keyof typeof buttonStyles = "primary") =>
-  buttonStyles[variant];
+const buttonSizes = {
+  normal: "min-h-13 px-6 text-base",
+  small: "min-h-11 px-4 text-[0.95rem]",
+};
+
+export const buttonClass = (
+  variant: keyof typeof buttonStyles = "primary",
+  size: keyof typeof buttonSizes = "normal",
+) => `${buttonBase} ${buttonStyles[variant]} ${buttonSizes[size]}`;
 
 export const Container = ({ className = "", ...props }: ComponentProps<"div">) => (
-  <div className={`mx-auto w-full max-w-[1120px] px-5 sm:px-6 ${className}`} {...props} />
+  <div className={`mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12 ${className}`} {...props} />
 );
 
 interface SectionProps {
   id: string;
   title: string;
   description?: string;
+  /** Puts the heading beside the content on wide screens, for quieter sections. */
+  split?: boolean;
   children: ReactNode;
 }
 
-export const Section = ({ id, title, description, children }: SectionProps) => (
-  <section id={id} aria-labelledby={`${id}-title`} className="py-12 md:py-16">
-    <Container>
-      <header className="mb-8 max-w-2xl md:mb-10">
+export const Section = ({ id, title, description, split = false, children }: SectionProps) => (
+  <section
+    id={id}
+    aria-labelledby={`${id}-title`}
+    className={split ? "py-12 md:py-16" : "py-16 md:py-24"}
+  >
+    <Container className={split ? "gap-x-16 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]" : ""}>
+      <header className={split ? "mb-7 max-w-2xl" : "mb-9 max-w-2xl md:mb-14"}>
         <h2
           id={`${id}-title`}
-          className="text-[clamp(1.75rem,4vw,2.5rem)] leading-tight font-extrabold text-balance"
+          className={`type-wide leading-[1.08] ${
+            split ? "text-[clamp(1.6rem,2.4vw,2rem)]" : "text-[clamp(1.9rem,4.2vw,3.25rem)]"
+          }`}
         >
           {title}
         </h2>
-        {description && (
-          <p className="mt-3 text-base leading-relaxed text-muted md:text-lg">{description}</p>
-        )}
+        {description && <p className="mt-4 text-muted md:text-lg">{description}</p>}
       </header>
-      {children}
+      <div>{children}</div>
     </Container>
   </section>
 );
 
-export const Tag = ({ children }: { children: ReactNode }) => (
-  <li className="rounded-full border border-line bg-white/5 px-3 py-1 text-sm text-soft">
-    {children}
-  </li>
-);
-
+/** Tools in one quiet line, such as "Next.js / Zustand / SEO". */
 export const TagList = ({ label, tags }: { label: string; tags: string[] }) => (
-  <ul aria-label={label} className="flex flex-wrap gap-2">
+  <ul aria-label={label} className="flex flex-wrap text-[0.95rem] text-subtle">
     {tags.map((tag) => (
-      <Tag key={tag}>{tag}</Tag>
+      <li key={tag} className="not-last:after:mx-2 not-last:after:text-line-strong not-last:after:content-['/']">
+        {tag}
+      </li>
     ))}
   </ul>
 );
 
 export const LogoTile = ({ src }: { src: StaticImageData }) => (
-  <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
+  <span className="flex size-13 shrink-0 items-center justify-center rounded-control bg-white p-1.5">
     {/* Decorative: the company name is always written next to it. */}
-    <Image src={src} alt="" width={44} height={44} className="size-11 object-contain" />
+    <Image src={src} alt="" width={40} height={40} className="size-10 object-contain" />
   </span>
 );
 
@@ -79,7 +90,7 @@ export const ArrowRight = ({ className = "size-4" }: { className?: string }) => 
 /** Shows "42 → 85" and reads as "from 42 to 85" for screen readers. */
 export const MetricValue = ({ metric, className = "" }: { metric: Metric; className?: string }) =>
   metric.from ? (
-    <span className={`inline-flex items-center gap-2 font-extrabold ${className}`}>
+    <span className={`type-wide inline-flex items-center gap-2 ${className}`}>
       <span className="sr-only">from </span>
       <span className="text-subtle">{metric.from}</span>
       <ArrowRight className="size-[0.62em] text-subtle" />
@@ -87,5 +98,5 @@ export const MetricValue = ({ metric, className = "" }: { metric: Metric; classN
       <span className="text-primary">{metric.value}</span>
     </span>
   ) : (
-    <span className={`font-extrabold text-primary ${className}`}>{metric.value}</span>
+    <span className={`type-wide text-primary ${className}`}>{metric.value}</span>
   );
