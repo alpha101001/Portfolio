@@ -82,7 +82,7 @@ const NavBar = ({ name, resumePath }: NavBarProps) => {
             className="type-title mr-auto flex min-h-11 items-center gap-3 text-lg"
           >
             {/* The wrapper does the clipping, because images ignore corner-shape. */}
-            <span className="size-11 overflow-hidden rounded-control">
+            <span className="size-11 overflow-hidden rounded-full">
               <Image src={avatar} alt="" className="size-full" />
             </span>
             <span className="max-sm:sr-only">{name}</span>
