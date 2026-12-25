@@ -124,6 +124,27 @@ export interface Project {
   links: { label: string; url: string }[];
 }
 
+export interface WorkflowStep {
+  /** One word, for the line the light travels on. */
+  name: string;
+  title: string;
+  detail: string;
+  /** Where to see this step on this website. */
+  proof: { label: string; url?: string };
+}
+
+/** A real mistake from building this website. */
+export interface CaughtMistake {
+  label: string;
+  /** What the AI did. */
+  mistake: string;
+  /** Name of the workflow step that caught it. */
+  step: string;
+  /** What found it. */
+  by: string;
+  now: string;
+}
+
 export interface Publication {
   title: string;
   authors: string[];
@@ -189,6 +210,119 @@ export const proofPoints: Metric[] = [
     detail: "Data structures and algorithms",
   },
 ];
+
+const repository = "https://github.com/alpha101001/Portfolio";
+
+/** How I work with AI. The steps, the mistakes and the times are all from building this website. */
+export const workflow: { steps: WorkflowStep[]; caught: CaughtMistake[] } = {
+  steps: [
+    {
+      name: "Agree",
+      title: "Agree on the result",
+      detail:
+        "I approve a sketch and a short written design first, so the AI knows which screen I expect.",
+      proof: {
+        label: "Read the design",
+        url: `${repository}/blob/main/docs/superpowers/specs/2026-12-25-futuristic-redesign-design.md`,
+      },
+    },
+    {
+      name: "Rules",
+      title: "Set the rules",
+      detail:
+        "One file tells the AI which tools to use, how the design works and what it must never do.",
+      proof: { label: "Read my rules", url: `${repository}/blob/main/AGENTS.md` },
+    },
+    {
+      name: "Build",
+      title: "Build in small steps",
+      detail: "One task at a time. For the logic, the test comes first and the code has to pass it.",
+      proof: { label: "See all 44 tests", url: `${repository}/tree/main/tests` },
+    },
+    {
+      name: "Check",
+      title: "Check every screen",
+      detail:
+        "Phone, tablet and desktop, keyboard, speed and accessibility. What fails goes back to be fixed.",
+      proof: { label: "Lighthouse 100 in all four scores" },
+    },
+    {
+      name: "Review",
+      title: "Review it myself",
+      detail: "I use the result before anyone else does. What I send back becomes a new rule.",
+      proof: { label: "See a rule I added", url: `${repository}/blob/main/src/AGENTS.md` },
+    },
+    {
+      name: "Ship",
+      title: "Ship when I say so",
+      detail: "Nothing goes live on its own. The checks run again on release, and one failure stops it.",
+      proof: {
+        label: "See the release checks",
+        url: `${repository}/blob/main/.github/workflows/deploy.yml`,
+      },
+    },
+  ],
+  caught: [
+    {
+      label: "Tiny buttons",
+      mistake: "Made two buttons 41px wide on the smallest phones.",
+      step: "Check",
+      by: "The screen-size check. My rule is 44px.",
+      now: "Every button is at least 44px on every screen.",
+    },
+    {
+      label: "Blank screen",
+      mistake: "Left the top of the page empty when a device's graphics failed.",
+      step: "Check",
+      by: "A test that breaks the graphics on purpose.",
+      now: "A still picture takes its place.",
+    },
+    {
+      label: "Tangled lines",
+      mistake: "Joined a light in the 3D scene to its own ring.",
+      step: "Build",
+      by: "A test written before the code.",
+      now: "Each ring joins only the one before it.",
+    },
+    {
+      label: "Wrong screens",
+      mistake: "Drew product demos that didn't match the real products.",
+      step: "Review",
+      by: "Me. I compared them with the real thing and sent them back.",
+      now: "Only real screens are shown, and that is now a rule.",
+    },
+  ],
+};
+
+/** 25 December 2026 in Dhaka. Git has a commit of this website at each of these times. */
+export const buildDay = {
+  opens: "15:00",
+  closes: "18:00",
+  designAgreed: "15:21",
+  firstBuild: "16:09",
+  commits: [
+    "15:21",
+    "15:23",
+    "15:26",
+    "15:28",
+    "15:35",
+    "15:40",
+    "15:42",
+    "15:44",
+    "15:46",
+    "15:50",
+    "15:58",
+    "16:06",
+    "16:09",
+    "17:54",
+  ],
+  moments: [
+    { time: "15:21", text: "Design agreed" },
+    { time: "16:09", text: "First complete build, every check passing" },
+    { time: "17:54", text: "Wrong screens replaced after my review" },
+  ],
+  history: `${repository}/commits/main/`,
+};
 
 export const caseStudies: CaseStudy[] = [
   {
