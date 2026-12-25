@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Footer from "@/Components/Footer";
 import NavBar from "@/Components/NavBar";
 import { bio } from "@/Data/Constant";
-import { absoluteUrl } from "@/Utils/Site";
+import { absoluteUrl, withBasePath } from "@/Utils/Site";
 import "./globals.css";
 
 // Both files are cut down to the widths, weights and characters this site uses.
@@ -26,6 +26,12 @@ const hanken = localFont({
   display: "swap",
 });
 
+// Chrome prepares a case study while the pointer rests on its link, so it opens at once.
+// Other browsers ignore this.
+const speculationRules = {
+  prerender: [{ where: { href_matches: withBasePath("/work/*") }, eagerness: "moderate" }],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(absoluteUrl()),
   authors: [{ name: bio.name, url: absoluteUrl() }],
@@ -45,6 +51,10 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
       <NavBar name={bio.name} resumePath={bio.resumePath} />
       <main id="main-content">{children}</main>
       <Footer />
+      <script
+        type="speculationrules"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(speculationRules) }}
+      />
     </body>
   </html>
 );

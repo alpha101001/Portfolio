@@ -737,7 +737,44 @@
   }
 }
 
+/* Moving between pages: the case the visitor opened grows into its page. */
+@view-transition {
+  navigation: auto;
+}
+
+.glass-nav {
+  view-transition-name: site-nav;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-screen);
+}
+
+/* The old copy leaves first, so text that wraps differently never reads double. */
+::view-transition-old(*) {
+  animation-duration: 0.14s;
+}
+
+::view-transition-new(*) {
+  animation-duration: 0.3s;
+  animation-delay: 0.06s;
+}
+
+/* The same bar on every page, so it stays put. */
+::view-transition-old(site-nav) {
+  display: none;
+}
+
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   html:focus-within {
     scroll-behavior: auto;
   }
