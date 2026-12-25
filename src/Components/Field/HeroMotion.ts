@@ -76,8 +76,9 @@ export const startHero = (elements: HeroElements, results: Results) => {
     if (!isHandMoved) slider.value = String(now.progress * 100);
   };
 
+  // Until this first runs, and if it never can, the still image stays in place.
   const draw = () => {
-    if (!renderer?.ready) return;
+    if (renderer?.state !== "ready") return;
     renderer.render({ ...now, pointerX: pointer.x, pointerY: pointer.y });
     root.dataset.live = "";
   };
@@ -110,8 +111,7 @@ export const startHero = (elements: HeroElements, results: Results) => {
 
     write();
     draw();
-    // Keep asking until the shaders are ready.
-    if (renderer && !renderer.ready) isMoving = true;
+    if (renderer?.state === "compiling") isMoving = true;
 
     lastFrame = isMoving ? time : 0;
     if (isMoving) wake();

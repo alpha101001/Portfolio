@@ -11,8 +11,8 @@ export interface FieldView extends View {
 }
 
 export interface FieldRenderer {
-  /** False while the browser is still compiling the shaders. */
-  readonly ready: boolean;
+  /** Some graphics drivers refuse the shaders. Then there is nothing to show. */
+  readonly state: "compiling" | "ready" | "failed";
   resize: () => void;
   render: (view: FieldView) => void;
   dispose: () => void;
@@ -150,7 +150,7 @@ export const createFieldRenderer = (
     createLayer(lightVertex, lightFragment, lightData(field), gl.POINTS),
   ];
 
-  let ready = false;
+  let state: FieldRenderer["state"] = "compiling";
   const locations = new Map<string, WebGLUniformLocation | null>();
   const uniform = (program: WebGLProgram, layer: number, name: string) => {
     const key = `${layer}${name}`;
@@ -161,11 +161,15 @@ export const createFieldRenderer = (
   const pixelRatio = () => Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
 
   return {
-    get ready() {
-      ready ||= layers.every(
+    get state() {
+      const isDone = layers.every(
         ({ program }) => !parallel || gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR),
       );
-      return ready;
+      if (state === "compiling" && isDone) {
+        const isLinked = layers.every(({ program }) => gl.getProgramParameter(program, gl.LINK_STATUS));
+        state = isLinked ? "ready" : "failed";
+      }
+      return state;
     },
 
     resize: () => {
