@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
+import avatar from "@/assets/Avatar.webp";
 import { withBasePath } from "@/Utils/Site";
+import { buttonClass, Container } from "./UI/Primitives";
 
 const navItems = [
   { label: "Work", id: "Projects" },
@@ -56,64 +59,64 @@ const NavBar = ({ name, resumePath }: NavBarProps) => {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [isOpen]);
 
-  const linkClass = (id: string) =>
-    `flex min-h-11 items-center rounded-full px-3 text-[0.95rem] font-semibold transition-colors ${
-      active === id ? "bg-primary/12 text-primary" : "text-muted hover:text-primary"
-    }`;
-
-  const links = navItems.map((item) => (
-    <li key={item.id}>
-      <a
-        href={withBasePath(`/#${item.id}`)}
-        className={linkClass(item.id)}
-        aria-current={active === item.id ? "location" : undefined}
-        onClick={() => setIsOpen(false)}
-      >
-        {item.label}
-      </a>
-    </li>
-  ));
+  const links = (className: string) =>
+    navItems.map((item) => (
+      <li key={item.id}>
+        <a
+          href={withBasePath(`/#${item.id}`)}
+          className={className}
+          aria-current={active === item.id ? "location" : undefined}
+          onClick={() => setIsOpen(false)}
+        >
+          {item.label}
+        </a>
+      </li>
+    ));
 
   return (
-    <header className="sticky top-0 z-50 px-3 pt-3">
-      <nav
-        aria-label="Main"
-        className="glass-nav mx-auto max-w-[1120px] rounded-[1.75rem] py-1.5 pr-1.5 pl-5"
-      >
-        <div className="flex items-center justify-between gap-3">
+    <header data-open={isOpen || undefined} className="glass-nav sticky top-0 z-50">
+      <nav aria-label="Main">
+        <Container className="flex min-h-18 items-center gap-2">
           <a
             href={withBasePath("/")}
-            className="flex min-h-11 items-center text-lg font-extrabold"
+            className="type-title mr-auto flex min-h-11 items-center gap-3 text-lg"
           >
-            {name}
+            {/* The wrapper does the clipping, because images ignore corner-shape. */}
+            <span className="size-11 overflow-hidden rounded-control">
+              <Image src={avatar} alt="" className="size-full" />
+            </span>
+            <span className="max-sm:sr-only">{name}</span>
           </a>
 
-          <ul className="hidden items-center gap-1 lg:flex">{links}</ul>
+          <ul className="nav-links relative mr-4 hidden items-center lg:flex">
+            {links(
+              "relative flex min-h-11 items-center justify-center px-4 font-semibold text-muted transition-colors hover:text-text",
+            )}
+          </ul>
 
-          <div className="flex items-center gap-1.5">
-            <a
-              href={withBasePath(resumePath)}
-              className="flex min-h-11 items-center rounded-full bg-primary px-4 text-[0.95rem] font-semibold text-background transition-colors hover:bg-warning"
-            >
-              Resume
-            </a>
-            <button
-              ref={menuButton}
-              type="button"
-              className="flex size-11 items-center justify-center rounded-full border border-line text-xl lg:hidden"
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isOpen}
-              aria-controls="mobile-menu"
-              onClick={() => setIsOpen((open) => !open)}
-            >
-              {isOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
-            </button>
-          </div>
-        </div>
+          <a href={withBasePath(resumePath)} className={buttonClass("secondary", "small")}>
+            Resume
+          </a>
+          <button
+            ref={menuButton}
+            type="button"
+            className="flex size-11 items-center justify-center rounded-control border border-line-strong text-xl lg:hidden"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            {isOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          </button>
+        </Container>
 
-        <ul id="mobile-menu" hidden={!isOpen} className="grid gap-1 pt-2 pr-3.5 pb-3 lg:hidden">
-          {links}
-        </ul>
+        <Container className="lg:hidden">
+          <ul id="mobile-menu" hidden={!isOpen} className="divide-y divide-line border-t border-line pb-4">
+            {links(
+              "type-title flex min-h-15 items-center text-2xl text-soft transition-colors hover:text-primary aria-[current]:text-primary",
+            )}
+          </ul>
+        </Container>
       </nav>
     </header>
   );
