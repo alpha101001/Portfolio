@@ -1,0 +1,69 @@
+# Futuristic redesign
+
+Approved by Avishek on 25 December 2026, from a working sketch of the hero and a written outline.
+It lives on `feat/futuristic-redesign`. `main` keeps the current design until he decides to switch.
+
+## Why
+
+The current site is clean but looks like many others, and it only describes his skill in text. Recruiters and engineers hiring for remote frontend roles should see within seconds that he can build hard interfaces, and still find his CV and contact details right away.
+
+## Goals
+
+- A look nobody mistakes for a template, built from his real results.
+- Every main claim becomes something a visitor can try.
+- Easier to use than today: a shorter phone page, less scanning, contact in one tap.
+
+## Non-goals
+
+- No new claims, no rewritten profile facts, no changed section addresses.
+- No new libraries. The 3D scene is written by hand.
+- No publishing. Nothing is pushed or merged as part of this work.
+
+## What would make it a failure
+
+- It looks impressive but is slower. The headline promises "fast".
+- A recruiter has to learn how to use it, or scrolling is hijacked.
+- Something only works with a mouse, with JavaScript, or with motion turned on.
+- He cannot switch between the two designs without Git complaining.
+
+## Approaches considered
+
+| Approach | Trade-off |
+|---|---|
+| **Results you can touch** (chosen) | Every effect explains a result. Needs the most custom work. |
+| Control-panel cockpit | Striking, but recruiters would have to learn it. |
+| Floating glass layers | Pretty, but common, and slow on phones. |
+
+## The design
+
+**Look.** Deep indigo night, one warm light colour for anything that is "on", and squared screen-like curves in both the type (Anybody) and the shapes. Body text is Hanken Grotesk. A small lit page is the recurring mark: in the hero, the timeline, the skill map and the lists.
+
+**Hero.** Nested screen outlines in 3D with 512 lights. Each light stands for a page search engines can find. A slider moves between Shadhin Music before (2 lights, Lighthouse 42) and after (500+ lights, Lighthouse 85). It plays once, then moves only when the visitor does.
+
+**Work.** Each case study gets a small working demo, labelled as made-up data:
+- Shadhin Music: give a song its own page and see its search result.
+- Lynorg: change an order on one screen and a second screen follows. Turn live updates off and it goes stale.
+- All Things API: switch role and language, and the same controls adapt.
+
+**Experience.** One row per job on a shared time axis, drawn to scale. Rows open for details. The current job starts open.
+
+**Skills.** Pick a skill to light up the jobs and projects where he used it, or pick a place to see its skills. Only links that his tags and bullets support are drawn. Skills without a place are listed as plain text.
+
+**Contact.** A copy-email button, and Dhaka time compared with the visitor's working day. When the days do not overlap, it says he worked with US clients and teams from 2022 to 2024, which his CV supports.
+
+**Case studies.** The case the visitor clicks grows into its page. The demo is there too.
+
+**Publications, education, footer, 404, share image, icons.** Same content in the new look.
+
+## Rules
+
+- All text is in the HTML before JavaScript loads and readable without it.
+- Everything works with a keyboard and a screen reader. Reduced motion turns off the intro, the tilt and the page transitions.
+- Without WebGL the hero shows the same scene as a still image, and the slider still works.
+- Text is at least 13px and touch targets at least 44px.
+- Demo data is never presented as the real product.
+
+## Left to the builder
+
+- Exact spacing, sizes and colour values, checked in a browser at 390, 768 and 1440px.
+- `AGENTS.md` stays untouched. `next dev` rewrites that file, so a second version on this branch would stop Git from switching. Rules for this design go in `src/AGENTS.md`.
