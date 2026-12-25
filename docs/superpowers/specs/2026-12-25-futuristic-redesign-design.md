@@ -36,17 +36,25 @@ The current site is clean but looks like many others, and it only describes skil
 
 ## The design
 
+**Position.** Changed on 25 December at Avishek's request: the site leads with the role of AI-assisted software engineer, with frontend as where it is applied. The headline is "AI builds fast. My workflow makes sure it's right."
+
 **Look.** Deep indigo night, one warm light colour for anything that is "on", and squared screen-like curves in both the type (Anybody) and the shapes. Body text is Hanken Grotesk. A small lit page is the recurring mark: in the hero, the timeline, the skill map and the lists.
 
 **Hero.** Nested screen outlines in 3D with 512 lights. Each light stands for a page search engines can find. A slider moves between Shadhin Music before (2 lights, Lighthouse 42) and after (500+ lights, Lighthouse 85). It plays once, then moves only when the visitor does.
 
-**Work.** Each case study shows the real thing beside its summary:
+**Workflow.** The section after the hero, and the main addition for the new position. Its example is this website, so every part can be checked:
+- Six steps: agree, rules, build, check, review, ship. Each links to its evidence in the repository.
+- Four real mistakes the AI made here. Pick one and a light runs to the step that stopped it, goes back to be fixed, then passes. The claim is that mistakes are caught, not that none happen.
+- A website in a day. The commits of 25 December on a line drawn to scale: design agreed at 15:21, first complete build at 16:09. The words "0-day" are avoided, because they mean a security hole.
+
+**Work.** Start-Known, the tool built for AI agents, comes first. Each case study shows the real thing beside its summary:
 - Shadhin Music: four pages from the live site (artist, album, playlist, audiobook). Each has a picture, its title and address as search engines read them, and a link to the page.
+- Start-Known: three real screens of the app, cropped so that no other project shows. The code is private, so there is no link.
 - Lynorg and All Things API: a list of the work done. Both products are behind a login, so there is no picture.
 
 This replaced three small demos with made-up data. Avishek pointed out that their screens and stories did not match the real products.
 
-**Personal projects.** Added on 25 December at Avishek's request, from public and private GitHub repositories. Three private projects come first in their own panels, then a short list, then the rest behind one row that opens. Private projects say "Private" and are never linked. Descriptions state only what the code or its documents show. Left out: hiring exercises, forks, starter templates, empty repositories and work owned by others.
+**Personal projects.** Added on 25 December at Avishek's request, from public and private GitHub repositories. Three projects come first in their own panels, then a short list, then the rest behind one row that opens. Private projects say "Private" and are never linked. Descriptions state only what the code or its documents show. Left out: hiring exercises, forks, starter templates, empty repositories and work owned by others.
 
 **Experience.** One row per job on a shared time axis, drawn to scale. Rows open for details. The current job starts open.
 
@@ -63,6 +71,7 @@ This replaced three small demos with made-up data. Avishek pointed out that thei
 - All text is in the HTML before JavaScript loads and readable without it.
 - Everything works with a keyboard and a screen reader. Reduced motion turns off the intro, the tilt and the page transitions.
 - Without WebGL the hero shows the same scene as a still image, and the slider still works.
+- Every claim about the workflow is something that happened on this site, and the number of tests is checked by a test.
 - Text is at least 13px and touch targets at least 44px.
 - Real products are shown as they are or described in words. No invented screens.
 
