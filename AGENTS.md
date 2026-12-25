@@ -2,6 +2,8 @@
 
 This repository is a Next.js + TypeScript personal portfolio, exported as static files and deployed to GitHub Pages.
 
+Read `src/AGENTS.md` too. It holds the rules of the current design and wins where the two differ.
+
 ## Stack
 
 - Next.js 16 (App Router) with `output: "export"`. There is no server at runtime.
@@ -15,7 +17,7 @@ This repository is a Next.js + TypeScript personal portfolio, exported as static
 - `src/app/` contains the routes: `page.tsx` (home), `work/[slug]/page.tsx` (case studies), `not-found.tsx` and `sitemap.ts`.
 - `src/Components/Sections/` contains the home page sections, in the order used by `src/app/page.tsx`.
 - `src/Components/UI/Primitives.tsx` contains shared pieces: section, buttons, tags, logo tile, metric.
-- `src/Components/NavBar.tsx` and `src/Components/ContactForm.tsx` are the only client components.
+- `src/Utils/` contains the logic, tested in `tests/`. Most components run on the server, and `src/AGENTS.md` lists the few that run in the browser.
 - `src/Data/Constant.ts` is the single source for all profile content.
 - `src/Data/Seo.ts` builds titles, descriptions, share previews and structured data from that content.
 - `src/Utils/Site.ts` owns the site address and base path.
@@ -27,6 +29,7 @@ This repository is a Next.js + TypeScript personal portfolio, exported as static
 pnpm dev          # http://localhost:3000/Portfolio
 pnpm lint
 pnpm typecheck
+pnpm test         # the logic in src/Utils/ and the claims on the page
 pnpm build        # writes the static site to out/
 pnpm check:links  # checks every internal link and file in out/
 pnpm preview      # serves out/ at http://localhost:4173/Portfolio/
@@ -57,7 +60,7 @@ Use pnpm for dependency installs, scripts, and lockfile work. Do not switch to n
 
 ## Verification
 
-For every change, run `pnpm lint`, `pnpm build` and `pnpm check:links`.
+For every change, run `pnpm lint`, `pnpm test`, `pnpm build` and `pnpm check:links`.
 
 For visual changes, also run `pnpm preview` and check 390, 768 and 1440px widths.
 
