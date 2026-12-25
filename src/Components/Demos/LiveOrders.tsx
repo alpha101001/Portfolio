@@ -112,21 +112,26 @@ const LiveOrders = ({ startOpen }: DemoProps) => {
           <p className="mb-2 text-sm text-subtle">Office screen</p>
           <dl
             className={`grid flex-1 content-center gap-4 rounded-card bg-background/70 p-4 transition-opacity ${
-              waiting > 0 ? "opacity-55" : ""
+              waiting > 0 ? "opacity-70" : ""
             }`}
           >
             {stages.map(({ name }, index) => {
               const count = office.filter(({ stage }) => stage === index).length;
               return (
-                <div key={name} className="grid grid-cols-[1fr_auto] gap-y-1.5 leading-tight">
+                <div key={name} className="relative flex justify-between pb-3 leading-tight">
                   <dt>{name}</dt>
-                  <dd className="type-title text-primary">{count}</dd>
-                  <span className="col-span-2 h-1.5 overflow-hidden rounded-full bg-line">
+                  <dd className="type-title text-primary">
+                    {count}
                     <span
-                      className="block h-full origin-left bg-primary transition-transform duration-500 ease-screen"
-                      style={{ transform: `scaleX(${count / office.length})` }}
-                    />
-                  </span>
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-1.5 overflow-hidden rounded-full bg-line"
+                    >
+                      <span
+                        className="block h-full origin-left bg-primary transition-transform duration-500 ease-screen"
+                        style={{ transform: `scaleX(${count / office.length})` }}
+                      />
+                    </span>
+                  </dd>
                 </div>
               );
             })}

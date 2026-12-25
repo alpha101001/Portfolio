@@ -60,9 +60,9 @@ const SongPages = ({ startOpen }: DemoProps) => {
                 >
                   <span aria-hidden="true" className={`light transition-all ${isMade ? "" : "light-off"}`} />
                   <span className="min-w-0 flex-1 leading-tight">
-                    <span className="block text-base font-bold">{title}</span>
+                    <span className="block text-base font-bold">{title}</span>{" "}
                     <span className="text-sm text-subtle">{artist}</span>
-                  </span>
+                  </span>{" "}
                   <span className="text-sm text-muted">{isMade ? "Show" : "Make page"}</span>
                 </button>
               </li>

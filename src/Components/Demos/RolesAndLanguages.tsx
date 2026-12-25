@@ -151,7 +151,7 @@ const RolesAndLanguages = ({ startOpen }: DemoProps) => {
                 >
                   <Icon aria-hidden="true" className={isAllowed ? "text-primary" : ""} />
                   <span className="flex flex-1 flex-wrap items-center justify-between gap-x-4 py-1.5 leading-snug">
-                    {text.actions[id]}
+                    {text.actions[id]}{" "}
                     {!isAllowed && (
                       <span className="flex items-center gap-2 text-sm">
                         <FiLock aria-hidden="true" />

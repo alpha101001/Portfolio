@@ -155,7 +155,7 @@ const SkillMap = ({ groups, places }: SkillMapProps) => {
                 >
                   <span aria-hidden="true" className={`light transition-all ${lit ? "" : "light-off"}`} />
                   <span>
-                    <span className="block font-semibold">{name}</span>
+                    <span className="block font-semibold">{name}</span>{" "}
                     <span className="mt-1 block text-sm text-subtle max-sm:sr-only">{note}</span>
                   </span>
                 </button>
