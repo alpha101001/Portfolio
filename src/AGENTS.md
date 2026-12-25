@@ -8,9 +8,9 @@ The design and its reasons are in `docs/superpowers/specs/2026-12-25-futuristic-
 
 - Every effect explains something true about Avishek's work. Do not add movement that only decorates.
 - AI-assisted engineering leads: the hero, the Workflow section and Start-Known come before the other work.
-- Everything in `workflow` and `buildDay` in `src/Data/Constant.ts` really happened: the steps, the four mistakes and the commit times. Never claim that AI makes no mistakes. Show where they are caught.
-- Keep the commits of 25 December 2026 as they are. The site points to them as proof of the one-day build.
-- The number of tests on the site is checked by `tests/Claims.test.mjs`. Update it when tests are added.
+- The workflow is shown on Avishek's real projects, Start-Known and Alpha Dev Pro, not on this website. The website has one short entry in the project list.
+- Everything in `workflow` and `buildDay` in `src/Data/Constant.ts` really happened, and is in the files or Git history of the project it names. Never claim that AI makes no mistakes. Show where they are caught.
+- Private projects are never linked. `tests/Claims.test.mjs` lists the repositories that may be.
 - Show the real product or describe the work in words. Never draw an invented screen for a real project.
 - A skill links to a place only when that place's tags, `alsoUsed` or `skillAliases` in `src/Data/Constant.ts` support it.
 
@@ -26,7 +26,8 @@ The design and its reasons are in `docs/superpowers/specs/2026-12-25-futuristic-
 - Every rounded corner is a squircle. Images ignore that shape, so clip them with a wrapper.
 - Past 1440px, `--container-page` and the root font size grow with the window, so the margins stay near 9% of the screen. Size things in `rem` to grow with them.
 - `UI/Choices.tsx` shows one of several panels with radio buttons and CSS. Use it instead of new tab code.
-- Pictures of real pages are taken signed out and link to the page they show. Crop them to 1280 x 680 on a desktop and 390 x 430 on a phone, and save them as WebP, 1424 and 780 pixels wide.
+- Pictures of real pages are taken signed out and link to the page they show. Crop them to 1280 x 680 on a desktop and 390 x 430 on a phone (390 x 480 for `SiteDay`), and save them as WebP, 1424 and 780 pixels wide.
+- The `SiteDay` pictures are saved versions of the Start-Known website, each built again from its commit.
 - Pictures of a private app must not show other project names, file paths or account details. Crop them out before the picture enters the repository.
 - Shared page transitions use `sharedPart()`. Each name may appear once per page.
 - The fonts in `src/app/fonts/` hold only the characters, widths and weights in use. To add some, cut them again from the originals.
