@@ -1,4 +1,4 @@
-// Works out where each skill was used, from the tags of his jobs and projects.
+// Works out where each skill was used, from the tags of the jobs and projects.
 
 export interface Place {
   id: string;

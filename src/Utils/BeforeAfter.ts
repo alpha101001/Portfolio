@@ -1,4 +1,4 @@
-// What the hero slider says and how its intro moves. 0 is before his work, 1 is after.
+// What the hero slider says and how its intro moves. 0 is before the work, 1 is after.
 
 interface Result {
   from?: string;
