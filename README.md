@@ -21,12 +21,15 @@ Lighthouse on the live home page, mobile, before and after the move from a clien
 | Page weight | 724 KiB | 245 KiB |
 | JavaScript | 98 KiB | 152 KiB |
 
-JavaScript grew because of the Next.js runtime. The page is faster anyway, because the content no longer waits for it.
+JavaScript grew because of the Next.js runtime. The page is faster anyway, because the content no longer waits for it. These numbers are from before the redesign below.
 
 ## Decisions
 
 - **Static export.** GitHub Pages only serves files, so every page is generated at build time. Visitors and crawlers get the full content before any JavaScript runs.
-- **Server components by default.** Only the navigation and the contact form run in the browser.
+- **Results you can touch.** In the hero, each light is a page search engines can find. Drag from 2 to 500+ and watch the Lighthouse score follow. Each case study has a small working demo, and the skill map draws only links that my tags support.
+- **3D without a 3D library.** The hero is hand-written WebGL. The same geometry draws a still image on the server, which shows first and stays where there is no WebGL.
+- **Server components by default.** Only the parts a visitor can operate run in the browser.
+- **Pages that turn into each other.** A case study grows out of its card with browser-native page transitions, so plain links and the Back button keep working.
 - **One content file.** [`src/Data/Constant.ts`](src/Data/Constant.ts) feeds the pages, metadata, structured data and sitemap, so they can't disagree.
 - **Blur only where it counts.** The old design blurred 229 elements. Now only the navigation does, and the rest of the glass look comes from gradients.
 - **Links checked on every deploy.** [`scripts/check-links.mjs`](scripts/check-links.mjs) fails the deployment if an internal link, file or section target is missing.
@@ -42,6 +45,7 @@ pnpm dev          # http://localhost:3000/Portfolio
 
 ```bash
 pnpm lint
+pnpm test         # the logic in src/Utils/
 pnpm build        # static site in out/
 pnpm check:links
 pnpm preview      # http://localhost:4173/Portfolio/
