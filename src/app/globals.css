@@ -27,7 +27,8 @@
   --radius-card: 18px;
   --radius-panel: 26px;
 
-  --container-page: 80rem;
+  /* Past 1440px the page grows with the window, so the margins stay about 9% of the screen. */
+  --container-page: clamp(80rem, 88vw, 128rem);
 
   --ease-screen: cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -63,6 +64,8 @@
   html {
     color-scheme: dark;
     background: var(--color-background);
+    /* Text and spacing grow with it: 16px up to 1440px, 18px at 2048px, 20px at most. */
+    font-size: clamp(100%, 70% + 0.33vw, 125%);
     /* Lets rows and menus open to their natural height. */
     interpolate-size: allow-keywords;
     /* Keeps whatever a link or the Tab key moves to clear of the sticky navigation. */
