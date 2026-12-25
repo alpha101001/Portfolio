@@ -4,8 +4,8 @@ import CaseStudyDemo from "../Demos/CaseStudyDemo";
 import { ArrowRight, LogoTile, MetricValue, Section, sharedPart, TagList } from "../UI/Primitives";
 
 const Study = ({ study }: { study: CaseStudy }) => (
-  <article className="grid gap-8 border-t border-line py-10 md:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-    <div className="group relative flex flex-col items-start gap-4 lg:py-3">
+  <article className="grid gap-6 border-t border-line py-8 md:gap-8 md:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+    <div className="group relative flex flex-col items-start gap-3.5 md:gap-4 lg:py-3">
       <div className="flex items-center gap-4">
         <span style={sharedPart("logo", study.slug)}>
           <LogoTile src={study.image} />
@@ -35,10 +35,12 @@ const Study = ({ study }: { study: CaseStudy }) => (
           ))}
         </ul>
       )}
-      <TagList label={`Built with, ${study.company}`} tags={study.tags} />
+      <div className="max-sm:hidden">
+        <TagList label={`Built with, ${study.company}`} tags={study.tags} />
+      </div>
       <p
         aria-hidden="true"
-        className="mt-auto flex items-center gap-2 pt-2 font-bold text-primary"
+        className="mt-auto flex items-center gap-2 font-bold text-primary md:pt-2"
       >
         Read the case study
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -60,43 +62,46 @@ const Projects = () => (
       <Study key={study.slug} study={study} />
     ))}
 
-    <div className="border-t border-line pt-10 md:pt-14">
+    <div className="border-t border-line pt-8 md:pt-14">
       <h3 className="type-wide text-[clamp(1.45rem,2.4vw,2rem)]">Personal projects</h3>
       <ul className="mt-4 divide-y divide-line">
         {projects.map((project) => (
           <li
             key={project.title}
-            className="grid gap-x-10 gap-y-2 py-5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto] md:items-center"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-3.5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(12rem,auto)] md:gap-x-10 md:py-5"
           >
-            <div>
-              <h4 className="type-title text-lg">{project.title}</h4>
-              <p className="mt-1 text-muted">{project.description}</p>
-            </div>
-            <TagList label={`Built with, ${project.title}`} tags={project.tags} />
-            <p className="flex gap-5 md:min-w-48 md:justify-end">
+            <h4 className="type-title text-lg whitespace-nowrap md:self-end">{project.title}</h4>
+            <p className="-mr-2 flex gap-1 md:col-start-3 md:row-span-2 md:row-start-1 md:justify-end">
               {project.links.map((link) => (
                 <a
                   key={link.url}
                   href={link.url}
                   aria-label={`${project.title}: ${link.label}`}
-                  className="flex min-h-11 items-center font-bold text-primary underline-offset-4 hover:underline"
+                  className="flex min-h-11 min-w-11 items-center justify-center px-2 font-bold text-primary underline-offset-4 hover:underline"
                 >
                   {link.label}
                 </a>
               ))}
             </p>
+            <p className="col-span-2 text-muted md:col-span-1 md:mt-1 md:self-start">
+              {project.description}
+            </p>
+            <div className="col-span-2 mt-1.5 md:col-span-1 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0">
+              <TagList label={`Built with, ${project.title}`} tags={project.tags} />
+            </div>
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-sm text-subtle">
-        Earlier coursework:{" "}
-        {coursework.map((item, index) => (
-          <span key={item.url}>
-            {index > 0 && ", "}
-            <a href={item.url} className="text-muted underline underline-offset-4 hover:text-primary">
-              {item.title}
-            </a>
-          </span>
+      <p className="mt-2 flex flex-wrap items-center gap-x-6 text-[0.95rem] text-subtle">
+        Earlier coursework:
+        {coursework.map((item) => (
+          <a
+            key={item.url}
+            href={item.url}
+            className="flex min-h-11 items-center text-muted underline underline-offset-4 hover:text-primary"
+          >
+            {item.title}
+          </a>
         ))}
       </p>
     </div>
