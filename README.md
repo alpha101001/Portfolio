@@ -36,7 +36,7 @@ JavaScript grew because of the Next.js runtime. The page is faster anyway, becau
 
 ## Run it
 
-Needs Node 20.9 or newer and pnpm.
+Needs Node 20.9 or newer and pnpm. The tests need Node 22.18 or newer.
 
 ```bash
 pnpm install
