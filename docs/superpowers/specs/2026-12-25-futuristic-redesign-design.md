@@ -1,7 +1,7 @@
 # Futuristic redesign
 
 Approved by Avishek on 25 December 2026, from a working sketch of the hero and a written outline.
-Published the same day. The design before it is commit `5a2e498`.
+Published the same day. The design before it is commit `cdc78f6`.
 
 ## Why
 
