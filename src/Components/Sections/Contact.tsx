@@ -18,7 +18,7 @@ const Contact = () => (
     title="Hiring a frontend engineer?"
     description="Tell me about the role or the product. Email and LinkedIn work just as well as the form."
   >
-    <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+    <div className="grid gap-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
       <div>
         <ul className="divide-y divide-line border-y border-line">
           {channels.map(({ icon: Icon, label, text, href, canCopy }) => (
@@ -29,7 +29,7 @@ const Contact = () => (
               >
                 <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
                 <span className="min-w-0 leading-snug">
-                  <span className="block text-sm text-subtle">{label}</span>
+                  <span className="block text-sm text-subtle">{label}</span>{" "}
                   <span className="block font-semibold wrap-anywhere transition-colors group-hover:text-primary">
                     {text}
                   </span>
@@ -39,7 +39,7 @@ const Contact = () => (
             </li>
           ))}
         </ul>
-        <div className="mt-9">
+        <div className="mt-7 md:mt-9">
           <TimeOverlap location={`${bio.location} (${bio.timeZone})`} />
         </div>
       </div>

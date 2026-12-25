@@ -68,7 +68,7 @@ const ContactForm = ({ email }: { email: string }) => {
   return (
     // "dialog" makes the browser do nothing if someone submits before JavaScript loads. The default
     // would put the message in the page address, and Chrome warns about mailto forms on HTTPS.
-    <form method="dialog" onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5">
+    <form method="dialog" onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4 md:gap-5">
       <noscript>
         <p>
           This form needs JavaScript. Please{" "}
@@ -78,7 +78,7 @@ const ContactForm = ({ email }: { email: string }) => {
           instead.
         </p>
       </noscript>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <Field id="from_name" label="Name" error={errors.from_name?.message}>
           <input
             {...fieldProps("from_name")}
@@ -112,7 +112,7 @@ const ContactForm = ({ email }: { email: string }) => {
       <Field id="message" label="Message" error={errors.message?.message}>
         <textarea
           {...fieldProps("message")}
-          rows={6}
+          rows={5}
           {...register("message", {
             required: "Enter a message",
             minLength: { value: 12, message: "Write at least 12 characters" },

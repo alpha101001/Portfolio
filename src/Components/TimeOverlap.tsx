@@ -53,7 +53,7 @@ const TimeOverlap = ({ location }: { location: string }) => {
   const minute = useSyncExternalStore(subscribe, currentMinute, () => null);
 
   if (minute === null) {
-    return <p className="min-h-56 text-muted">{location}</p>;
+    return <p className="min-h-50 text-muted">{location}</p>;
   }
 
   const now = new Date(minute * 60_000);
@@ -62,7 +62,7 @@ const TimeOverlap = ({ location }: { location: string }) => {
   const nowInDay = now.getHours() * 60 + now.getMinutes();
 
   return (
-    <div className="min-h-56">
+    <div className="min-h-50">
       <p className="type-title text-xl">It&apos;s {formatTime(now, "Asia/Dhaka")} in Dhaka</p>
       <p className="mt-1 text-muted">{describeGap(ahead)}</p>
 
