@@ -6,19 +6,24 @@ const Publications = () => (
     id="ConferencePapers"
     title="Publications"
     description="Three papers on blockchain systems, published at IEEE and ACM conferences in 2023."
+    split
   >
-    <ul className="grid gap-5 lg:grid-cols-3">
+    <ul className="divide-y divide-line border-y border-line">
       {publications.map((paper) => (
-        <li key={paper.doi} className="panel relative flex flex-col rounded-card p-5 transition-colors hover:border-line-strong md:p-6">
-          <p className="text-sm font-semibold text-primary">
-            {paper.authorPosition} · {paper.venue}
+        <li key={paper.doi} className="group relative py-6">
+          <p className="slashed text-[0.95rem] text-subtle">
+            <span className="font-semibold text-primary">{paper.authorPosition}</span>{" "}
+            <span>{paper.venue}</span>
           </p>
-          <h3 className="mt-2 leading-snug font-semibold">
-            <a href={paper.url} className="after:absolute after:inset-0 after:rounded-card">
+          <h3 className="mt-1.5 max-w-3xl text-lg leading-snug font-bold">
+            <a
+              href={paper.url}
+              className="transition-colors group-hover:text-primary after:absolute after:-inset-x-3 after:inset-y-1 after:rounded-card"
+            >
               {paper.title}
             </a>
           </h3>
-          <p className="mt-3 text-muted">{paper.description}</p>
+          <p className="mt-2 max-w-3xl text-muted">{paper.description}</p>
         </li>
       ))}
     </ul>
