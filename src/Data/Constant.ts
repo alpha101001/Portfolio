@@ -49,7 +49,10 @@ export interface Experience {
   image: StaticImageData;
   role: string;
   company: string;
-  date: string;
+  /** Months, such as "2025-08". The page writes them out and draws them on the time axis. */
+  start: string;
+  /** Leave out for the current job. */
+  end?: string;
   location: string;
   impactBullets: string[];
   skills: string[];
@@ -271,7 +274,7 @@ export const experiences: Experience[] = [
     image: ShadhinMusicLogo,
     role: "Software Engineer",
     company: "Shadhin Music",
-    date: "August 2025 to present",
+    start: "2025-08",
     location: "Dhaka, on-site",
     impactBullets: [
       "Raised the Google Lighthouse score from 42 to 85 through rendering and code-structure work.",
@@ -287,7 +290,8 @@ export const experiences: Experience[] = [
     image: LynorgLogo,
     role: "Software Engineer",
     company: "Lynorg Technologies Limited",
-    date: "January 2025 to July 2025",
+    start: "2025-01",
+    end: "2025-07",
     location: "Dhaka, on-site",
     impactBullets: [
       "Built ERP dashboards and data-heavy interfaces with React and Ant Design.",
@@ -303,7 +307,8 @@ export const experiences: Experience[] = [
     image: SenseRespondLogo,
     role: "Software Engineer",
     company: "Sense & Respond Software LLC",
-    date: "June 2024 to December 2024",
+    start: "2024-06",
+    end: "2024-12",
     location: "Remote, USA",
     impactBullets: [
       "Built and maintained scalable React applications with TypeScript and Material UI.",
@@ -317,7 +322,8 @@ export const experiences: Experience[] = [
     image: FreelanceLogo,
     role: "Frontend Developer",
     company: "Freelance",
-    date: "June 2022 to May 2024",
+    start: "2022-06",
+    end: "2024-05",
     location: "Remote, USA",
     impactBullets: [
       "Ran complete projects for individual clients, from requirements to deployment.",

@@ -181,6 +181,28 @@
   }
 }
 
+/* Short facts in one line with slashes between them, such as "Next.js / Zustand / SEO".
+   Each item brings its own slash, and one that starts a line is cut off. */
+@utility slashed {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.2em;
+  overflow-x: clip;
+
+  > * {
+    position: relative;
+    margin-left: -1.2em;
+    padding-left: 1.2em;
+  }
+
+  > *::before {
+    content: "/" / "";
+    position: absolute;
+    left: 0.45em;
+    color: var(--color-line-strong);
+  }
+}
+
 @utility panel {
   border: 1px solid var(--color-line);
   background: linear-gradient(165deg, rgb(38 34 118 / 0.42), rgb(14 12 52 / 0.7) 60%);
@@ -520,6 +542,83 @@
         animation-name: travel-across;
       }
     }
+  }
+}
+
+/* Experience: one row per job on a shared time axis. */
+@layer components {
+  .job-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem 1rem;
+
+    @media (width >= 64rem) {
+      grid-template-columns: minmax(0, 27rem) minmax(0, 1fr) 1.5rem;
+      gap: 2rem;
+    }
+  }
+
+  .job-years,
+  .job-lane {
+    position: relative;
+    grid-column: 1 / -1;
+
+    @media (width >= 64rem) {
+      grid-column: 2;
+    }
+  }
+
+  .job-years {
+    height: 1.25rem;
+  }
+
+  .job-lane {
+    order: 1;
+    height: 0.6rem;
+    border-radius: 0.3rem;
+    background: rgb(150 155 255 / 0.1);
+
+    @media (width >= 64rem) {
+      order: 0;
+      height: 1.6rem;
+      border-radius: 0.6rem;
+    }
+  }
+
+  /* A lit screen for the job that is open, a dim one for the rest. */
+  .job-span {
+    position: absolute;
+    inset-block: 0;
+    border-radius: inherit;
+    background: color-mix(in oklab, var(--color-accent) 62%, var(--color-background));
+    transition:
+      background-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .job summary:hover .job-span {
+    background: var(--color-accent);
+  }
+
+  .job[open] .job-span {
+    background: var(--color-primary);
+    box-shadow: 0 0 1.8rem rgb(255 176 114 / 0.35);
+  }
+
+  .job[open] .job-arrow {
+    transform: rotate(180deg);
+  }
+
+  .job::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.4s var(--ease-screen),
+      content-visibility 0.4s allow-discrete;
+  }
+
+  .job[open]::details-content {
+    height: auto;
   }
 }
 

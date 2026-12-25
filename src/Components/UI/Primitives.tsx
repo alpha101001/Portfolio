@@ -59,11 +59,9 @@ export const Section = ({ id, title, description, split = false, children }: Sec
 
 /** Tools in one quiet line, such as "Next.js / Zustand / SEO". */
 export const TagList = ({ label, tags }: { label: string; tags: string[] }) => (
-  <ul aria-label={label} className="flex flex-wrap text-[0.95rem] text-subtle">
+  <ul aria-label={label} className="slashed text-[0.95rem] text-subtle">
     {tags.map((tag) => (
-      <li key={tag} className="not-last:after:mx-2 not-last:after:text-line-strong not-last:after:content-['/']">
-        {tag}
-      </li>
+      <li key={tag}>{tag}</li>
     ))}
   </ul>
 );
