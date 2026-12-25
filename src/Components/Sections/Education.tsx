@@ -2,19 +2,19 @@ import { education } from "@/Data/Constant";
 import { Section } from "../UI/Primitives";
 
 const Education = () => (
-  <Section id="Education" title="Education">
-    <div className="panel grid gap-6 rounded-card p-5 md:grid-cols-2 md:gap-12 md:p-7">
+  <Section id="Education" title="Education" split>
+    <div className="grid gap-x-12 gap-y-7 md:grid-cols-2">
       <div>
-        <h3 className="text-lg leading-snug font-extrabold">{education.degree}</h3>
-        <p className="mt-1 font-semibold text-primary">{education.school}</p>
-        <p className="mt-1 text-sm text-subtle">{education.date}</p>
-        <ul className="mt-4 grid gap-1 text-sm text-subtle">
+        <h3 className="text-lg leading-snug font-bold">{education.degree}</h3>
+        <p className="mt-1 text-soft">{education.school}</p>
+        <p className="mt-1 text-[0.95rem] text-subtle">{education.date}</p>
+        <ul className="mt-5 grid gap-1.5 text-[0.95rem] text-muted">
           {education.earlier.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
       </div>
-      <ul className="grid list-disc content-start gap-2 pl-5 text-muted marker:text-primary">
+      <ul role="list" className="list-lights content-start text-soft">
         {education.highlights.map((item) => (
           <li key={item}>{item}</li>
         ))}
