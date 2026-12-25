@@ -45,6 +45,8 @@ The current site is clean but looks like many others, and it only describes his 
 - Lynorg: change an order on one screen and a second screen follows. Turn live updates off and it goes stale.
 - All Things API: switch role and language, and the same controls adapt.
 
+**Personal projects.** Added on 25 December at his request, from his public and private GitHub repositories. Three private projects come first in their own panels, then a short list, then the rest behind one row that opens. Private projects say "Private" and are never linked. Descriptions state only what the code or its documents show. Left out: hiring exercises, forks, starter templates, empty repositories and work owned by others.
+
 **Experience.** One row per job on a shared time axis, drawn to scale. Rows open for details. The current job starts open.
 
 **Skills.** Pick a skill to light up the jobs and projects where he used it, or pick a place to see its skills. Only links that his tags and bullets support are drawn. Skills without a place are listed as plain text.
