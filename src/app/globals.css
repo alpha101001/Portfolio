@@ -65,6 +65,8 @@
     background: var(--color-background);
     /* Lets rows and menus open to their natural height. */
     interpolate-size: allow-keywords;
+    /* Keeps whatever a link or the Tab key moves to clear of the sticky navigation. */
+    scroll-padding-top: 5.5rem;
   }
 
   /* Smooth scrolling only after a click inside the page. If it is on while the page
@@ -96,11 +98,6 @@
       --radius-card: 28px;
       --radius-panel: 44px;
     }
-  }
-
-  /* Keeps headings clear of the sticky navigation when a link jumps to them. */
-  [id] {
-    scroll-margin-top: 5.5rem;
   }
 
   p,
