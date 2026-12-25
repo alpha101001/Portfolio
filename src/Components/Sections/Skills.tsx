@@ -60,7 +60,7 @@ const Skills = () => (
   >
     <SkillMap groups={mapped} places={places} />
 
-    <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-2 md:gap-16">
+    <div className="mt-8 grid gap-7 border-t border-line pt-7 md:mt-14 md:grid-cols-2 md:pt-10 md:gap-16">
       {others.map((group) => (
         <div key={group.title}>
           <h3 className="type-title text-lg">{group.title}</h3>

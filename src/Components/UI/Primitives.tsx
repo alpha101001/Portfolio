@@ -43,10 +43,10 @@ export const Section = ({ id, title, description, split = false, children }: Sec
   <section
     id={id}
     aria-labelledby={`${id}-title`}
-    className={split ? "py-12 md:py-16" : "py-16 md:py-24"}
+    className={split ? "py-9 md:py-16" : "py-12 md:py-24"}
   >
     <Container className={split ? "gap-x-16 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]" : ""}>
-      <header className={split ? "mb-7 max-w-2xl" : "mb-9 max-w-2xl md:mb-14"}>
+      <header className={split ? "mb-6 max-w-2xl" : "mb-7 max-w-2xl md:mb-14"}>
         <h2
           id={`${id}-title`}
           className={`type-wide leading-[1.08] ${
@@ -55,7 +55,7 @@ export const Section = ({ id, title, description, split = false, children }: Sec
         >
           {title}
         </h2>
-        {description && <p className="mt-4 text-muted md:text-lg">{description}</p>}
+        {description && <p className="mt-3 text-muted md:mt-4 md:text-lg">{description}</p>}
       </header>
       <div>{children}</div>
     </Container>

@@ -10,12 +10,12 @@ const Publications = () => (
   >
     <ul className="divide-y divide-line border-y border-line">
       {publications.map((paper) => (
-        <li key={paper.doi} className="group relative py-6">
+        <li key={paper.doi} className="group relative py-4 md:py-6">
           <p className="slashed text-[0.95rem] text-subtle">
             <span className="font-semibold text-primary">{paper.authorPosition}</span>{" "}
             <span>{paper.venue}</span>
           </p>
-          <h3 className="mt-1.5 max-w-3xl text-lg leading-snug font-bold">
+          <h3 className="mt-1.5 max-w-3xl leading-snug font-bold md:text-lg">
             <a
               href={paper.url}
               className="transition-colors group-hover:text-primary after:absolute after:-inset-x-3 after:inset-y-1 after:rounded-card"
@@ -23,7 +23,8 @@ const Publications = () => (
               {paper.title}
             </a>
           </h3>
-          <p className="mt-2 max-w-3xl text-muted">{paper.description}</p>
+          {/* On phones the long titles already say this. */}
+          <p className="mt-2 max-w-3xl text-muted max-sm:hidden">{paper.description}</p>
         </li>
       ))}
     </ul>
