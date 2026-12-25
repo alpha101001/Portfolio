@@ -1,8 +1,23 @@
 import { FiChevronDown, FiLock } from "react-icons/fi";
 import { type CaseStudy, caseStudies, coursework, type Project, projects } from "@/Data/Constant";
 import { withBasePath } from "@/Utils/Site";
-import CaseStudyDemo from "../Demos/CaseStudyDemo";
+import LivePages from "../LivePages";
 import { ArrowRight, LogoTile, MetricValue, Section, sharedPart, TagList } from "../UI/Primitives";
+
+/** For products behind a login. */
+const WorkDone = ({ work }: { work: string[] }) => (
+  <div className="panel flex flex-col gap-5 rounded-panel p-7">
+    <h4 className="type-title text-lg leading-snug">What I did</h4>
+    <ul role="list" className="list-lights gap-3.5 text-soft">
+      {work.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+    <p className="mt-auto text-sm text-subtle">
+      This product is behind a login, so there&apos;s no picture of it here.
+    </p>
+  </div>
+);
 
 const Study = ({ study }: { study: CaseStudy }) => (
   <article className="grid gap-6 border-t border-line py-8 md:gap-8 md:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
@@ -17,7 +32,7 @@ const Study = ({ study }: { study: CaseStudy }) => (
         className="type-wide text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.14]"
         style={sharedPart("title", study.slug)}
       >
-        {/* The link covers the whole text column, but not the demo beside it. */}
+        {/* The link covers the whole text column, but not the panel beside it. */}
         <a
           href={withBasePath(`/work/${study.slug}/`)}
           className="transition-colors group-hover:text-primary after:absolute after:-inset-3 after:rounded-card"
@@ -27,11 +42,11 @@ const Study = ({ study }: { study: CaseStudy }) => (
       </h3>
       <p className="text-soft">{study.summary}</p>
       {study.metrics.length > 0 && (
-        <ul aria-label="Results" className="flex flex-wrap gap-x-8 gap-y-3">
+        <ul aria-label="Results" className="flex flex-wrap gap-x-8 gap-y-3 lg:my-2 lg:flex-col lg:gap-y-5">
           {study.metrics.map((metric) => (
             <li key={metric.label}>
-              <MetricValue metric={metric} className="text-2xl md:text-3xl" />
-              <span className="block text-sm text-muted">{metric.label}</span>
+              <MetricValue metric={metric} className="text-2xl md:text-3xl lg:text-5xl" />
+              <span className="block text-sm text-muted lg:mt-1 lg:text-base">{metric.label}</span>
             </li>
           ))}
         </ul>
@@ -47,8 +62,16 @@ const Study = ({ study }: { study: CaseStudy }) => (
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
       </p>
     </div>
-    <div className="*:h-full" style={sharedPart("demo", study.slug)}>
-      <CaseStudyDemo slug={study.slug} />
+    {/* Phones leave the list of work out, because the case study has the same one. */}
+    <div
+      className={`*:h-full ${study.livePages ? "" : "max-md:hidden"}`}
+      style={sharedPart("panel", study.slug)}
+    >
+      {study.livePages ? (
+        <LivePages slug={study.slug} {...study.livePages} />
+      ) : (
+        <WorkDone work={study.work} />
+      )}
     </div>
   </article>
 );
@@ -124,7 +147,7 @@ const Projects = () => (
   <Section
     id="Projects"
     title="Selected work"
-    description="Three production projects: the problem, what I did, and what changed. Each has a small demo of the idea, with made-up data."
+    description="Three production projects: the problem, what I did, and what changed."
   >
     {caseStudies.map((study) => (
       <Study key={study.slug} study={study} />

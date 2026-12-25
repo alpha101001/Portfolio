@@ -499,48 +499,22 @@
   }
 }
 
-/* The demos. */
+/* Real pages of a product, one at a time. The picked radio button shows the page that
+   follows it. A browser without :has() shows them all. */
 @layer components {
-  /* New content slides in from the side of the control that asked for it. */
-  .reveal {
-    animation: reveal 0.4s var(--ease-screen) both;
-  }
+  .live-pages {
+    display: flex;
+    flex-wrap: wrap;
 
-  /* The line between two screens. A light runs along it on each update. */
-  .wire {
-    position: relative;
-    display: grid;
-    align-items: center;
-    height: 1.5rem;
-    font-size: 1.1rem;
-    transition: opacity 0.3s;
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 50%;
-      border-left: 2px dotted var(--color-line-strong);
+    > figure {
+      flex-basis: 100%;
+      order: 1;
+      min-width: 0;
     }
 
-    > .light {
-      position: absolute;
-      left: calc(50% - 0.35em);
-      opacity: 0;
-      animation: travel-down 0.5s var(--ease-screen);
-    }
-
-    @container (width >= 32rem) {
-      height: auto;
-
-      &::before {
-        inset: 50% 0 auto;
-        border-top: 2px dotted var(--color-line-strong);
-        border-left: 0;
-      }
-
-      > .light {
-        left: 0;
-        animation-name: travel-across;
+    @supports selector(:has(*)) {
+      > label:not(:has(:checked)) + figure {
+        display: none;
       }
     }
   }
@@ -623,7 +597,7 @@
   }
 }
 
-/* Skills: lines between each skill and the places he used it. */
+/* Skills: lines between each skill and the places that used it. */
 @layer components {
   .skill-map {
     display: grid;
@@ -700,35 +674,6 @@
         font-size: var(--text-xs);
       }
     }
-  }
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateX(-0.75rem);
-  }
-}
-
-@keyframes travel-down {
-  from {
-    top: 0;
-    opacity: 1;
-  }
-  to {
-    top: 100%;
-    opacity: 1;
-  }
-}
-
-@keyframes travel-across {
-  from {
-    left: -0.5rem;
-    opacity: 1;
-  }
-  to {
-    left: 100%;
-    opacity: 1;
   }
 }
 

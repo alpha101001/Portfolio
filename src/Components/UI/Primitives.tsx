@@ -26,7 +26,7 @@ export const Container = ({ className = "", ...props }: ComponentProps<"div">) =
 );
 
 /** Gives a piece of a case study the same name on every page, so the browser can carry it across. */
-export const sharedPart = (part: "logo" | "title" | "demo", slug: string) => ({
+export const sharedPart = (part: "logo" | "title" | "panel", slug: string) => ({
   viewTransitionName: `case-${part}-${slug}`,
 });
 

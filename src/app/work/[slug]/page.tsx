@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import CaseStudyDemo from "@/Components/Demos/CaseStudyDemo";
 import JsonLd from "@/Components/JsonLd";
+import LivePages from "@/Components/LivePages";
 import {
   ArrowRight,
   buttonClass,
@@ -113,7 +113,11 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
               <h2 className={headingClass}>The problem</h2>
               <p className="mt-4">{study.problem}</p>
             </section>
-            <section className="max-w-3xl">
+            {/* On the home page, a case without live pages lists this work instead. */}
+            <section
+              className="max-w-3xl"
+              style={study.livePages ? undefined : sharedPart("panel", study.slug)}
+            >
               <h2 className={headingClass}>What I did</h2>
               <ul role="list" className="list-lights mt-4 gap-3">
                 {study.work.map((item) => (
@@ -121,9 +125,11 @@ const CaseStudyPage = async ({ params }: CaseStudyPageProps) => {
                 ))}
               </ul>
             </section>
-            <div className="max-w-3xl text-base" style={sharedPart("demo", study.slug)}>
-              <CaseStudyDemo slug={study.slug} startOpen />
-            </div>
+            {study.livePages && (
+              <div className="max-w-3xl text-base" style={sharedPart("panel", study.slug)}>
+                <LivePages slug={study.slug} {...study.livePages} />
+              </div>
+            )}
             <section className="max-w-3xl">
               <h2 className={headingClass}>The result</h2>
               <p className="mt-4">{study.result}</p>
