@@ -1,6 +1,6 @@
 # Rules for the futuristic design
 
-These add to the root `AGENTS.md`. Where the two differ, follow this file. They are separate because `next dev` rewrites the root file, and a second version of it on this branch would stop Git from switching designs.
+These add to the root `AGENTS.md`. Where the two differ, follow this file.
 
 The design and its reasons are in `docs/superpowers/specs/2026-12-25-futuristic-redesign-design.md`.
 
@@ -9,7 +9,7 @@ The design and its reasons are in `docs/superpowers/specs/2026-12-25-futuristic-
 - Every effect explains something true about Avishek's work. Do not add movement that only decorates.
 - AI-assisted engineering leads: the hero, the Workflow section and Start-Known come before the other work.
 - Everything in `workflow` and `buildDay` in `src/Data/Constant.ts` really happened: the steps, the four mistakes and the commit times. Never claim that AI makes no mistakes. Show where they are caught.
-- Merge this branch without squashing. The site points to its commits as proof of the one-day build.
+- Keep the commits of 25 December 2026 as they are. The site points to them as proof of the one-day build.
 - The number of tests on the site is checked by `tests/Claims.test.mjs`. Update it when tests are added.
 - Show the real product or describe the work in words. Never draw an invented screen for a real project.
 - A skill links to a place only when that place's tags, `alsoUsed` or `skillAliases` in `src/Data/Constant.ts` support it.

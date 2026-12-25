@@ -1,7 +1,7 @@
 # Futuristic redesign
 
 Approved by Avishek on 25 December 2026, from a working sketch of the hero and a written outline.
-It lives on `feat/futuristic-redesign`. `main` keeps the current design until Avishek decides to switch.
+Published the same day. The design before it is commit `5a2e498`.
 
 ## Why
 
@@ -78,4 +78,4 @@ This replaced three small demos with made-up data. Avishek pointed out that thei
 ## Left to the builder
 
 - Exact spacing, sizes and colour values, checked in a browser at 390, 768 and 1440px.
-- `AGENTS.md` stays untouched. `next dev` rewrites that file, so a second version on this branch would stop Git from switching. Rules for this design go in `src/AGENTS.md`.
+- Rules for this design go in `src/AGENTS.md`.
