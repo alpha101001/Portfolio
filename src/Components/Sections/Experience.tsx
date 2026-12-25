@@ -15,7 +15,7 @@ const percent = ({ left, width }: { left: number; width?: number }) => ({
 });
 
 const JobRow = ({ job, isCurrent }: { job: Job; isCurrent: boolean }) => (
-  <details className="job border-t border-line" open={isCurrent}>
+  <details className="job opens-smoothly border-t border-line" open={isCurrent}>
     <summary className="job-grid group min-h-11 list-none items-center py-4 md:py-5 [&::-webkit-details-marker]:hidden">
       <span className="flex items-center gap-4">
         <LogoTile src={job.image} />

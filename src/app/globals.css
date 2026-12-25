@@ -610,7 +610,7 @@
     transform: rotate(180deg);
   }
 
-  .job::details-content {
+  .opens-smoothly::details-content {
     height: 0;
     overflow: clip;
     transition:
@@ -618,7 +618,7 @@
       content-visibility 0.4s allow-discrete;
   }
 
-  .job[open]::details-content {
+  .opens-smoothly[open]::details-content {
     height: auto;
   }
 }
