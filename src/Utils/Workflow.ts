@@ -1,4 +1,4 @@
-// How the light travels through the workflow, and where times of day sit on a line.
+// How the light travels through the workflow, and how times of day are written.
 
 /** Time to cross from one step to the next. */
 const STEP_MS = 260;
@@ -75,7 +75,3 @@ export const formatTime = (time: string) => {
   const hour = Number(hours);
   return `${hour % 12 || 12}${rest === "00" ? "" : `:${rest}`} ${hour < 12 ? "am" : "pm"}`;
 };
-
-/** Where a time sits between two others, in percent. */
-export const positionInDay = (time: string, start: string, end: string) =>
-  (minutesBetween(start, time) / minutesBetween(start, end)) * 100;

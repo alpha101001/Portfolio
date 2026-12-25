@@ -29,6 +29,14 @@ import ShadhinAudiobookPhone from "../assets/ShadhinAudiobookPhone.webp";
 import ShadhinMusicLogo from "../assets/ShadhinMusic.svg";
 import ShadhinPlaylist from "../assets/ShadhinPlaylist.webp";
 import ShadhinPlaylistPhone from "../assets/ShadhinPlaylistPhone.webp";
+import SiteDayDesign from "../assets/SiteDayDesign.webp";
+import SiteDayDesignPhone from "../assets/SiteDayDesignPhone.webp";
+import SiteDayFirst from "../assets/SiteDayFirst.webp";
+import SiteDayFirstPhone from "../assets/SiteDayFirstPhone.webp";
+import SiteDayLogo from "../assets/SiteDayLogo.webp";
+import SiteDayLogoPhone from "../assets/SiteDayLogoPhone.webp";
+import SiteDaySignIn from "../assets/SiteDaySignIn.webp";
+import SiteDaySignInPhone from "../assets/SiteDaySignInPhone.webp";
 import SocketIoIcon from "../assets/SocketIO.svg";
 import StartKnownLogo from "../assets/StartKnown.webp";
 import StartKnownAgents from "../assets/StartKnownAgents.webp";
@@ -300,36 +308,53 @@ export const workflow: { steps: WorkflowStep[]; caught: CaughtMistake[] } = {
   ],
 };
 
-const repository = "https://github.com/alpha101001/Portfolio";
-
-/** 25 December 2026 in Dhaka. Git has a commit of this website at each of these times. */
-export const buildDay = {
-  opens: "15:00",
-  closes: "18:00",
-  designAgreed: "15:21",
-  firstBuild: "16:09",
-  commits: [
-    "15:21",
-    "15:23",
-    "15:26",
-    "15:28",
-    "15:35",
-    "15:40",
-    "15:42",
-    "15:44",
-    "15:46",
-    "15:50",
-    "15:58",
-    "16:06",
-    "16:09",
-    "17:54",
+/** 23 December 2026 in Dhaka, on the Start-Known website. The pictures are the versions saved in Git. */
+export const buildDay: {
+  date: string;
+  asked: string;
+  designed: string;
+  myPart: { time: string; text: string }[];
+  versions: (Omit<Screen, "kind"> & { time: string })[];
+} = {
+  date: "23 December 2026",
+  asked: "11:20",
+  designed: "11:36",
+  myPart: [
+    { time: "11:20", text: "I ask for a clearer design, with a plan first" },
+    { time: "14:45", text: "I hand over the new logo and its guide" },
+    { time: "17:07", text: "I approve the plan for Google sign-in" },
+    { time: "17:37", text: "I sign in with a real Google account" },
   ],
-  moments: [
-    { time: "15:21", text: "Design agreed" },
-    { time: "16:09", text: "First complete build, every check passing" },
-    { time: "17:54", text: "Wrong screens replaced after my review" },
+  versions: [
+    {
+      time: "11:17",
+      name: "the Start-Known website before the work, with small text and a green logo",
+      caption: "Before. Much of the text was smaller than 12px, and there was no dark mode.",
+      image: SiteDayFirst,
+      phoneImage: SiteDayFirstPhone,
+    },
+    {
+      time: "11:36",
+      name: "the new design of the Start-Known website in dark mode",
+      caption: "A new design with larger text, plain words and dark mode. 42 tests pass.",
+      image: SiteDayDesign,
+      phoneImage: SiteDayDesignPhone,
+    },
+    {
+      time: "14:47",
+      name: "the Start-Known website with its new logo and colors",
+      caption: "The new logo, and colors from its guide, measured again for contrast.",
+      image: SiteDayLogo,
+      phoneImage: SiteDayLogoPhone,
+    },
+    {
+      time: "17:12",
+      name: "the sign-in page of the Start-Known website, with a Google button",
+      caption: "Google sign-in, built from the plan I approved.",
+      image: SiteDaySignIn,
+      phoneImage: SiteDaySignInPhone,
+    },
   ],
-  history: `${repository}/commits/main/`,
 };
 
 export const caseStudies: CaseStudy[] = [

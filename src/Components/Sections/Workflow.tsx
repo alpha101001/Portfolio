@@ -7,9 +7,10 @@ import {
   type WorkflowStep,
 } from "@/Data/Constant";
 import { withBasePath } from "@/Utils/Site";
-import { formatTime, minutesBetween, positionInDay } from "@/Utils/Workflow";
+import { formatTime, minutesBetween } from "@/Utils/Workflow";
+import RealScreens from "../RealScreens";
 import Choices from "../UI/Choices";
-import { ArrowRight, buttonClass, Section } from "../UI/Primitives";
+import { buttonClass, Section } from "../UI/Primitives";
 import WorkflowLine from "../WorkflowLine";
 
 const stepAt = (name: string) => workflow.steps.findIndex((step) => step.name === name);
@@ -87,45 +88,18 @@ const Caught = ({ caught }: { caught: CaughtMistake }) => {
   );
 };
 
-const place = (time: string) => `${positionInDay(time, buildDay.opens, buildDay.closes)}%`;
-const hours = ["15:00", "16:00", "17:00", "18:00"];
-
-const Day = () => (
-  <div className="panel rounded-panel p-5 sm:p-7">
-    <p className="type-title text-lg leading-snug">One real afternoon</p>
-    <p className="mt-2 text-muted">25 December 2026. Each light is a version saved in Git.</p>
-    <div aria-hidden="true" className="build-day">
-      <span
-        style={{
-          left: place(buildDay.designAgreed),
-          right: `calc(100% - ${place(buildDay.firstBuild)})`,
-        }}
-      />
-      {buildDay.commits.map((time) => (
-        <i key={time} style={{ left: place(time) }} />
-      ))}
-      {hours.map((time) => (
-        <b key={time} style={{ left: place(time) }}>
-          {formatTime(time)}
-        </b>
-      ))}
-    </div>
-    <ol className="mt-5 grid gap-2">
-      {buildDay.moments.map(({ time, text }) => (
-        <li key={time} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-3 leading-snug">
+const MyPart = () => (
+  <>
+    <h4 className="type-title mt-7 text-lg leading-snug">My part that day</h4>
+    <ol className="mt-3 grid gap-2.5">
+      {buildDay.myPart.map(({ time, text }) => (
+        <li key={time} className="grid grid-cols-[5.25rem_minmax(0,1fr)] gap-3 leading-snug">
           <span className="text-muted tabular-nums">{formatTime(time)}</span>
           <span className="font-semibold">{text}</span>
         </li>
       ))}
     </ol>
-    <a
-      href={buildDay.history}
-      className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
-    >
-      See every version on GitHub
-      <ArrowRight className="size-4" />
-    </a>
-  </div>
+  </>
 );
 
 const columnsClass = "grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16";
@@ -170,15 +144,25 @@ const Workflow = () => (
       <div className="flex flex-col items-start lg:py-3">
         <h3 className={headingClass}>A website in a day</h3>
         <p className="mt-4 text-soft">
-          With this workflow I can take a website from an agreed design to a tested build in one
-          day. The first complete build of this one took{" "}
-          {minutesBetween(buildDay.designAgreed, buildDay.firstBuild)} minutes.
+          With this workflow I can take a website from an agreed plan to a tested build in one day.
+          On {buildDay.date} the Start-Known website got a new design, a new logo and Google
+          sign-in. The design took {minutesBetween(buildDay.asked, buildDay.designed)} minutes, from
+          my request to passing tests.
         </p>
-        <a href={withBasePath("/#Contact")} className={`${buttonClass("secondary")} mt-6`}>
+        <MyPart />
+        <a href={withBasePath("/#Contact")} className={`${buttonClass("secondary")} mt-8`}>
           Ask about a website
         </a>
       </div>
-      <Day />
+      <RealScreens
+        slug="website-day"
+        title="The same website, four times that day"
+        intro="Real pictures of the versions I saved. The website isn't public yet."
+        items={buildDay.versions.map(({ time, ...version }) => ({
+          ...version,
+          kind: formatTime(time),
+        }))}
+      />
     </div>
   </Section>
 );

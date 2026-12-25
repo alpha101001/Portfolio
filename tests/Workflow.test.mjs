@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatTime, journey, minutesBetween, positionInDay } from "../src/Utils/Workflow.ts";
+import { formatTime, journey, minutesBetween } from "../src/Utils/Workflow.ts";
 
 const BUILD = 2;
 const CHECK = 3;
@@ -57,18 +57,14 @@ test("a step lights up when the light reaches it, not before", () => {
   assert.equal(changes[STEPS - 1][0].time, legs.at(-1).end);
 });
 
-test("times of day become positions on the line", () => {
-  assert.equal(positionInDay("15:00", "15:00", "18:00"), 0);
-  assert.equal(positionInDay("16:30", "15:00", "18:00"), 50);
-  assert.equal(positionInDay("18:00", "15:00", "18:00"), 100);
-});
-
 test("the build time is counted in minutes", () => {
-  assert.equal(minutesBetween("15:21", "16:09"), 48);
+  assert.equal(minutesBetween("11:20", "11:36"), 16);
+  assert.equal(minutesBetween("11:20", "17:37"), 377);
 });
 
 test("times read the way people say them", () => {
-  assert.equal(formatTime("15:21"), "3:21 pm");
+  assert.equal(formatTime("14:47"), "2:47 pm");
+  assert.equal(formatTime("11:36"), "11:36 am");
   assert.equal(formatTime("16:00"), "4 pm");
   assert.equal(formatTime("00:05"), "12:05 am");
   assert.equal(formatTime("12:30"), "12:30 pm");

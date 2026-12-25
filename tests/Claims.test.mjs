@@ -33,3 +33,10 @@ test("each mistake was caught at a step the workflow has", () => {
   assert.ok(caughtAt.length > 0);
   for (const step of caughtAt) assert.ok(steps.includes(step), step);
 });
+
+test("the workflow is shown on real projects, not on this website", () => {
+  const workflow = content.slice(content.indexOf("export const workflow"), content.indexOf("export const caseStudies"));
+  assert.match(workflow, /project: startKnown/);
+  assert.match(workflow, /project: alphaDevPro/);
+  assert.doesNotMatch(workflow, /repository|this website/i);
+});
