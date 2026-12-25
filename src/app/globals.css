@@ -657,6 +657,51 @@
   }
 }
 
+/* Contact: the visitor's day and Dhaka's on one 24-hour line. */
+@layer components {
+  .time-lane {
+    position: relative;
+    height: 1.1rem;
+    border-radius: 0.45rem;
+    background: rgb(150 155 255 / 0.1);
+
+    > span {
+      position: absolute;
+      inset-block: 0;
+      border-radius: inherit;
+      background: color-mix(in oklab, var(--color-accent) 62%, var(--color-background));
+    }
+
+    > .is-shared {
+      background: var(--color-primary);
+    }
+  }
+
+  .time-now {
+    position: absolute;
+    inset: -0.35rem 0 -0.35rem 4.5rem;
+
+    > span {
+      position: absolute;
+      inset-block: 0;
+      width: 2px;
+      margin-left: -1px;
+      background: var(--color-text);
+      box-shadow: 0 0 0 3px var(--color-background);
+
+      &::before {
+        content: "Now";
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        translate: -50%;
+        color: var(--color-muted);
+        font-size: var(--text-xs);
+      }
+    }
+  }
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
