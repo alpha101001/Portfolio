@@ -490,9 +490,9 @@
     }
   }
 
-  /* Controls that do nothing without JavaScript. */
+  /* Controls that would do nothing without JavaScript. */
   @media (scripting: none) {
-    .needs-script {
+    .needs-script.needs-script {
       display: none;
     }
   }

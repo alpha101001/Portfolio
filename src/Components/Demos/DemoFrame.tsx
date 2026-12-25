@@ -36,7 +36,7 @@ const DemoFrame = ({
     <div
       role="group"
       aria-labelledby={`${id}-title`}
-      className="panel relative flex flex-col gap-5 rounded-panel p-5 sm:p-7"
+      className="needs-script panel relative flex flex-col gap-5 rounded-panel p-5 sm:p-7"
     >
       <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <p id={`${id}-title`} className="type-title flex-1 text-lg leading-snug">

@@ -100,7 +100,7 @@ const NavBar = ({ name, resumePath }: NavBarProps) => {
           <button
             ref={menuButton}
             type="button"
-            className="flex size-11 items-center justify-center rounded-control border border-line-strong text-xl lg:hidden"
+            className="needs-script flex size-11 items-center justify-center rounded-control border border-line-strong text-xl lg:hidden"
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
