@@ -4,18 +4,18 @@ import { describeAt, INTRO_MS, introAt, numbersAt } from "../src/Utils/BeforeAft
 
 const results = { pages: { from: "2", value: "500+" }, score: { from: "42", value: "85" } };
 
-test("the numbers match his results at both ends", () => {
+test("the numbers match the real results at both ends", () => {
   assert.deepEqual(numbersAt(results, 0, 2), { pages: "2", score: "42" });
   assert.deepEqual(numbersAt(results, 1, 512), { pages: "500+", score: "85" });
 });
 
-test("the page count follows the lights and never shows more than he claims", () => {
+test("the page count follows the lights and never shows more than the site claims", () => {
   assert.equal(numbersAt(results, 0.5, 160).pages, "160");
   assert.equal(numbersAt(results, 0.95, 499).pages, "499");
   assert.equal(numbersAt(results, 0.97, 511).pages, "500+");
 });
 
-test("screen readers hear his results at the ends and only a position in between", () => {
+test("screen readers hear the results at the ends and only a position in between", () => {
   assert.equal(describeAt(results, 0), "Before: 2 pages, Lighthouse score 42");
   assert.equal(describeAt(results, 1), "After: 500+ pages, Lighthouse score 85");
   assert.equal(describeAt(results, 0.4), "40% of the way from before to after");

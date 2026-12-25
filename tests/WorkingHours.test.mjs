@@ -56,7 +56,7 @@ test("the gap says which way it goes", () => {
   assert.equal(describeGap(minutesAhead(SYDNEY)), "Dhaka is 5 hours behind you");
 });
 
-test("the overlap is described in hours, and without one it points to his US work", () => {
+test("the overlap is described in hours, and without one it points to the US work", () => {
   assert.equal(describeOverlap(minutesAhead(BERLIN)), "9 to 6 days in both places share 4 hours.");
   assert.equal(describeOverlap(minutesAhead(270)), "9 to 6 days in both places share 7.5 hours.");
   assert.equal(
