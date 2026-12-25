@@ -62,7 +62,7 @@ Use pnpm for dependency installs, scripts, and lockfile work. Do not switch to n
 
 For every change, run `pnpm lint`, `pnpm test`, `pnpm build` and `pnpm check:links`.
 
-For visual changes, also run `pnpm preview` and check 390, 768 and 1440px widths.
+For visual changes, also run `pnpm preview` and check 390, 768, 1440 and 2048px widths.
 
 ## Deployment Notes
 

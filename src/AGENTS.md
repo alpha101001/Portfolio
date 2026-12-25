@@ -24,6 +24,7 @@ The design and its reasons are in `docs/superpowers/specs/2026-12-25-futuristic-
 
 - Use `type-wide` for main headings and numbers, `type-title` for names and small headings, `light` for anything on or current, and `slashed` for short facts in a line.
 - Every rounded corner is a squircle. Images ignore that shape, so clip them with a wrapper.
+- Past 1440px, `--container-page` and the root font size grow with the window, so the margins stay near 9% of the screen. Size things in `rem` to grow with them.
 - `UI/Choices.tsx` shows one of several panels with radio buttons and CSS. Use it instead of new tab code.
 - Pictures of real pages are taken signed out and link to the page they show. Crop them to 1280 x 680 on a desktop and 390 x 430 on a phone, and save them as WebP, 1424 and 780 pixels wide.
 - Pictures of a private app must not show other project names, file paths or account details. Crop them out before the picture enters the repository.
