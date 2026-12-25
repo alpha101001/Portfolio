@@ -625,10 +625,10 @@ export const experiences: Experience[] = [
     start: "2025-08",
     location: "Dhaka, on-site",
     impactBullets: [
+      "Used AI-assisted workflows to ship faster while keeping code review discipline.",
       "Raised the Google Lighthouse score from 42 to 85 through rendering and code-structure work.",
       "Grew discoverable pages from 2 to more than 500 with dynamic rendering.",
       "Built secure, responsive features with Zustand and backend API integration.",
-      "Used AI-assisted workflows to ship faster while keeping code review discipline.",
     ],
     skills: ["Next.js", "JavaScript", "Tailwind CSS", "Zustand", "SEO"],
     caseStudySlug: "shadhin-music",
@@ -664,7 +664,7 @@ export const experiences: Experience[] = [
     impactBullets: [
       "Built and maintained scalable React applications with TypeScript and Material UI.",
       "Set code standards and security practices with ESLint, which reduced production bugs.",
-      "Improved load time and responsiveness with code splitting and a cleaner architecture.",
+      "Improved load time and responsiveness with code splitting, a cleaner architecture and AI-assisted debugging.",
     ],
     skills: ["React", "TypeScript", "Material UI", "Redux Toolkit", "ESLint"],
   },
