@@ -1,13 +1,35 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const content = readFileSync(new URL("../src/Data/Constant.ts", import.meta.url), "utf8");
 
-test("the number of tests on the site is the real one", () => {
-  const folder = new URL("./", import.meta.url);
-  const real = readdirSync(folder)
-    .filter((file) => file.endsWith(".test.mjs"))
-    .flatMap((file) => readFileSync(new URL(file, folder), "utf8").match(/^test\(/gm) ?? []).length;
-  assert.equal(Number(content.match(/See all (\d+) tests/)?.[1]), real);
+/** Private work is shown without a link. Add a repository here only once it is public. */
+const publicRepositories = [
+  "Blogging-Site-Web-Project---ASP.NET-",
+  "Buddy-Script",
+  "Cardiac-Recorder-",
+  "Compiler-Project",
+  "DBMS_Project",
+  "Portfolio",
+  "Remote-Recruit",
+  "SmartNotes-backend",
+  "SmartNotes-frontend",
+  "jamuna-shifting-prediction",
+  "verdant-dark",
+];
+
+test("every GitHub link goes to a public repository", () => {
+  const linked = [...content.matchAll(/github\.com\/alpha101001\/([\w.-]+)/g)].map(([, name]) => name);
+  assert.ok(linked.length > 0);
+  assert.deepEqual([...new Set(linked)].sort(), publicRepositories);
+});
+
+test("each mistake was caught at a step the workflow has", () => {
+  const workflow = content.slice(content.indexOf("export const workflow"));
+  const steps = [...workflow.matchAll(/^ {6}name: "(\w+)"/gm)].map(([, name]) => name);
+  const caughtAt = [...workflow.matchAll(/^ {6}step: "(\w+)"/gm)].map(([, name]) => name);
+  assert.equal(steps.length, 6);
+  assert.ok(caughtAt.length > 0);
+  for (const step of caughtAt) assert.ok(steps.includes(step), step);
 });

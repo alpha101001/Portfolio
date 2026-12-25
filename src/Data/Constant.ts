@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import AllThingsApiLogo from "../assets/AllThingsAPI.webp";
+import AlphaDevProLogo from "../assets/AlphaDevPro.webp";
 import LynorgLogo from "../assets/Lynorg.webp";
 import SenseRespondLogo from "../assets/SenseRespond.webp";
 import AgentSkillsIcon from "../assets/AgentSkills.svg";
@@ -124,18 +125,25 @@ export interface Project {
   links: { label: string; url: string }[];
 }
 
+/** A project the workflow was used on. */
+export interface WorkflowProject {
+  name: string;
+  image: StaticImageData;
+}
+
 export interface WorkflowStep {
   /** One word, for the line the light travels on. */
   name: string;
   title: string;
   detail: string;
-  /** Where to see this step on this website. */
-  proof: { label: string; url?: string };
+  /** What this step looked like in a real project. */
+  proof: { project: WorkflowProject; fact: string };
 }
 
-/** A real mistake from building this website. */
+/** A real mistake the AI made in one of the projects. */
 export interface CaughtMistake {
   label: string;
+  project: WorkflowProject;
   /** What the AI did. */
   mistake: string;
   /** Name of the workflow step that caught it. */
@@ -213,88 +221,86 @@ export const proofPoints: Metric[] = [
   },
 ];
 
-const repository = "https://github.com/alpha101001/Portfolio";
+const startKnown: WorkflowProject = { name: "Start-Known", image: StartKnownLogo };
+const alphaDevPro: WorkflowProject = { name: "Alpha Dev Pro", image: AlphaDevProLogo };
 
-/** How I work with AI. The steps, the mistakes and the times are all from building this website. */
+/** How I work with AI. Every fact and mistake is in the files or Git history of the project it names. */
 export const workflow: { steps: WorkflowStep[]; caught: CaughtMistake[] } = {
   steps: [
     {
       name: "Agree",
       title: "Agree on the result",
-      detail:
-        "I approve a sketch and a short written design first, so the AI knows which screen I expect.",
-      proof: {
-        label: "Read the design",
-        url: `${repository}/blob/main/docs/superpowers/specs/2026-12-25-futuristic-redesign-design.md`,
-      },
+      detail: "I ask for a short written plan first, so the AI knows what I expect before it codes.",
+      proof: { project: startKnown, fact: "10 problems and their fixes, listed before any code" },
     },
     {
       name: "Rules",
       title: "Set the rules",
-      detail:
-        "One file tells the AI which tools to use, how the design works and what it must never do.",
-      proof: { label: "Read my rules", url: `${repository}/blob/main/AGENTS.md` },
+      detail: "Rules files tell the AI how the code is built, which tools to use and what to leave alone.",
+      proof: { project: alphaDevPro, fact: "7 rules files, each next to the code it covers" },
     },
     {
       name: "Build",
       title: "Build in small steps",
       detail: "One task at a time. For the logic, the test comes first and the code has to pass it.",
-      proof: { label: "See all 44 tests", url: `${repository}/tree/main/tests` },
+      proof: { project: startKnown, fact: "More than 900 tests in its Go core" },
     },
     {
       name: "Check",
       title: "Check every screen",
-      detail:
-        "Phone, tablet and desktop, keyboard, speed and accessibility. What fails goes back to be fixed.",
-      proof: { label: "Lighthouse 100 in all four scores" },
+      detail: "Wide and narrow, text size, contrast and keyboard. What fails goes back to be fixed.",
+      proof: { project: startKnown, fact: "30 pages measured, in light and dark mode" },
     },
     {
       name: "Review",
       title: "Review it myself",
       detail: "I use the result before anyone else does. What I send back becomes a new rule.",
-      proof: { label: "See a rule I added", url: `${repository}/blob/main/src/AGENTS.md` },
+      proof: { project: startKnown, fact: "Failures are logged with their cause and the lesson" },
     },
     {
       name: "Ship",
       title: "Ship when I say so",
-      detail: "Nothing goes live on its own. The checks run again on release, and one failure stops it.",
-      proof: {
-        label: "See the release checks",
-        url: `${repository}/blob/main/.github/workflows/deploy.yml`,
-      },
+      detail: "Nothing goes live on its own. I choose the moment, and a failed check stops it.",
+      proof: { project: alphaDevPro, fact: "Only a version tag starts a release" },
     },
   ],
   caught: [
     {
-      label: "Tiny buttons",
-      mistake: "Made two buttons 41px wide on the smallest phones.",
-      step: "Check",
-      by: "The screen-size check. My rule is 44px.",
-      now: "Every button is at least 44px on every screen.",
-    },
-    {
-      label: "Blank screen",
-      mistake: "Left the top of the page empty when a device's graphics failed.",
-      step: "Check",
-      by: "A test that breaks the graphics on purpose.",
-      now: "A still picture takes its place.",
-    },
-    {
-      label: "Tangled lines",
-      mistake: "Joined a light in the 3D scene to its own ring.",
-      step: "Build",
-      by: "A test written before the code.",
-      now: "Each ring joins only the one before it.",
-    },
-    {
-      label: "Wrong screens",
-      mistake: "Drew product demos that didn't match the real products.",
+      label: "Refused sign-in",
+      project: startKnown,
+      mistake: "Set up a sign-in page that refused real browsers, while every test passed.",
       step: "Review",
-      by: "Me. I compared them with the real thing and sent them back.",
-      now: "Only real screens are shown, and that is now a rule.",
+      by: "Me. I tried to sign in myself.",
+      now: "The tests send what a real browser sends.",
+    },
+    {
+      label: "Broken on Windows",
+      project: startKnown,
+      mistake: "Wrote a test that couldn't be built on Windows.",
+      step: "Check",
+      by: "The full check, which covers every system.",
+      now: "The test works on every system.",
+    },
+    {
+      label: "Old logo",
+      project: startKnown,
+      mistake: "Left the old star on one screen when the new logo went in.",
+      step: "Build",
+      by: "A test written before the change. It looked for the old star.",
+      now: "The new logo is on every screen.",
+    },
+    {
+      label: "Long folder name",
+      project: alphaDevPro,
+      mistake: "Let a long folder name run outside its button.",
+      step: "Check",
+      by: "Looking at a picture of each new screen.",
+      now: "Long names are cut short to fit.",
     },
   ],
 };
+
+const repository = "https://github.com/alpha101001/Portfolio";
 
 /** 25 December 2026 in Dhaka. Git has a commit of this website at each of these times. */
 export const buildDay = {
