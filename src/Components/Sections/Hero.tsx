@@ -1,91 +1,68 @@
 import Image from "next/image";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import portrait from "../../../public/portrait.webp";
+import portrait from "@/assets/Portrait.webp";
 import { bio, facts, proofPoints } from "@/Data/Constant";
 import { withBasePath } from "@/Utils/Site";
-import { buttonClass, Container, MetricValue } from "../UI/Primitives";
+import FieldStill from "../Field/FieldStill";
+import HeroField from "../Field/HeroField";
+import { buttonClass, Container } from "../UI/Primitives";
+
+const [score, pages, ...otherProof] = proofPoints;
+
+const iconLinkClass =
+  "flex size-13 items-center justify-center rounded-control text-xl text-muted transition-colors hover:text-primary";
 
 const Hero = () => (
-  <section id="About" aria-labelledby="About-title" className="pt-7 pb-10 md:pt-16 md:pb-14">
-    <Container>
-      <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-5 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-x-16">
-        <Image
-          src={portrait}
-          alt="Portrait of Avishek Roy"
-          priority
-          className="size-22 rounded-full border-2 border-line-strong object-cover lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:size-76"
-        />
-
-        <div className="lg:col-start-1">
-          <h1 id="About-title" className="text-xl leading-snug font-extrabold sm:text-2xl">
-            {bio.name}
-            <span className="sr-only sm:not-sr-only">, </span>
-            <span className="block text-primary sm:inline">{bio.role}</span>
-          </h1>
-          <p className="mt-1 text-sm text-muted sm:text-base">
-            {bio.stackLine}
-            <span className="hidden sm:inline"> · </span>
-            <span className="block sm:inline">Remote, {bio.timeZone}</span>
-          </p>
-        </div>
-
-        <p className="col-span-2 text-[clamp(2.05rem,6vw,3.75rem)] leading-[1.08] font-extrabold tracking-tight text-balance lg:col-span-1 lg:col-start-1">
-          {bio.headline}
-        </p>
-
-        <p className="col-span-2 max-w-xl text-base leading-relaxed text-muted sm:text-lg lg:col-span-1 lg:col-start-1">
-          {bio.valueProposition}
-        </p>
-
-        <div className="col-span-2 flex items-center gap-2 sm:gap-3 lg:col-span-1 lg:col-start-1">
-          <a href={withBasePath("/#Projects")} className={`${buttonClass()} grow sm:grow-0`}>
-            See my work
+  <section id="About" aria-labelledby="About-title">
+    <HeroField pages={pages} score={score} company="Shadhin Music" still={<FieldStill />}>
+      <h1 id="About-title" className="text-lg font-semibold sm:text-xl">
+        {bio.name}, <span className="text-primary">{bio.role}</span>
+      </h1>
+      <p className="type-wide mt-4 text-[clamp(2rem,4.9vw,4.35rem)] leading-[1.03]">
+        {bio.headline}
+      </p>
+      <p className="mt-6 max-w-[33rem] text-soft md:text-lg">{bio.valueProposition}</p>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <a href={withBasePath("/#Projects")} className={buttonClass()}>
+          See my work
+        </a>
+        <a href={withBasePath("/#Contact")} className={buttonClass("secondary")}>
+          Contact me
+        </a>
+        <div className="flex max-sm:-my-2 max-sm:-ml-4 max-sm:w-full">
+          <a href={bio.github} className={iconLinkClass} aria-label="GitHub profile">
+            <FaGithub aria-hidden="true" />
           </a>
-          <a
-            href={withBasePath(bio.resumePath)}
-            className={`${buttonClass("secondary")} grow sm:grow-0`}
-          >
-            Resume
+          <a href={bio.linkedin} className={iconLinkClass} aria-label="LinkedIn profile">
+            <FaLinkedinIn aria-hidden="true" />
           </a>
-          <div className="flex sm:gap-2">
-            <a
-              href={bio.github}
-              className="flex size-12 items-center justify-center rounded-full text-xl text-muted transition-colors hover:text-primary"
-              aria-label="GitHub profile"
-            >
-              <FaGithub aria-hidden="true" />
-            </a>
-            <a
-              href={bio.linkedin}
-              className="flex size-12 items-center justify-center rounded-full text-xl text-muted transition-colors hover:text-primary"
-              aria-label="LinkedIn profile"
-            >
-              <FaLinkedinIn aria-hidden="true" />
-            </a>
-          </div>
         </div>
       </div>
+    </HeroField>
 
-      <ul aria-label="Results" className="mt-8 grid grid-cols-2 gap-3 md:mt-12 lg:grid-cols-4">
-        {proofPoints.map((metric) => (
-          <li key={metric.label} className="panel rounded-card p-4 md:p-5">
-            <MetricValue metric={metric} className="text-2xl md:text-3xl" />
-            <p className="mt-1.5 font-semibold">{metric.label}</p>
-            <p className="text-sm text-subtle">{metric.detail}</p>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-12 grid gap-7 md:mt-16 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2 className="text-2xl font-extrabold">Who is {bio.name}?</h2>
-          <p className="mt-3 leading-relaxed text-muted">{bio.about}</p>
-        </div>
-        <dl className="grid content-start gap-x-6 gap-y-3 sm:grid-cols-2">
+    <Container className="grid gap-x-16 gap-y-10 py-16 md:py-24 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      {/* The wrapper does the clipping, because images ignore corner-shape. */}
+      <div className="size-40 overflow-hidden rounded-full lg:size-64">
+        <Image src={portrait} alt="Portrait of Avishek Roy" className="size-full object-cover" />
+      </div>
+      <div>
+        <h2 className="type-wide text-[clamp(1.6rem,2.8vw,2.25rem)] leading-tight">
+          Who is {bio.name}?
+        </h2>
+        <p className="mt-5 max-w-3xl text-soft md:text-xl md:leading-relaxed">{bio.about}</p>
+        <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 md:gap-x-10 md:gap-y-6 xl:grid-cols-4">
           {facts.map((fact) => (
-            <div key={fact.label} className="border-l-2 border-line-strong pl-3">
+            <div key={fact.label} className="border-t border-line pt-3">
               <dt className="text-sm text-subtle">{fact.label}</dt>
-              <dd className="font-semibold">{fact.value}</dd>
+              <dd className="mt-1 leading-snug font-semibold">{fact.value}</dd>
+            </div>
+          ))}
+          {otherProof.map((proof) => (
+            <div key={proof.label} className="border-t border-line pt-3">
+              <dt className="text-sm text-subtle">{proof.label}</dt>
+              <dd className="mt-1 leading-snug font-semibold">
+                {proof.value} <span className="font-normal text-muted">({proof.detail})</span>
+              </dd>
             </div>
           ))}
         </dl>
