@@ -25,6 +25,11 @@ export const Container = ({ className = "", ...props }: ComponentProps<"div">) =
   <div className={`mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12 ${className}`} {...props} />
 );
 
+/** Gives a piece of a case study the same name on every page, so the browser can carry it across. */
+export const sharedPart = (part: "logo" | "title" | "demo", slug: string) => ({
+  viewTransitionName: `case-${part}-${slug}`,
+});
+
 interface SectionProps {
   id: string;
   title: string;

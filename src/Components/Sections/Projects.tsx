@@ -1,16 +1,21 @@
 import { type CaseStudy, caseStudies, coursework, projects } from "@/Data/Constant";
 import { withBasePath } from "@/Utils/Site";
 import CaseStudyDemo from "../Demos/CaseStudyDemo";
-import { ArrowRight, LogoTile, MetricValue, Section, TagList } from "../UI/Primitives";
+import { ArrowRight, LogoTile, MetricValue, Section, sharedPart, TagList } from "../UI/Primitives";
 
 const Study = ({ study }: { study: CaseStudy }) => (
   <article className="grid gap-8 border-t border-line py-10 md:py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
     <div className="group relative flex flex-col items-start gap-4 lg:py-3">
       <div className="flex items-center gap-4">
-        <LogoTile src={study.image} />
+        <span style={sharedPart("logo", study.slug)}>
+          <LogoTile src={study.image} />
+        </span>
         <p className="font-semibold text-muted">{study.company}</p>
       </div>
-      <h3 className="type-wide text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.14]">
+      <h3
+        className="type-wide text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.14]"
+        style={sharedPart("title", study.slug)}
+      >
         {/* The link covers the whole text column, but not the demo beside it. */}
         <a
           href={withBasePath(`/work/${study.slug}/`)}
@@ -39,7 +44,9 @@ const Study = ({ study }: { study: CaseStudy }) => (
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
       </p>
     </div>
-    <CaseStudyDemo slug={study.slug} />
+    <div className="*:h-full" style={sharedPart("demo", study.slug)}>
+      <CaseStudyDemo slug={study.slug} />
+    </div>
   </article>
 );
 
